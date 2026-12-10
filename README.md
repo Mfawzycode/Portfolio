@@ -1,47 +1,59 @@
-# 🚀 Data Portfolio - Analytics & Engineering Projects
+# Mohamed Fawzy — portfolio
 
-Hi! I'm a **Data Analyst & Data Engineer** passionate about building robust data pipelines and extracting actionable insights from data.
+Personal portfolio of Mohamed Fawzy: data platforms, Power BI and data governance, based in Dubai.
+Live at **https://mfawzycode.github.io/Portfolio/**
 
-## 📊 Projects
+The site is plain HTML and CSS. There is no build step, no framework and no JavaScript.
+Every path is relative, so it works at a domain root (`username.github.io`) and in a project subpath (`username.github.io/Portfolio/`).
 
-| Project | Description | Technologies |
-|---------|-------------|--------------|
-| [Sales Analytics](./01_sales_analytics/) | Business intelligence dashboard with KPI analysis | Python, Pandas, Plotly |
-| [ETL Pipeline](./02_etl_pipeline/) | Bronze → Silver → Gold architecture with Web App | PySpark, Flask, Parquet |
-| [Data Quality Framework](./03_data_quality/) | Automated validation with quality scoring | Python, Great Expectations |
-| [Financial Analysis](./04_financial_analysis/) | Budget vs actual, cash flow, financial KPIs | Python, Pandas, Power BI |
-| [Healthcare Analytics](./05_healthcare_analysis/) | Advanced clinical intelligence (readmissions, treatment outcomes) | Python, Plotly, Power BI |
-| [Inventory Analysis](./06_inventory_analysis/) | Stock optimization, turnover KPIs, ABC classification | Python, Pandas, Power BI |
-| [Customer Analysis](./07_customer_analysis/) | RFM Segmentation, Cohort Analysis, Sentiment Analysis | Python, Pandas, Plotly |
-| [Predictive Analytics](./08_predictive_analytics/) | Demand Forecasting (TS) & Customer Churn Modeling (ML) | Python, MLPC, Plotly |
-| [AI RAG System](./09_ai_rag_system/) | Chat with Data using NLP & Semantic Search | Python, SQLite, HTML/CSS |
-
-## 🛠️ Skills Demonstrated
-
-- **Data Engineering**: ETL pipelines, schema evolution, incremental loading
-- **Data Analysis**: Statistical analysis, KPI tracking, trend analysis
-- **Visualization**: Interactive dashboards, Power BI reports
-- **Data Quality**: Validation frameworks, automated testing, monitoring
-- **Web Development**: Flask dashboards for data monitoring
-- **Technologies**: Python, PySpark, SQL, DuckDB, Pandas, Flask
-
-## 📁 Repository Structure
+## File tree
 
 ```
-├── 01_sales_analytics/     # Sales data analysis & visualization
-├── 02_etl_pipeline/        # Production-style ETL with data quality web app
-├── 03_data_quality/        # Data validation framework
-├── 04_financial_analysis/  # Budget and financial KPI analysis
-├── 05_healthcare_analysis/ # Patient visit analytics
-├── 06_inventory_analysis/  # Inventory KPIs and stock optimization
-├── 07_customer_analysis/   # Advanced behavioral & retention analytics
-├── 08_predictive_analytics/# Time-series forecasting & churn modeling
-├── 09_ai_rag_system/       # AI-driven "Chat with your Data"
-├── powerbi_exports/        # Ready-to-use Power BI data files
-└── shared/                 # Common utilities and data generators
+./
+├── index.html                 Home: rail, hero, selected work, services, experience, contact
+├── cv.html                    Full CV
+├── styles.css                 Design tokens, reset, grid and all components
+├── projects/
+│   ├── _template.html         Case study template (noindex)
+│   ├── tdra-regulatory-kpis.html
+│   ├── sara-retail-platform.html
+│   └── alyasra-data-warehouse.html
+├── assets/
+│   └── favicon.svg
+└── 01_… 09_…                  Demo projects on generated sample data
 ```
 
-## 🚦 Quick Start
+## Preview locally
+
+Any static file server works. From the repository root:
+
+```bash
+python3 -m http.server 8000
+# open http://localhost:8000/
+```
+
+Or with Node: `npx serve .`
+Opening `index.html` directly from disk also works, because every path is relative.
+
+## Deploy to GitHub Pages
+
+1. Push to the default branch (`master`).
+2. In the repository, open **Settings → Pages**.
+3. Under **Build and deployment**, set **Source** to *Deploy from a branch*, then choose `master` and `/ (root)`. Save.
+4. GitHub publishes the site within a minute or two at `https://<username>.github.io/<repo>/`.
+   To serve it at `https://<username>.github.io/` instead, name the repository `<username>.github.io`.
+5. Optional custom domain: add it under **Settings → Pages → Custom domain**, which creates a `CNAME` file, then point your DNS at GitHub Pages.
+
+## Editing
+
+- **Colours and type:** change the tokens at the top of `styles.css`. The accent is `--accent` (forest `#1B4332`; rust `#9E2A2B` also fits the palette).
+- **New case study:** copy `projects/_template.html` to `projects/<slug>.html`, fill every field, delete the metrics block if you have no real numbers, then add a row to the `#work` index in `index.html`.
+
+## Demo projects
+
+The `01_` to `09_` folders are self-contained analytics demos built on **generated sample data**, not client data.
+
+### Run the demos locally
 
 ```bash
 # Clone the repository
@@ -71,7 +83,7 @@ python app.py
 # Open http://localhost:5000 in browser
 ```
 
-## 📈 Power BI Reports
+### Power BI exports
 
 Pre-generated data exports are available in `/powerbi_exports/` folder:
 - `sales_data.csv` - Sales transactions
