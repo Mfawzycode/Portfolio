@@ -1,289 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mohamed Fawzy | Data Platforms, Power BI &amp; Governance (UAE / GCC)</title>
-    <meta name="description"
-        content="Freelance and part-time data platform, Power BI and data governance consultant in the UAE. 17+ years across telecom regulation and multi-brand retail in the GCC.">
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <style>
-        .case dl { margin: 15px 0 0; font-size: 0.92rem; }
-        .case dt { color: var(--accent); font-weight: 600; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 1.5px; margin-top: 12px; }
-        .case dd { margin: 4px 0 0; color: var(--text-dim); line-height: 1.6; }
-        .case .meta { color: var(--text-dim); font-size: 0.85rem; margin-top: -5px; }
-        .facts { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 30px; color: var(--accent); font-weight: 600; }
-        .demo-note { text-align: center; color: var(--text-dim); max-width: 760px; margin: 0 auto 40px; }
-        .contact-links { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 30px; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mohamed Fawzy — Data platforms, Power BI &amp; governance</title>
+  <meta name="description" content="Mohamed Fawzy, data platform and Power BI consultant in Dubai. 17+ years across telecom regulation and multi-brand retail in the UAE and Kuwait. Available for freelance and part-time work in the GCC.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+  <link rel="stylesheet" href="./styles.css">
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Sticky Navigation -->
-    <nav>
-        <div class="nav-container">
-            <div class="nav-logo">M. FAWZY // DATA PLATFORMS</div>
-            <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
-                <a href="#services" class="btn btn-outline" style="border: none; padding: 5px;">SERVICES</a>
-                <a href="#work" class="btn btn-outline" style="border: none; padding: 5px;">CASE STUDIES</a>
-                <a href="#demos" class="btn btn-outline" style="border: none; padding: 5px;">DEMOS</a>
-                <a href="cv.html" class="btn btn-outline" style="border: none; padding: 5px;">CV</a>
-                <a href="#contact" class="btn btn-primary" style="padding: 8px 16px;">HIRE ME</a>
-            </div>
+  <div class="page">
+
+    <!-- ============ Left rail: identity, navigation, metadata ============ -->
+    <header class="rail">
+      <a class="rail__mark" href="./">
+        <span class="rail__name">Mohamed Fawzy</span>
+        <span class="rail__role">Data platforms, Power BI &amp; data governance</span>
+      </a>
+
+      <nav class="rail__nav" aria-label="Sections">
+        <ol role="list">
+          <li><a href="#work"><span class="mono">01</span>Selected work</a></li>
+          <li><a href="#services"><span class="mono">02</span>Services</a></li>
+          <li><a href="#experience"><span class="mono">03</span>Experience</a></li>
+          <li><a href="#contact"><span class="mono">04</span>Contact</a></li>
+        </ol>
+      </nav>
+
+      <dl class="meta">
+        <div><dt>Based</dt><dd>Dubai, UAE</dd></div>
+        <div><dt>Status</dt><dd><span class="status">Open to freelance &amp; part-time</span></dd></div>
+        <div><dt>Sectors</dt><dd>Telecom regulation, retail, transport</dd></div>
+        <div><dt>Lang.</dt><dd>Arabic, English</dd></div>
+      </dl>
+
+      <div class="rail__foot">
+        <a href="mailto:mohammadfawzy@live.com">mohammadfawzy@live.com</a>
+        <a href="https://www.linkedin.com/in/mohammadfelsayed" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/Mfawzycode" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <!-- ============ Right column: content ============ -->
+    <main class="content" id="main">
+
+      <div class="topbar mono">
+        <span>Portfolio / 2026</span>
+        <span>25.20° N, 55.27° E · GMT+4</span>
+      </div>
+
+      <section class="hero" aria-labelledby="hero-title">
+        <p class="hero__kicker mono">Data platform engineer &amp; BI consultant</p>
+        <h1 class="hero__title" id="hero-title">
+          I build data platforms people <em>can rely on.</em>
+        </h1>
+        <p class="hero__lead">
+          For 17 years I have turned messy operational data into reporting that holds up.
+          Today that means <strong>telecom regulatory KPIs at TDRA</strong>; before that,
+          <strong>one reporting platform for a multi-brand retailer</strong> in Dubai, and data
+          warehouses in Kuwait. I take on a small number of freelance projects across the GCC.
+        </p>
+        <div class="hero__actions">
+          <a class="link-arrow link-arrow--accent" href="#contact">Discuss a project</a>
+          <a class="link-arrow" href="#work">See selected work</a>
         </div>
-    </nav>
 
-    <!-- Hero -->
-    <section class="hero">
-        <div style="z-index: 1;">
-            <div class="tag" style="margin-bottom: 20px; border-color: var(--accent);">Available for freelance &amp;
-                part-time work · UAE / GCC</div>
-            <h1 style="font-size: 5rem; margin-bottom: 0px;">Mohamed Fawzy</h1>
-            <p
-                style="font-size: 1.3rem; color: var(--accent); font-weight: 400; margin-top: 0; letter-spacing: 3px; text-transform: uppercase;">
-                Data Platforms · Power BI · Data Governance</p>
-            <p style="max-width: 820px; margin: 20px auto;">I help GCC businesses turn POS, ERP and operational data
-                into reporting people can trust. 17+ years building data platforms for <b>telecom regulation</b> and
-                <b>multi-brand retail</b> in the UAE and Kuwait.</p>
-            <div style="margin-top: 40px; display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
-                <a href="#contact" class="btn btn-primary">START A PROJECT</a>
-                <a href="#work" class="btn btn-outline">SEE CASE STUDIES</a>
-            </div>
-        </div>
-    </section>
+        <dl class="metrics">
+          <div class="metric">
+            <dt class="metric__label">Years building data platforms</dt>
+            <dd class="metric__value">17+</dd>
+          </div>
+          <div class="metric">
+            <dt class="metric__label">Power BI dashboards delivered at SARA Group</dt>
+            <dd class="metric__value">30+</dd>
+          </div>
+          <div class="metric">
+            <dt class="metric__label">Faster report refresh after Power Query rework</dt>
+            <dd class="metric__value">60%</dd>
+          </div>
+        </dl>
+      </section>
 
-    <!-- Profile -->
-    <div class="container" id="about" style="padding-top: 80px;">
-        <div class="card reveal" style="padding: 50px; text-align: center; border: 1px solid rgba(255,255,255,0.05);">
-            <div class="tag" style="margin-bottom: 20px;">Profile</div>
-            <h2 style="font-size: 2.3rem; margin-bottom: 20px;">I build and run data platforms people can rely on</h2>
-            <p style="font-size: 1.1rem; color: var(--text-dim); line-height: 1.8; max-width: 900px; margin: 0 auto;">
-                My work is hands-on and end to end: understanding the business question, building on the systems you
-                already have, and delivering pipelines, data models and Power BI reporting with clear KPI definitions,
-                data-quality checks and access controls.
-            </p>
-            <div class="facts">
-                <span>17+ years experience</span>
-                <span>Dubai, UAE</span>
-                <span>Arabic &amp; English</span>
-                <span>Microsoft PL-300 certified</span>
-            </div>
-        </div>
-    </div>
+      <!-- Step 2: #work (project index), #services, #experience, #contact -->
 
-    <!-- Services -->
-    <div class="container" id="services">
-        <h2 class="section-title">How I Can Help</h2>
-        <div class="project-grid">
-            <div class="card reveal">
-                <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span
-                        class="tag">Power Query</span></div>
-                <h3>Power BI Dashboards &amp; Semantic Models</h3>
-                <p>New dashboards, or fixing slow and inconsistent ones: shared KPI definitions, clean data models,
-                    faster refreshes and row-level security.</p>
-            </div>
-            <div class="card reveal">
-                <div class="tags"><span class="tag">POS</span><span class="tag">Oracle Fusion</span><span
-                        class="tag">CRM</span></div>
-                <h3>Retail &amp; ERP Reporting Foundation</h3>
-                <p>Bring POS, ERP and CRM data into one reporting layer for sales, inventory, supply chain and
-                    finance, across brands and stores.</p>
-            </div>
-            <div class="card reveal">
-                <div class="tags"><span class="tag">Data Quality</span><span class="tag">Lineage</span><span
-                        class="tag">Access</span></div>
-                <h3>Data Quality &amp; KPI Governance</h3>
-                <p>Validation rules, KPI glossaries, lineage and workspace governance, so every published number can
-                    be traced back to its source.</p>
-            </div>
-            <div class="card reveal">
-                <div class="tags"><span class="tag">On-premises</span><span class="tag">RAG</span><span
-                        class="tag">Qdrant</span></div>
-                <h3>Private AI Search Over Your Data</h3>
-                <p>Ask questions of your documents and data with AI that runs on your own servers (Ollama, Qdrant,
-                    FastAPI), so sensitive data never leaves your environment.</p>
-            </div>
-        </div>
-    </div>
-
-    <!-- Case studies from real work -->
-    <div class="container" id="work" style="padding-top: 100px;">
-        <h2 class="section-title">Case Studies</h2>
-        <div class="project-grid">
-
-            <div class="card highlight reveal case">
-                <div class="tags"><span class="tag">Retail</span><span class="tag">UAE</span><span
-                        class="tag">Lakehouse</span><span class="tag">Power BI</span></div>
-                <h3>One Reporting Platform for a Multi-Brand Retailer</h3>
-                <p class="meta">SARA Group, Dubai · Data &amp; Analytics Consultant · 2020–2025</p>
-                <dl>
-                    <dt>Problem</dt>
-                    <dd>Each brand reported from separate POS, ERP and CRM sources, so sales, inventory and finance
-                        numbers did not line up.</dd>
-                    <dt>Approach</dt>
-                    <dd>Designed a shared lakehouse joining POS, Oracle Fusion ERP and CRM data. Agreed KPI
-                        definitions with business teams and added data-quality checks.</dd>
-                    <dt>Outcome</dt>
-                    <dd><b>30+ Power BI dashboards</b> on one foundation, and <b>60% faster report refreshes</b> after
-                        reworking Power Query transformations.</dd>
-                </dl>
-            </div>
-
-            <div class="card highlight reveal case">
-                <div class="tags"><span class="tag">Telecom</span><span class="tag">Regulator</span><span
-                        class="tag">Spark</span><span class="tag">Iceberg</span></div>
-                <h3>Traceable KPIs for Telecom Regulatory Reporting</h3>
-                <p class="meta">TDRA, Dubai · Technical Manager, Big Data Analytics · 2025–present</p>
-                <dl>
-                    <dt>Problem</dt>
-                    <dd>Operator data feeds arrive at scale, and published telecom KPIs must be checked and traced back
-                        to their source.</dd>
-                    <dt>Approach</dt>
-                    <dd>Built big-data pipelines with Spark, PySpark, Apache Iceberg and Trino/Hive, with validation
-                        rules, lineage tracking and SLA monitoring on each feed.</dd>
-                    <dt>Outcome</dt>
-                    <dd>Published KPIs that can be verified and traced to source, served through Power BI semantic
-                        models with role-based access.</dd>
-                </dl>
-            </div>
-
-            <div class="card reveal case">
-                <div class="tags"><span class="tag">Fashion Retail</span><span class="tag">Kuwait</span><span
-                        class="tag">Data Warehouse</span></div>
-                <h3>Data Warehouse for Store &amp; Merchandising Reporting</h3>
-                <p class="meta">Alyasra Fashion, Kuwait · Senior DWH &amp; BI Analyst · 2016–2020</p>
-                <dl>
-                    <dt>Problem</dt>
-                    <dd>Store operations, merchandising and finance needed consistent reporting from POS, inventory,
-                        finance and CRM systems.</dd>
-                    <dt>Approach</dt>
-                    <dd>Designed dimensional models, ETL pipelines and data marts, with ongoing data-quality and query
-                        performance work.</dd>
-                    <dt>Outcome</dt>
-                    <dd>Consistent data marts behind Power BI and Tableau reporting for business users.</dd>
-                </dl>
-            </div>
-
-            <div class="card reveal case">
-                <div class="tags"><span class="tag">Transport</span><span class="tag">Kuwait</span><span
-                        class="tag">Oracle</span><span class="tag">SQL Server</span></div>
-                <h3>Database Reliability &amp; Management Reporting</h3>
-                <p class="meta">KPTC, Kuwait · Senior DBA &amp; BI Developer · 2013–2016</p>
-                <dl>
-                    <dt>Problem</dt>
-                    <dd>Operational systems needed secure, available databases and reliable reports for managers.</dd>
-                    <dt>Approach</dt>
-                    <dd>Administered Oracle, SQL Server and MySQL for performance, security and availability. Built
-                        SQL, ETL, data-mart and SSRS reporting.</dd>
-                    <dt>Outcome</dt>
-                    <dd>Operational and management reporting on a stable database platform.</dd>
-                </dl>
-            </div>
-        </div>
-    </div>
-
-    <!-- Demo projects (sample data) -->
-    <div class="container" id="demos" style="padding-top: 100px;">
-        <h2 class="section-title">Demo Projects</h2>
-        <p class="demo-note">These demos run on generated sample data, not client data. They show the kind of
-            dashboards and pipelines I build. All code is on <a href="https://github.com/Mfawzycode/Portfolio"
-                style="color: var(--accent);">GitHub</a>.</p>
-        <div class="project-grid">
-            <div class="card reveal">
-                <div class="tags"><span class="tag">Demo</span><span class="tag">RAG</span><span
-                        class="tag">Python</span></div>
-                <h3>Chat With Your Data</h3>
-                <p>Ask questions of a sample sales warehouse in plain English.</p>
-                <div style="display: flex; gap: 10px;">
-                    <a href="09_ai_rag_system/app/index.html" class="btn btn-primary">TRY DEMO</a>
-                    <a href="https://github.com/Mfawzycode/Portfolio/tree/main/09_ai_rag_system"
-                        class="btn btn-outline">CODE</a>
-                </div>
-            </div>
-            <div class="card reveal">
-                <div class="tags"><span class="tag">Demo</span><span class="tag">Forecasting</span><span
-                        class="tag">Churn</span></div>
-                <h3>Demand Forecasting &amp; Churn</h3>
-                <p>Time-series sales forecasts and customer churn risk scoring.</p>
-                <a href="08_predictive_analytics/outputs/demand_intelligence_dashboard.html"
-                    class="btn btn-primary">VIEW DASHBOARD</a>
-            </div>
-            <div class="card reveal">
-                <div class="tags"><span class="tag">Demo</span><span class="tag">RFM</span><span
-                        class="tag">Cohorts</span></div>
-                <h3>Customer Segmentation</h3>
-                <p>RFM segments, cohort retention and lifetime value for a retailer.</p>
-                <a href="07_customer_analysis/outputs/customer_insights_dashboard.html" class="btn btn-primary">VIEW
-                    DASHBOARD</a>
-            </div>
-            <div class="card reveal">
-                <div class="tags"><span class="tag">Demo</span><span class="tag">Retail Finance</span><span
-                        class="tag">GMROI</span></div>
-                <h3>Retail Financial Health</h3>
-                <p>P&amp;L, GMROI and stock turnover in one view.</p>
-                <a href="04_financial_analysis/outputs/retail_finance_dashboard.html" class="btn btn-primary">VIEW
-                    DASHBOARD</a>
-            </div>
-            <div class="card reveal">
-                <div class="tags"><span class="tag">Demo</span><span class="tag">PySpark</span><span
-                        class="tag">Medallion</span></div>
-                <h3>Bronze → Silver → Gold Pipeline</h3>
-                <p>Layered ETL pipeline with a small data-quality web app.</p>
-                <a href="https://github.com/Mfawzycode/Portfolio/tree/main/02_etl_pipeline" class="btn btn-outline"
-                    target="_blank">VIEW CODE</a>
-            </div>
-            <div class="card reveal">
-                <div class="tags"><span class="tag">Demo</span><span class="tag">Data Quality</span></div>
-                <h3>Data Quality Checks</h3>
-                <p>Automated validation rules with a quality score per dataset.</p>
-                <a href="https://github.com/Mfawzycode/Portfolio/tree/main/03_data_quality" class="btn btn-outline"
-                    target="_blank">VIEW CODE</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Contact -->
-    <div class="container" id="contact" style="padding-top: 100px; margin-bottom: 60px;">
-        <div class="card reveal" style="padding: 50px; text-align: center;">
-            <div class="tag" style="margin-bottom: 20px;">Contact</div>
-            <h2 style="font-size: 2.2rem; margin-bottom: 15px;">Have a data or reporting problem?</h2>
-            <p style="color: var(--text-dim); max-width: 700px; margin: 0 auto;">Available for part-time and
-                project-based work across the UAE and GCC, remote or on-site in Dubai. Send a short note on what you
-                need and I'll reply within one working day.</p>
-            <div class="contact-links">
-                <a href="mailto:mohammadfawzy@live.com" class="btn btn-primary">EMAIL ME</a>
-                <a href="https://wa.me/971589346124" class="btn btn-outline" target="_blank">WHATSAPP</a>
-                <a href="https://www.linkedin.com/in/mohammadfelsayed" class="btn btn-outline"
-                    target="_blank">LINKEDIN</a>
-            </div>
-        </div>
-    </div>
-
-    <footer>
-        <p>&copy; 2026 M. Fawzy | <a href="https://github.com/Mfawzycode"
-                style="color: var(--accent); text-decoration: none;">GitHub @Mfawzycode</a></p>
-    </footer>
-
-    <script>
-        // Reveal Animations Logic
-        const revealElements = document.querySelectorAll(".reveal");
-        const revealOnScroll = () => {
-            for (let i = 0; i < revealElements.length; i++) {
-                let windowHeight = window.innerHeight;
-                let elementTop = revealElements[i].getBoundingClientRect().top;
-                let elementVisible = 150;
-                if (elementTop < windowHeight - elementVisible) {
-                    revealElements[i].classList.add("active");
-                }
-            }
-        };
-        window.addEventListener("scroll", revealOnScroll);
-        // Trigger once for items already visible
-        revealOnScroll();
-    </script>
-
+    </main>
+  </div>
 </body>
-
 </html>
