@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -85,7 +86,160 @@
         </dl>
       </section>
 
-      <!-- Step 2: #work (project index), #services, #experience, #contact -->
+      <!-- ============ 01 Selected work ============ -->
+      <section class="section" id="work" aria-labelledby="work-title">
+        <div class="section__head">
+          <span class="label">01</span>
+          <h2 id="work-title">Selected work</h2>
+        </div>
+
+        <div class="index">
+          <a class="index__row" href="./projects/tdra-regulatory-kpis.html">
+            <span class="index__no">01</span>
+            <span class="index__year">2025–</span>
+            <span class="index__body">
+              <span class="index__title">Traceable KPIs for telecom regulatory reporting</span>
+              <span class="index__sub">TDRA, Dubai. Pipelines, validation and lineage on operator data feeds.</span>
+              <span class="tags"><span class="tag">Spark</span><span class="tag">Iceberg</span><span class="tag">Trino</span><span class="tag">Power BI</span></span>
+            </span>
+            <span class="index__go" aria-hidden="true">→</span>
+          </a>
+          <a class="index__row" href="./projects/sara-retail-platform.html">
+            <span class="index__no">02</span>
+            <span class="index__year">2020–25</span>
+            <span class="index__body">
+              <span class="index__title">One reporting platform for a multi-brand retailer</span>
+              <span class="index__sub">SARA Group, Dubai. POS, Oracle Fusion and CRM in one lakehouse; 30+ dashboards.</span>
+              <span class="tags"><span class="tag">Lakehouse</span><span class="tag">Oracle Fusion</span><span class="tag">Power Query</span><span class="tag">DAX</span></span>
+            </span>
+            <span class="index__go" aria-hidden="true">→</span>
+          </a>
+          <a class="index__row" href="./projects/alyasra-data-warehouse.html">
+            <span class="index__no">03</span>
+            <span class="index__year">2016–20</span>
+            <span class="index__body">
+              <span class="index__title">Data warehouse for fashion retail reporting</span>
+              <span class="index__sub">Alyasra Fashion, Kuwait. Dimensional models and data marts for stores, merchandising and finance.</span>
+              <span class="tags"><span class="tag">Kimball</span><span class="tag">ETL</span><span class="tag">Power BI</span><span class="tag">Tableau</span></span>
+            </span>
+            <span class="index__go" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <p class="subhead">Demos · built on generated sample data, not client data</p>
+        <div class="index index--compact">
+          <a class="index__row" href="./09_ai_rag_system/app/index.html">
+            <span class="index__no">D1</span><span class="index__year">Python</span>
+            <span class="index__body"><span class="index__title">Chat with your data</span><span class="index__sub">Plain-English questions over a sample sales warehouse.</span></span>
+            <span class="index__go" aria-hidden="true">→</span>
+          </a>
+          <a class="index__row" href="./08_predictive_analytics/outputs/demand_intelligence_dashboard.html">
+            <span class="index__no">D2</span><span class="index__year">ML</span>
+            <span class="index__body"><span class="index__title">Demand forecasting &amp; churn</span><span class="index__sub">Time-series forecasts and churn risk scoring.</span></span>
+            <span class="index__go" aria-hidden="true">→</span>
+          </a>
+          <a class="index__row" href="./07_customer_analysis/outputs/customer_insights_dashboard.html">
+            <span class="index__no">D3</span><span class="index__year">RFM</span>
+            <span class="index__body"><span class="index__title">Customer segmentation</span><span class="index__sub">RFM segments, cohort retention and lifetime value.</span></span>
+            <span class="index__go" aria-hidden="true">→</span>
+          </a>
+          <a class="index__row" href="./04_financial_analysis/outputs/retail_finance_dashboard.html">
+            <span class="index__no">D4</span><span class="index__year">Finance</span>
+            <span class="index__body"><span class="index__title">Retail financial health</span><span class="index__sub">P&amp;L, GMROI and stock turnover in one view.</span></span>
+            <span class="index__go" aria-hidden="true">→</span>
+          </a>
+          <a class="index__row" href="https://github.com/Mfawzycode/Portfolio/tree/master/02_etl_pipeline">
+            <span class="index__no">D5</span><span class="index__year">PySpark</span>
+            <span class="index__body"><span class="index__title">Bronze → silver → gold pipeline</span><span class="index__sub">Layered ETL with a small data-quality web app. Code on GitHub.</span></span>
+            <span class="index__go" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ============ 02 Services ============ -->
+      <section class="section" id="services" aria-labelledby="services-title">
+        <div class="section__head">
+          <span class="label">02</span>
+          <h2 id="services-title">What I can do for you</h2>
+        </div>
+        <div class="services">
+          <article class="service">
+            <span class="label">A</span>
+            <h3>Power BI that people trust</h3>
+            <p>New dashboards, or fixing slow and inconsistent ones: one set of KPI definitions, clean semantic models, faster refreshes and row-level security.</p>
+          </article>
+          <article class="service">
+            <span class="label">B</span>
+            <h3>Retail &amp; ERP reporting foundation</h3>
+            <p>POS, Oracle Fusion and CRM data in one reporting layer for sales, inventory, supply chain and finance, across brands and stores.</p>
+          </article>
+          <article class="service">
+            <span class="label">C</span>
+            <h3>Data quality &amp; KPI governance</h3>
+            <p>Validation rules, KPI glossaries, lineage and access controls, so every published number traces back to its source.</p>
+          </article>
+          <article class="service">
+            <span class="label">D</span>
+            <h3>Private AI search over your data</h3>
+            <p>Question your documents and data with AI that runs on your own servers (Ollama, Qdrant, FastAPI). Nothing leaves your environment.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ============ 03 Experience ============ -->
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <div class="section__head">
+          <span class="label">03</span>
+          <h2 id="experience-title">Experience</h2>
+        </div>
+        <ol class="timeline" role="list">
+          <li class="timeline__row">
+            <span class="timeline__when">2025 — now</span>
+            <div><p class="timeline__role">Technical Manager, Big Data Analytics</p><p class="timeline__org">TDRA · Dubai</p></div>
+          </li>
+          <li class="timeline__row">
+            <span class="timeline__when">2020 — 2025</span>
+            <div><p class="timeline__role">Data &amp; Analytics Consultant</p><p class="timeline__org">SARA Group, multi-brand retail · Dubai</p></div>
+          </li>
+          <li class="timeline__row">
+            <span class="timeline__when">2016 — 2020</span>
+            <div><p class="timeline__role">Senior Data Warehouse &amp; BI Analyst</p><p class="timeline__org">Alyasra Fashion · Kuwait</p></div>
+          </li>
+          <li class="timeline__row">
+            <span class="timeline__when">2013 — 2016</span>
+            <div><p class="timeline__role">Senior DBA &amp; BI Developer</p><p class="timeline__org">KPTC · Kuwait</p></div>
+          </li>
+          <li class="timeline__row">
+            <span class="timeline__when">2006 — 2013</span>
+            <div><p class="timeline__role">Systems &amp; IT roles</p><p class="timeline__org">Futurekid, Quattro Trading, SAS Egypt · Kuwait &amp; Egypt</p></div>
+          </li>
+        </ol>
+        <dl class="facts">
+          <dt>Certified</dt><dd>Microsoft Power BI Data Analyst (PL-300) · MCSA: SQL Server 2012 · Azure Infrastructure (533) · CDMP, in progress</dd>
+          <dt>Education</dt><dd>B.Sc., Minufiya University, Egypt</dd>
+        </dl>
+        <p style="margin-top: var(--space-l)"><a class="link-arrow" href="./cv.html">Full CV</a></p>
+      </section>
+
+      <!-- ============ 04 Contact ============ -->
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <div class="section__head">
+          <span class="label">04</span>
+          <h2 id="contact-title">Contact</h2>
+        </div>
+        <p class="contact__line">Have a reporting problem? <a href="mailto:mohammadfawzy@live.com">Write to me.</a></p>
+        <p class="hero__lead">Part-time or project-based, remote across the GCC or on-site in Dubai. A few lines on what you need is enough; I reply within one working day.</p>
+        <dl class="facts contact__list">
+          <dt>Email</dt><dd><a href="mailto:mohammadfawzy@live.com">mohammadfawzy@live.com</a></dd>
+          <dt>WhatsApp</dt><dd><a href="https://wa.me/971589346124" rel="noopener">+971 58 934 6124</a></dd>
+          <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mohammadfelsayed" rel="noopener">in/mohammadfelsayed</a></dd>
+        </dl>
+      </section>
+
+      <footer class="footer mono">
+        <span>© 2026 Mohamed Fawzy</span>
+        <span>Static HTML &amp; CSS · hosted on GitHub Pages</span>
+      </footer>
 
     </main>
   </div>
