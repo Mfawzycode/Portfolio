@@ -1,36 +1,53 @@
-# 🤖 AI RAG System - "Chat with your Data"
+# Chat with your data — RAG demo
 
-A sophisticated Retrieval-Augmented Generation (RAG) system that enables natural language interaction with structured data.
+**Live demo:** https://mfawzycode.github.io/Portfolio/09_ai_rag_system/app/
 
-## 🌟 Overview
+An interactive demo of retrieval-augmented question answering over business documents.
+It covers five use cases: retail operations, a telecom KPI desk, finance and reporting,
+an HR and policy helpdesk, and data governance. Questions can be in English or Arabic.
 
-This project demonstrates the bridge between unstructured natural language and structured corporate data (CSV/SQL). By using a RAG architecture, users can ask complex questions about their datasets and receive context-aware, AI-generated insights without writing a single line of SQL.
+## How to demo it
 
-## 🧠 What is RAG?
+1. Pick a use case in the left bar, or leave it on *All use cases*.
+2. Tap a sample question, or type your own.
+3. Read the answer and its numbered sources, then open **Retrieval trace** to see the search
+   terms, the top 3 passages and how each one scored.
+4. Ask something off-topic, such as the weather. The demo refuses instead of inventing an answer.
 
-**Retrieval-Augmented Generation** enhances the responses of Large Language Models by providing them with specific, retrieved context from a private database.
-1. **User Query**: "Which department has the highest readmission rate?"
-2. **Retrieval**: The engine searches the database/CSV for relevant data points.
-3. **Augmentation**: The data is fed into the LLM as "Context".
-4. **Generation**: The AI provides a human-readable answer: "The Cardiology department has a 24% readmission rate, which is 5% above the benchmark."
+## How the browser demo works
 
-## 🎯 Key Features
+- `app/knowledge-base.js` holds 27 short passages (all invented) with their source document and use case.
+- `app/index.html` tokenises English and Arabic text (Arabic letters are normalised and the
+  article "ال" is stripped), expands a few synonyms, and ranks passages with **BM25**.
+- An answer is given only when the top passage scores 2.2 or more **and** contains at least half
+  of the question's terms. Otherwise the demo says it can't find the answer.
+- Answers quote the best one or two passages and cite them. No language model runs in the page,
+  and nothing is sent anywhere.
 
-- **Natural Language to Query**: Translates human questions into data retrieval logic.
-- **Multi-Source Retrieval**: Supports both CSV files and SQLite databases.
-- **Insight Generation**: Provides strategic "Actionable Takeaways" alongside results.
-- **Modern Interactive UI**: A sleek chat interface for a "premium" user experience.
+## How a production version differs
+
+| Step | This demo | Production (on-premises) |
+|---|---|---|
+| Index | BM25 over passages in the browser | Embeddings stored in **Qdrant** |
+| Retrieve | Keyword scoring | Vector search, filtered by use case and user access |
+| Answer | Quotes the best passages | A local model via **Ollama** writes the answer from those passages |
+| Serve | Static page | **FastAPI** service with an audit log |
 
 ---
 
-## 📁 Project Structure
+## Original Python prototype
+
+The `scripts/` folder holds the first prototype, which answers questions over `data/knowledge_base.csv`
+and `data/warehouse.db`.
+
+### Project structure
 
 ```
 09_ai_rag_system/
 ├── README.md
 ├── app/
-│   ├── index.html           # 🌐 Interactive Chat Interface
-│   └── assets/              # App-specific styling
+│   ├── index.html           # Interactive demo page
+│   └── knowledge-base.js    # Sample passages for the demo
 ├── scripts/
 │   ├── rag_engine.py        # ⚙️ retrieval & logic engine
 │   └── data_seeding.py      # 🛠️ database preparation
