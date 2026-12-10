@@ -1,0 +1,7 @@
+run_id,batch_id,level,severity,rule,detail,rows_affected
+run-20261210T070122-1b789d,A-20261005-6b63dd50,row,warning,reported_cssr_mismatch,40 rows differ from recomputed CSSR by up to 0.90 pp (tolerance 0.2),40
+run-20261210T070122-1b789d,A-20261021-a0812a8a,row,error,non_negative,2 rows quarantined,2
+run-20261210T070122-1b789d,A-20261021-a0812a8a,row,error,drops_le_success,1 rows quarantined,1
+run-20261210T070122-1b789d,C-20261009-4eaa0635,batch,error,duplicate_rows,"6 repeated (date, operator, cell_id) rows",6
+run-20261210T070122-1b789d,C-20261027-f3765697,batch,error,schema_match,"missing ['call_drops'], unexpected ['drops']",40
+run-20261210T070122-1b789d,,run,error,missing_submission,Operator B 2026-10-30 not received,0

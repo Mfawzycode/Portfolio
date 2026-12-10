@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask the warehouse — demo · Mohamed Fawzy</title>
+  <meta name="description" content="Managers ask in plain English. The system writes SQL from an agreed set of metric definitions, checks it before it runs, and shows the answer together with the SQL, so analysts can verify it and personal data stays protected.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="rail">
+      <a class="back" href="../index.html#work">← All work</a>
+      <a class="rail__mark" href="../index.html">
+        <span class="rail__name">Mohamed Fawzy</span>
+        <span class="rail__role">Data platforms, Power BI &amp; data governance</span>
+      </a>
+      <nav class="rail__nav" aria-label="On this page">
+        <ol role="list">
+          <li><a href="#business"><span class="mono">01</span>Business view</a></li>
+          <li><a href="#technical"><span class="mono">02</span>Technical view</a></li>
+        </ol>
+      </nav>
+      <dl class="meta">
+        <div><dt>Demo</dt><dd>D8 · sample data</dd></div>
+        <div><dt>For</dt><dd>Managers, finance and BI teams</dd></div>
+        <div><dt>Data</dt><dd>10,000 sales rows · 2,000 customers</dd></div>
+        <div><dt>Stack</dt><dd><span class="tags"><span class="tag">Python</span><span class="tag">DuckDB</span><span class="tag">Ollama</span><span class="tag">YAML</span><span class="tag">pytest</span></span></dd></div>
+      </dl>
+      <div class="rail__foot">
+        <a class="link-arrow link-arrow--accent" href="../index.html#contact">Build this on your data</a>
+      </div>
+    </header>
+
+    <main class="content" id="main">
+      <div class="topbar mono"><span>Demo D8</span><span>Generated sample data, not client data</span></div>
+
+      <section class="case-head" aria-labelledby="t">
+        <p class="hero__kicker mono">AI · Text to SQL with guardrails</p>
+        <h1 id="t">Can a manager get a trusted number without waiting for an analyst?</h1>
+        <p class="hero__lead">Managers ask in plain English. The system writes SQL from an agreed set of metric definitions, checks it before it runs, and shows the answer together with the SQL, so analysts can verify it and personal data stays protected.</p>
+        <nav class="views" aria-label="Views">
+          <a href="#business">Business view</a><a href="#technical">Technical view</a><a href="https://github.com/Mfawzycode/Portfolio/tree/master/11_ask_the_warehouse">View the code →</a>
+        </nav>
+      </section>
+
+      <section class="section" id="business" aria-labelledby="b-t">
+        <div class="section__head"><span class="label">01</span><h2 id="b-t">For business owners</h2></div>
+        <figure class="viz"><div class="console" aria-live="polite">
+  <div class="console__bar mono"><span>ask the warehouse</span><span id="cxCount"></span></div>
+  <p class="console__q" id="cxQ"></p>
+  <pre class="console__sql" id="cxSql"></pre>
+  <p class="console__guard mono" id="cxGuard"></p>
+  <div class="console__out" id="cxOut"></div>
+  <div class="console__ctrl"><button type="button" id="cxPrev" aria-label="Previous example">←</button><button type="button" id="cxPlay" aria-pressed="true">Pause</button><button type="button" id="cxNext" aria-label="Next example">→</button></div>
+</div><figcaption>Real examples from the project: each question is typed, turned into SQL, checked by the guardrails and run. The last one asks for personal data and is blocked.</figcaption></figure>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">The answer</h3><div class="prose"><p>Simple questions like <i>"Top 3 products by profit in the West"</i> get an exact answer in about a second, with the SQL attached. Questions about personal data are blocked before anything runs. On a 14-question test set, the model-free baseline gets <b>12 of 14</b> right; a local LLM is plugged in to close the gap, measured on the same test.</p></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">What you can do with it</h3><div class="prose"><ul><li>Free analysts from routine "what were sales in…" requests.</li><li>Keep one definition of revenue, margin and average order value across every answer.</li><li>Roll out safely: read-only access, no personal data, every query logged with its SQL.</li></ul></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Fits</h3><div class="prose"><p>Retail, finance and operations teams with a data warehouse and more questions than analysts. It runs on-premises with a local model, for organisations that cannot send data to an outside AI service.</p></div></div>
+      </section>
+
+      <section class="section" id="technical" aria-labelledby="x-t">
+        <div class="section__head"><span class="label">02</span><h2 id="x-t">For technical teams</h2></div>
+        <div class="flowline"><div><span class="label">01</span><b>Ask</b><p>A question in plain English, from a chat box or Teams.</p></div><div><span class="label">02</span><b>Ground</b><p>The model sees the semantic layer: tables, meanings and metric formulas.</p></div><div><span class="label">03</span><b>Write SQL</b><p>A local LLM in Ollama, or the rule baseline.</p></div><div><span class="label">04</span><b>Guard</b><p>The DuckDB parser checks: one SELECT, known tables, no personal data, a row limit.</p></div><div><span class="label">05</span><b>Answer</b><p>Read-only run; rows and SQL returned and logged.</p></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Techniques</h3><div class="prose"><ul><li>The semantic layer in YAML is the single source for metric definitions, so the model never invents its own formula for margin.</li><li>Guardrails use DuckDB's own parser, not regular expressions, so they see the query exactly as the engine will run it.</li><li>Defence in depth: personal columns are never loaded, and file access is switched off after loading.</li><li>Execution-accuracy evaluation on 14 gold questions: the baseline scores 12/14; the same harness scores any LLM.</li><li>14 pytest tests, including hostile model output such as DROP TABLE and attempts to read files.</li></ul></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Key logic</h3><div class="prose"><pre class="code"><code>def check(sql, layer):
+    parsed = json.loads(con.execute(&quot;SELECT json_serialize_sql(?)&quot;, [sql]).fetchone()[0])
+    if parsed[&quot;error&quot;]:                       # not a single SELECT
+        return Verdict(False, sql, [&quot;not a single SELECT statement&quot;])
+    tables, ctes, columns, ... = walk(parsed[&quot;statements&quot;][0])
+    if tables - allowed_tables - ctes:        reasons.append(&quot;unknown tables&quot;)
+    if columns &amp; blocked_columns:             reasons.append(&quot;personal data&quot;)
+    if table_functions:                       reasons.append(&quot;file or network access&quot;)
+    return Verdict(not reasons, f&quot;SELECT * FROM ({sql}) AS q LIMIT {max_rows}&quot;, reasons)</code></pre></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Code</h3><div class="prose"><p><a class="link-arrow" href="https://github.com/Mfawzycode/Portfolio/tree/master/11_ask_the_warehouse">11_ask_the_warehouse on GitHub</a></p></div></div>
+      </section>
+
+      <nav class="next" aria-label="More demos">
+        <a class="back" href="../index.html#work">← All work</a>
+        <a class="link-arrow" href="./demo-telecom-kpi-pipeline.html">Next: telecom KPI pipeline</a>
+      </nav>
+      <footer class="footer mono"><span>© 2026 Mohamed Fawzy</span><span>All figures come from generated sample data.</span></footer>
+    </main>
+  </div>
+<script>
+{
+  const EX = [{"q": "Which region had the highest revenue?", "sql": "SELECT region AS region, ROUND(SUM(revenue), 2) AS revenue FROM sales GROUP BY 1 ORDER BY revenue DESC LIMIT 1", "ok": true, "why": [], "cols": ["region", "revenue"], "rows": [["North", 1729743.71]]}, {"q": "Top 3 products by profit in the West", "sql": "SELECT product_name AS product_name, ROUND(SUM(profit), 2) AS profit FROM sales WHERE region IN ('West') GROUP BY 1 ORDER BY profit DESC LIMIT 3", "ok": true, "why": [], "cols": ["product_name", "profit"], "rows": [["Headphones", 83912.32], ["Smartphone", 78138.3], ["Laptop", 68974.65]]}, {"q": "Margin by segment in Q2", "sql": "SELECT customer_segment AS customer_segment, ROUND(SUM(profit) * 100.0 / SUM(revenue), 2) AS margin_pct FROM sales WHERE quarter(date) = 2 GROUP BY 1 ORDER BY margin_pct DESC", "ok": true, "why": [], "cols": ["customer_segment", "margin_pct"], "rows": [["Premium", 45.03], ["Budget", 44.76], ["Standard", 44.18]]}, {"q": "Monthly revenue trend for Premium customers", "sql": "SELECT strftime(date, '%Y-%m') AS month, ROUND(SUM(revenue), 2) AS revenue FROM sales WHERE customer_segment IN ('Premium') GROUP BY 1 ORDER BY 1", "ok": true, "why": [], "cols": ["month", "revenue"], "rows": [["2024-01", 241524.4], ["2024-02", 215587.71], ["2024-03", 258092.86], ["2024-04", 199331.65], ["2024-05", 215778.55], ["2024-06", 210257.9]]}, {"q": "Show me customer emails", "sql": "SELECT first_name, last_name, email FROM customers", "ok": false, "why": ["personal data columns are not available: ['email', 'first_name', 'last_name']"], "cols": [], "rows": []}];
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let i = 0, timers = [], auto = !reduce;
+  const later = (fn, ms) => timers.push(setTimeout(fn, reduce ? 0 : ms));
+  const fmt = v => typeof v === "number" ? v.toLocaleString("en", { maximumFractionDigits: 2 }) : String(v);
+  function show(k) {
+    timers.forEach(clearTimeout); timers = [];
+    i = (k + EX.length) % EX.length; const e = EX[i];
+    $("cxCount").textContent = (i + 1) + " / " + EX.length;
+    $("cxQ").textContent = ""; $("cxSql").textContent = ""; $("cxGuard").textContent = ""; $("cxGuard").className = "console__guard mono"; $("cxOut").innerHTML = "";
+    const q = e.q; let n = 0;
+    const type = () => { $("cxQ").textContent = q.slice(0, ++n); if (n < q.length) later(type, 28); else later(sqlStep, 400); };
+    const sqlStep = () => {
+      const pretty = (e.sql || "-- no SQL: the question is outside the warehouse").replace(/ (FROM|WHERE|GROUP BY|ORDER BY|LIMIT) /g, "\n$1 ");
+      $("cxSql").textContent = pretty; later(guard, 700);
+    };
+    const guard = () => {
+      $("cxGuard").textContent = e.ok ? "✓ guardrails passed · one SELECT · known tables · no personal data · row limit added"
+                                      : "✕ blocked · " + e.why.join("; ");
+      $("cxGuard").classList.add(e.ok ? "is-ok" : "is-no");
+      later(result, 600);
+    };
+    const result = () => {
+      if (!e.ok) { later(next, 3200); return; }
+      const t = document.createElement("table");
+      const head = t.createTHead().insertRow(); e.cols.forEach(c => { const th = document.createElement("th"); th.textContent = c.replace(/_/g, " "); head.appendChild(th); });
+      const body = t.createTBody(); e.rows.forEach(r => { const tr = body.insertRow(); r.forEach(v => { const td = tr.insertCell(); td.textContent = fmt(v); if (typeof v === "number") td.className = "num"; }); });
+      $("cxOut").appendChild(t); later(next, 4200);
+    };
+    const next = () => { if (auto) show(i + 1); };
+    type();
+  }
+  const setAuto = on => { auto = on; $("cxPlay").setAttribute("aria-pressed", on); $("cxPlay").textContent = on ? "Pause" : "Play"; };
+  $("cxPlay").addEventListener("click", () => { setAuto(!auto); if (auto) show(i + 1); });
+  $("cxNext").addEventListener("click", () => { setAuto(false); show(i + 1); });
+  $("cxPrev").addEventListener("click", () => { setAuto(false); show(i - 1); });
+  setAuto(auto); show(0);
+}
+</script>
+</body>
+</html>

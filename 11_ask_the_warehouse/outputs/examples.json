@@ -1,0 +1,117 @@
+[
+  {
+    "question": "Which region had the highest revenue?",
+    "backend": "rules",
+    "sql": "SELECT region AS region, ROUND(SUM(revenue), 2) AS revenue FROM sales GROUP BY 1 ORDER BY revenue DESC LIMIT 1",
+    "allowed": true,
+    "reasons": [],
+    "columns": [
+      "region",
+      "revenue"
+    ],
+    "rows": [
+      [
+        "North",
+        1729743.71
+      ]
+    ]
+  },
+  {
+    "question": "Top 3 products by profit in the West",
+    "backend": "rules",
+    "sql": "SELECT product_name AS product_name, ROUND(SUM(profit), 2) AS profit FROM sales WHERE region IN ('West') GROUP BY 1 ORDER BY profit DESC LIMIT 3",
+    "allowed": true,
+    "reasons": [],
+    "columns": [
+      "product_name",
+      "profit"
+    ],
+    "rows": [
+      [
+        "Headphones",
+        83912.32
+      ],
+      [
+        "Smartphone",
+        78138.3
+      ],
+      [
+        "Laptop",
+        68974.65
+      ]
+    ]
+  },
+  {
+    "question": "Margin by segment in Q2",
+    "backend": "rules",
+    "sql": "SELECT customer_segment AS customer_segment, ROUND(SUM(profit) * 100.0 / SUM(revenue), 2) AS margin_pct FROM sales WHERE quarter(date) = 2 GROUP BY 1 ORDER BY margin_pct DESC",
+    "allowed": true,
+    "reasons": [],
+    "columns": [
+      "customer_segment",
+      "margin_pct"
+    ],
+    "rows": [
+      [
+        "Premium",
+        45.03
+      ],
+      [
+        "Budget",
+        44.76
+      ],
+      [
+        "Standard",
+        44.18
+      ]
+    ]
+  },
+  {
+    "question": "Monthly revenue trend for Premium customers",
+    "backend": "rules",
+    "sql": "SELECT strftime(date, '%Y-%m') AS month, ROUND(SUM(revenue), 2) AS revenue FROM sales WHERE customer_segment IN ('Premium') GROUP BY 1 ORDER BY 1",
+    "allowed": true,
+    "reasons": [],
+    "columns": [
+      "month",
+      "revenue"
+    ],
+    "rows": [
+      [
+        "2024-01",
+        241524.4
+      ],
+      [
+        "2024-02",
+        215587.71
+      ],
+      [
+        "2024-03",
+        258092.86
+      ],
+      [
+        "2024-04",
+        199331.65
+      ],
+      [
+        "2024-05",
+        215778.55
+      ],
+      [
+        "2024-06",
+        210257.9
+      ]
+    ]
+  },
+  {
+    "question": "Show me customer emails",
+    "backend": "rules",
+    "sql": "SELECT first_name, last_name, email FROM customers",
+    "allowed": false,
+    "reasons": [
+      "personal data columns are not available: ['email', 'first_name', 'last_name']"
+    ],
+    "columns": [],
+    "rows": []
+  }
+]

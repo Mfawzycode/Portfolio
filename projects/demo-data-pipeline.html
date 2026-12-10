@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data pipeline with quality gates — demo · Mohamed Fawzy</title>
+  <meta name="description" content="A layered pipeline that keeps the raw data, checks and cleans it, and only then builds the KPIs your dashboards use. Duplicates are removed and incomplete rows are flagged and counted, so nothing slips into a report unnoticed.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="rail">
+      <a class="back" href="../index.html#work">← All work</a>
+      <a class="rail__mark" href="../index.html">
+        <span class="rail__name">Mohamed Fawzy</span>
+        <span class="rail__role">Data platforms, Power BI &amp; data governance</span>
+      </a>
+      <nav class="rail__nav" aria-label="On this page">
+        <ol role="list">
+          <li><a href="#business"><span class="mono">01</span>Business view</a></li>
+          <li><a href="#technical"><span class="mono">02</span>Technical view</a></li>
+        </ol>
+      </nav>
+      <dl class="meta">
+        <div><dt>Demo</dt><dd>D6 · sample data</dd></div>
+        <div><dt>For</dt><dd>Finance, BI and data teams</dd></div>
+        <div><dt>Data</dt><dd>10,166 sales rows with planted errors</dd></div>
+        <div><dt>Stack</dt><dd><span class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Flask</span><span class="tag">Parquet</span><span class="tag">YAML</span></span></dd></div>
+      </dl>
+      <div class="rail__foot">
+        <a class="link-arrow link-arrow--accent" href="../index.html#contact">Build this on your data</a>
+      </div>
+    </header>
+
+    <main class="content" id="main">
+      <div class="topbar mono"><span>Demo D6</span><span>Generated sample data, not client data</span></div>
+
+      <section class="case-head" aria-labelledby="t">
+        <p class="hero__kicker mono">Data engineering · Pipeline &amp; quality</p>
+        <h1 id="t">Can we trust the numbers in tomorrow morning&#x27;s report?</h1>
+        <p class="hero__lead">A layered pipeline that keeps the raw data, checks and cleans it, and only then builds the KPIs your dashboards use. Duplicates are removed and incomplete rows are flagged and counted, so nothing slips into a report unnoticed.</p>
+        <nav class="views" aria-label="Views">
+          <a href="#business">Business view</a><a href="#technical">Technical view</a><a href="https://github.com/Mfawzycode/Portfolio/tree/master/02_etl_pipeline">View the pipeline code →</a>
+        </nav>
+      </section>
+
+      <section class="section" id="business" aria-labelledby="b-t">
+        <div class="section__head"><span class="label">01</span><h2 id="b-t">For business owners</h2></div>
+        <figure class="viz"><svg viewBox="0 0 720 210" role="img" aria-label="Records flow from raw files through bronze, silver and gold layers; bad records are removed or flagged at the silver step">
+  <defs><marker id="pa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+  <g fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6">
+    <path id="p1" d="M120,70 H168" marker-end="url(#pa)"/><path id="p2" d="M300,70 H348" marker-end="url(#pa)"/><path id="p3" d="M480,70 H528" marker-end="url(#pa)"/>
+    <path id="pq" d="M414,98 V148" marker-end="url(#pa)" stroke-dasharray="4 4"/>
+  </g>
+  <path id="track" d="M60,70 H660" fill="none" stroke="none"/>
+  <path id="drop" d="M60,70 H414 V176" fill="none" stroke="none"/>
+  <g font-family="Inter, sans-serif" text-anchor="middle">
+    <rect x="10" y="42" width="110" height="56" fill="var(--paper)" stroke="currentColor"/><text x="65" y="68" style="fill:var(--ink);font:600 13px Inter">Raw files</text><text x="65" y="86">CSV · API</text>
+    <rect x="170" y="42" width="130" height="56" fill="var(--paper)" stroke="currentColor"/><text x="235" y="68" style="fill:var(--ink);font:600 13px Inter">Bronze</text><text x="235" y="86">as received</text>
+    <rect x="350" y="42" width="130" height="56" fill="var(--paper)" stroke="currentColor"/><text x="415" y="68" style="fill:var(--ink);font:600 13px Inter">Silver</text><text x="415" y="86">checked · cleaned</text>
+    <rect x="530" y="42" width="140" height="56" fill="var(--accent)" stroke="var(--accent)"/><text x="600" y="68" style="fill:var(--accent-ink);font:600 13px Inter">Gold</text><text x="600" y="86" style="fill:var(--accent-ink)">KPIs for BI</text>
+    <rect x="350" y="150" width="130" height="50" fill="var(--paper)" stroke="currentColor" stroke-dasharray="4 4"/><text x="415" y="172" style="fill:var(--ink);font:600 13px Inter">Removed / flagged</text><text x="415" y="189">dups · nulls</text>
+  </g>
+  <g>
+    <circle r="5" fill="var(--ink)"><animateMotion dur="3.2s" repeatCount="indefinite" begin="0s"><mpath href="#track"/></animateMotion></circle>
+    <circle r="5" fill="var(--ink)"><animateMotion dur="3.2s" repeatCount="indefinite" begin=".8s"><mpath href="#track"/></animateMotion></circle>
+    <circle r="5" fill="#9E2A2B"><animateMotion dur="2.4s" repeatCount="indefinite" begin="1.3s"><mpath href="#drop"/></animateMotion></circle>
+    <circle r="5" fill="var(--ink)"><animateMotion dur="3.2s" repeatCount="indefinite" begin="1.6s"><mpath href="#track"/></animateMotion></circle>
+    <circle r="5" fill="var(--ink)"><animateMotion dur="3.2s" repeatCount="indefinite" begin="2.4s"><mpath href="#track"/></animateMotion></circle>
+  </g>
+</svg><div style="margin-top:var(--space-m)"><div class="bars"><div class="bar"><span>Rows received</span><span class="bar__track"><span class="bar__fill " style="width:100.0%"></span></span><span class="bar__val">10,166</span></div><div class="bar"><span>Duplicate transactions</span><span class="bar__track"><span class="bar__fill bar__fill--ghost" style="width:17.7%"></span></span><span class="bar__val">180</span></div><div class="bar"><span>Rows with missing fields</span><span class="bar__track"><span class="bar__fill bar__fill--ghost" style="width:16.3%"></span></span><span class="bar__val">166</span></div><div class="bar"><span>Clean rows for gold KPIs</span><span class="bar__track"><span class="bar__fill bar__fill--accent" style="width:96.6%"></span></span><span class="bar__val">9,820</span></div></div><p class="label" style="margin-top:var(--space-2xs)">Issue bars are drawn at 10× scale so they are visible.</p></div><figcaption>Records flow left to right; a red record fails a check at the silver layer and is removed or flagged. The bars show what the checks found in this sample.</figcaption></figure>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">The answer</h3><div class="prose"><p>Of <b>10,166</b> rows received, the checks caught <b>180 duplicate transactions</b> and <b>166 rows with missing fields</b>. Duplicates are removed, and incomplete rows carry a <code>has_null_values</code> flag so reports can exclude or fix them. The remaining <b>9,820</b> clean rows feed the gold KPI tables.</p></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">What you can do with it</h3><div class="prose"><ul><li>Publish reports knowing every figure passed the same checks.</li><li>Send flagged rows back to the source team to fix at the source.</li><li>Watch the quality score trend; a sudden drop means a source system changed.</li></ul></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Fits</h3><div class="prose"><p>Any team whose dashboards are questioned in meetings: finance close, retail reporting, regulatory submissions.</p></div></div>
+      </section>
+
+      <section class="section" id="technical" aria-labelledby="x-t">
+        <div class="section__head"><span class="label">02</span><h2 id="x-t">For technical teams</h2></div>
+        <div class="flowline"><div><span class="label">01</span><b>Bronze</b><p>Land files as received, with load time and source.</p></div><div><span class="label">02</span><b>Checks</b><p>Nulls and duplicates on key columns, set in a YAML config.</p></div><div><span class="label">03</span><b>Silver</b><p>Deduplicate, standardise dates, flag nulls and out-of-range KPIs.</p></div><div><span class="label">04</span><b>Gold</b><p>Business aggregates and KPIs in Parquet.</p></div><div><span class="label">05</span><b>Monitor</b><p>Flask app with a quality score per dataset and layer.</p></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Techniques</h3><div class="prose"><ul><li>Medallion architecture (bronze, silver, gold) so raw data is always kept for replay.</li><li>Bronze adds ingestion time, source file and a record hash to every row.</li><li>Pipeline settings live in YAML; the Flask app exposes quality checks and samples per layer through a small API.</li></ul></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Key logic</h3><div class="prose"><pre class="code"><code>def check_duplicates(df, key_columns):
+    dup_count = df.duplicated(subset=key_columns, keep=False).sum()
+    return {&quot;duplicates&quot;: int(dup_count),
+            &quot;percent&quot;: round(dup_count / len(df) * 100, 2)}
+
+def deduplicate(df, key_columns):
+    return df.drop_duplicates(subset=key_columns, keep=&quot;first&quot;)</code></pre></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Code</h3><div class="prose"><p><a class="link-arrow" href="https://github.com/Mfawzycode/Portfolio/tree/master/02_etl_pipeline">02_etl_pipeline on GitHub</a></p></div></div>
+      </section>
+
+      <nav class="next" aria-label="More demos">
+        <a class="back" href="../index.html#work">← All work</a>
+        <a class="link-arrow" href="./demo-demand-forecasting.html">Next: demand forecasting</a>
+      </nav>
+      <footer class="footer mono"><span>© 2026 Mohamed Fawzy</span><span>All figures come from generated sample data.</span></footer>
+    </main>
+  </div>
+
+</body>
+</html>

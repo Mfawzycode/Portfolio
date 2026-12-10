@@ -1,0 +1,4 @@
+operator,month,cssr_ok,drop_ok,availability_ok,data_complete
+Operator A,2026-10,true,true,true,true
+Operator B,2026-10,true,true,false,false
+Operator C,2026-10,true,true,true,false

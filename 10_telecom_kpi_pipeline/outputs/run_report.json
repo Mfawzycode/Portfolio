@@ -1,0 +1,116 @@
+{
+  "run_id": "run-20261210T070122-1b789d",
+  "files_received": 92,
+  "batches": {
+    "accepted": 89,
+    "accepted_with_rejects": 1,
+    "quarantined": 2
+  },
+  "rows_received": 3686,
+  "rows_in_silver": 3598,
+  "findings": [
+    {
+      "batch_id": "C-20261009-4eaa0635",
+      "level": "batch",
+      "severity": "error",
+      "rule": "duplicate_rows",
+      "detail": "6 repeated (date, operator, cell_id) rows"
+    },
+    {
+      "batch_id": "C-20261027-f3765697",
+      "level": "batch",
+      "severity": "error",
+      "rule": "schema_match",
+      "detail": "missing ['call_drops'], unexpected ['drops']"
+    },
+    {
+      "batch_id": "A-20261005-6b63dd50",
+      "level": "row",
+      "severity": "warning",
+      "rule": "reported_cssr_mismatch",
+      "detail": "40 rows differ from recomputed CSSR by up to 0.90 pp (tolerance 0.2)"
+    },
+    {
+      "batch_id": "A-20261021-a0812a8a",
+      "level": "row",
+      "severity": "error",
+      "rule": "non_negative",
+      "detail": "2 rows quarantined"
+    },
+    {
+      "batch_id": "A-20261021-a0812a8a",
+      "level": "row",
+      "severity": "error",
+      "rule": "drops_le_success",
+      "detail": "1 rows quarantined"
+    },
+    {
+      "batch_id": null,
+      "level": "run",
+      "severity": "error",
+      "rule": "missing_submission",
+      "detail": "Operator B 2026-10-30 not received"
+    }
+  ],
+  "kpis": [
+    {
+      "operator": "Operator A",
+      "month": "2026-10",
+      "cssr_pct": 99.074,
+      "drop_rate_pct": 0.888,
+      "availability_pct": 99.974,
+      "reported_cssr_pct": 99.099,
+      "days_used": 31,
+      "days_in_month": 31,
+      "cell_days": 1238
+    },
+    {
+      "operator": "Operator B",
+      "month": "2026-10",
+      "cssr_pct": 98.882,
+      "drop_rate_pct": 0.888,
+      "availability_pct": 99.566,
+      "reported_cssr_pct": 98.882,
+      "days_used": 30,
+      "days_in_month": 31,
+      "cell_days": 1200
+    },
+    {
+      "operator": "Operator C",
+      "month": "2026-10",
+      "cssr_pct": 98.687,
+      "drop_rate_pct": 0.898,
+      "availability_pct": 99.968,
+      "reported_cssr_pct": 98.688,
+      "days_used": 29,
+      "days_in_month": 31,
+      "cell_days": 1160
+    }
+  ],
+  "sla": [
+    {
+      "operator": "Operator A",
+      "month": "2026-10",
+      "cssr_ok": true,
+      "drop_ok": true,
+      "availability_ok": true,
+      "data_complete": true
+    },
+    {
+      "operator": "Operator B",
+      "month": "2026-10",
+      "cssr_ok": true,
+      "drop_ok": true,
+      "availability_ok": false,
+      "data_complete": false
+    },
+    {
+      "operator": "Operator C",
+      "month": "2026-10",
+      "cssr_ok": true,
+      "drop_ok": true,
+      "availability_ok": true,
+      "data_complete": false
+    }
+  ]
+}

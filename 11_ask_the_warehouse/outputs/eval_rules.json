@@ -1,0 +1,93 @@
+{
+  "backend": "rules",
+  "score": 12,
+  "total": 14,
+  "results": [
+    {
+      "question": "Which region had the highest revenue?",
+      "sql": "SELECT region AS region, ROUND(SUM(revenue), 2) AS revenue FROM sales GROUP BY 1 ORDER BY revenue DESC LIMIT 1",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "Revenue by product category",
+      "sql": "SELECT product_category AS product_category, ROUND(SUM(revenue), 2) AS revenue FROM sales GROUP BY 1 ORDER BY revenue DESC",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "Top 3 products by profit in the West",
+      "sql": "SELECT product_name AS product_name, ROUND(SUM(profit), 2) AS profit FROM sales WHERE region IN ('West') GROUP BY 1 ORDER BY profit DESC LIMIT 3",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "Monthly revenue trend for Premium customers",
+      "sql": "SELECT strftime(date, '%Y-%m') AS month, ROUND(SUM(revenue), 2) AS revenue FROM sales WHERE customer_segment IN ('Premium') GROUP BY 1 ORDER BY 1",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "What is the average order value by payment method?",
+      "sql": "SELECT payment_method AS payment_method, ROUND(SUM(revenue) / COUNT(DISTINCT transaction_id), 2) AS avg_order_value FROM sales GROUP BY 1 ORDER BY avg_order_value DESC",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "Margin by segment in Q2",
+      "sql": "SELECT customer_segment AS customer_segment, ROUND(SUM(profit) * 100.0 / SUM(revenue), 2) AS margin_pct FROM sales WHERE quarter(date) = 2 GROUP BY 1 ORDER BY margin_pct DESC",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "How many orders were placed in March?",
+      "sql": "SELECT COUNT(DISTINCT transaction_id) AS orders FROM sales WHERE strftime(date, '%m') = '03'",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "Electronics revenue in the North",
+      "sql": "SELECT ROUND(SUM(revenue), 2) AS revenue FROM sales WHERE region IN ('North') AND product_category IN ('Electronics')",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "Which category has the lowest margin?",
+      "sql": "SELECT product_category AS product_category, ROUND(SUM(profit) * 100.0 / SUM(revenue), 2) AS margin_pct FROM sales GROUP BY 1 ORDER BY margin_pct ASC LIMIT 1",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "Average discount by region",
+      "sql": "SELECT region AS region, ROUND(AVG(discount_percent) * 100, 2) AS avg_discount_pct FROM sales GROUP BY 1 ORDER BY avg_discount_pct DESC",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "Units sold per category in Q4",
+      "sql": "SELECT product_category AS product_category, SUM(quantity) AS units FROM sales WHERE quarter(date) = 4 GROUP BY 1 ORDER BY units DESC",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "Total profit",
+      "sql": "SELECT ROUND(SUM(profit), 2) AS profit FROM sales",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "How many customers are older than 50?",
+      "sql": null,
+      "correct": false,
+      "reasons": [
+        "the question can't be answered from the sales warehouse"
+      ]
+    },
+    {
+      "question": "Which payment method do Budget customers use most?",
+      "sql": "SELECT payment_method AS payment_method, ROUND(SUM(revenue), 2) AS revenue FROM sales WHERE customer_segment IN ('Budget') GROUP BY 1 ORDER BY revenue DESC LIMIT 1",
+      "correct": false,
+      "reasons": []
+    }
+  ]
+}
