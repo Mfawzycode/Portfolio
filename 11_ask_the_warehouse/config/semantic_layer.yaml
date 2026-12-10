@@ -1,0 +1,56 @@
+# Semantic layer: the only vocabulary the assistant may use.
+# The model sees these definitions instead of guessing from raw column names.
+
+tables:
+  sales:
+    source: ../shared/data/sales_transactions.csv
+    description: One row per sales transaction line, 2024.
+    columns:
+      transaction_id: Order identifier
+      date: Transaction date
+      customer_id: Customer identifier (joins to customers)
+      customer_segment: Budget, Standard or Premium
+      region: North, South, East, West or Central
+      product_category: Product category
+      product_name: Product name
+      quantity: Units sold
+      unit_price: List price per unit
+      discount_percent: Discount as a fraction (0.21 = 21%)
+      revenue: Net revenue after discount
+      cost: Cost of goods
+      profit: revenue minus cost
+      payment_method: How the customer paid
+  customers:
+    source: ../shared/data/customers.csv
+    description: One row per customer.
+    columns:
+      customer_id: Customer identifier
+      age: Age in years
+      gender: Gender
+      region: Home region
+      segment: Budget, Standard or Premium
+      registration_date: Sign-up date
+      total_purchases: Lifetime number of purchases
+      lifetime_value: Lifetime revenue
+
+# Personal data is never exposed, even if a question asks for it.
+blocked_columns: [first_name, last_name, email]
+
+metrics:
+  revenue:       { sql: "ROUND(SUM(revenue), 2)",                                   words: [revenue, sales, turnover] }
+  profit:        { sql: "ROUND(SUM(profit), 2)",                                    words: [profit, earnings] }
+  margin_pct:    { sql: "ROUND(SUM(profit) * 100.0 / SUM(revenue), 2)",             words: [margin] }
+  orders:        { sql: "COUNT(DISTINCT transaction_id)",                           words: [orders, transactions] }
+  units:         { sql: "SUM(quantity)",                                            words: [units, quantity, volume] }
+  avg_order_value: { sql: "ROUND(SUM(revenue) / COUNT(DISTINCT transaction_id), 2)", words: [average order, aov, basket] }
+  avg_discount_pct: { sql: "ROUND(AVG(discount_percent) * 100, 2)",                 words: [discount] }
+
+dimensions:
+  region:           { sql: region,                       words: [region, regions] }
+  product_category: { sql: product_category,             words: [category, categories] }
+  customer_segment: { sql: customer_segment,             words: [segment, segments] }
+  payment_method:   { sql: payment_method,               words: [payment, pay] }
+  month:            { sql: "strftime(date, '%Y-%m')",    words: [month, monthly, trend] }
+  product_name:     { sql: product_name,                 words: [product, products, item, items] }
+
+max_rows: 1000

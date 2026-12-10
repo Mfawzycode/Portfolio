@@ -1,0 +1,30 @@
+# Evaluation set: each question has a reference ("gold") SQL written by hand.
+# A backend scores a point when its result matches the gold result (execution accuracy).
+- q: Which region had the highest revenue?
+  gold: SELECT region, SUM(revenue) FROM sales GROUP BY 1 ORDER BY 2 DESC LIMIT 1
+- q: Revenue by product category
+  gold: SELECT product_category, SUM(revenue) FROM sales GROUP BY 1
+- q: Top 3 products by profit in the West
+  gold: SELECT product_name, SUM(profit) FROM sales WHERE region = 'West' GROUP BY 1 ORDER BY 2 DESC LIMIT 3
+- q: Monthly revenue trend for Premium customers
+  gold: SELECT strftime(date, '%Y-%m'), SUM(revenue) FROM sales WHERE customer_segment = 'Premium' GROUP BY 1
+- q: What is the average order value by payment method?
+  gold: SELECT payment_method, SUM(revenue) / COUNT(DISTINCT transaction_id) FROM sales GROUP BY 1
+- q: Margin by segment in Q2
+  gold: SELECT customer_segment, SUM(profit) * 100.0 / SUM(revenue) FROM sales WHERE quarter(date) = 2 GROUP BY 1
+- q: How many orders were placed in March?
+  gold: SELECT COUNT(DISTINCT transaction_id) FROM sales WHERE month(date) = 3
+- q: Electronics revenue in the North
+  gold: SELECT SUM(revenue) FROM sales WHERE product_category = 'Electronics' AND region = 'North'
+- q: Which category has the lowest margin?
+  gold: SELECT product_category, SUM(profit) * 100.0 / SUM(revenue) FROM sales GROUP BY 1 ORDER BY 2 ASC LIMIT 1
+- q: Average discount by region
+  gold: SELECT region, AVG(discount_percent) * 100 FROM sales GROUP BY 1
+- q: Units sold per category in Q4
+  gold: SELECT product_category, SUM(quantity) FROM sales WHERE quarter(date) = 4 GROUP BY 1
+- q: Total profit
+  gold: SELECT SUM(profit) FROM sales
+- q: How many customers are older than 50?
+  gold: SELECT COUNT(*) FROM customers WHERE age > 50
+- q: Which payment method do Budget customers use most?
+  gold: SELECT payment_method, COUNT(DISTINCT transaction_id) FROM sales WHERE customer_segment = 'Budget' GROUP BY 1 ORDER BY 2 DESC LIMIT 1
