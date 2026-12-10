@@ -1,277 +1,339 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI RAG System | Chat with your Data</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #8E44AD;
-            --secondary: #2ECC71;
-            --dark: #0F0F12;
-            --chat-bg: #1A1A1D;
-            --user-bubble: #2E86C1;
-            --ai-bubble: #2C3E50;
-            --text: #E0E0E0;
-            --accent: #BB86FC;
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat with your data — demo · Mohamed Fawzy</title>
+  <meta name="description" content="Interactive demo of retrieval-augmented question answering over business documents: retail, telecom KPIs, finance, HR policy and data governance. Runs in the browser on sample data.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;family=Noto+Naskh+Arabic:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../styles.css">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <style>
+    /* Page-specific components; tokens come from ../../styles.css */
+    [lang="ar"], .ar { font-family: "Noto Naskh Arabic", var(--font-body); }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
+    .scope { display: grid; border-top: var(--rule); }
+    .scope button {
+      all: unset; cursor: pointer; display: grid; grid-template-columns: 2.25rem 1fr; align-items: baseline;
+      padding-block: var(--space-xs); border-bottom: var(--rule); font-weight: 500;
+    }
+    .scope button .mono { color: var(--slate); }
+    .scope button small { grid-column: 2; color: var(--slate); font-weight: 400; font-size: 0.82rem; }
+    .scope button[aria-pressed="true"] { color: var(--accent); }
+    .scope button[aria-pressed="true"] .mono { color: var(--accent); }
+    .scope button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-        body {
-            background-color: var(--dark);
-            color: var(--text);
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            overflow: hidden;
-        }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); border-top: 1px solid var(--ink); }
+    .step { padding: var(--space-s) var(--space-s) var(--space-m) 0; border-bottom: var(--rule); display: grid; gap: var(--space-3xs); align-content: start; }
+    .step + .step { padding-left: var(--space-s); border-left: var(--rule); }
+    .step b { font-weight: 600; }
+    .step p { color: var(--slate); font-size: 0.95rem; }
 
-        .chat-container {
-            width: 90%;
-            max-width: 1000px;
-            height: 85vh;
-            background: var(--chat-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-        }
+    /* Chat */
+    .chat { border: 1px solid var(--ink); margin-top: var(--space-l); }
+    .chat__bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2xs); padding: var(--space-xs) var(--space-s); border-bottom: var(--rule); color: var(--slate); }
+    .log { min-height: 18rem; max-height: 34rem; overflow-y: auto; padding: var(--space-s); display: grid; gap: var(--space-m); align-content: start; }
+    .msg { display: grid; gap: var(--space-2xs); max-width: 62ch; }
+    .msg__who { font-family: var(--font-mono); font-size: var(--step--1); color: var(--slate); }
+    .msg--user { justify-self: end; text-align: end; }
+    .msg--user .msg__text { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.3; }
+    .msg--ai .msg__text { line-height: 1.65; }
+    .cite { font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent); vertical-align: super; margin-left: 2px; }
+    .sources { display: grid; gap: var(--space-3xs); font-size: 0.88rem; color: var(--slate); border-left: 2px solid var(--accent); padding-left: var(--space-s); }
+    .refuse { color: var(--slate); font-style: italic; }
 
-        /* Header */
-        .chat-header {
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.05);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
+    details.trace { border-top: var(--rule); padding-top: var(--space-2xs); }
+    details.trace summary { cursor: pointer; font-family: var(--font-mono); font-size: var(--step--1); color: var(--slate); }
+    details.trace summary:hover { color: var(--accent); }
+    .trace__terms { margin: var(--space-2xs) 0; font-family: var(--font-mono); font-size: 0.75rem; color: var(--slate); }
+    .hits { display: grid; gap: var(--space-3xs); }
+    .hit { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) 7rem; gap: var(--space-2xs); align-items: center; font-size: 0.85rem; }
+    .hit__id { font-family: var(--font-mono); font-size: 0.75rem; color: var(--slate); }
+    .hit__bar { height: 6px; background: var(--hairline); position: relative; }
+    .hit__bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); }
+    .hit--used .hit__id { color: var(--accent); }
 
-        .chat-header h2 {
-            font-size: 1.2rem;
-            font-weight: 800;
-            color: var(--accent);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+    .chips { display: flex; flex-wrap: wrap; gap: var(--space-2xs); padding: var(--space-s); border-top: var(--rule); }
+    .chip { all: unset; cursor: pointer; font-size: 0.88rem; border: var(--rule); padding: 0.3em 0.7em; background: var(--paper); }
+    .chip:hover, .chip:focus-visible { border-color: var(--accent); color: var(--accent); }
+    .ask { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-top: 1px solid var(--ink); }
+    .ask input { font: inherit; font-size: 16px; border: 0; padding: var(--space-s); background: transparent; color: var(--ink); min-height: 44px; }
+    .ask input:focus { outline: none; background: #fff; }
+    .ask button { all: unset; cursor: pointer; padding: 0 var(--space-m); background: var(--ink); color: var(--paper); font-weight: 500; min-height: 44px; }
+    .ask button:hover, .ask button:focus-visible { background: var(--accent); }
 
-        .status-dot {
-            width: 10px;
-            height: 10px;
-            background: var(--secondary);
-            border-radius: 50%;
-            box-shadow: 0 0 10px var(--secondary);
-        }
+    /* Pipeline */
+    .pipe { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); border-top: 1px solid var(--ink); counter-reset: p; }
+    .pipe li { list-style: none; padding: var(--space-s) var(--space-s) var(--space-m) 0; border-bottom: var(--rule); display: grid; gap: var(--space-3xs); align-content: start; }
+    .pipe li + li { padding-left: var(--space-s); border-left: var(--rule); }
+    .pipe li::before { counter-increment: p; content: counter(p, decimal-leading-zero); font-family: var(--font-mono); font-size: var(--step--1); color: var(--accent); }
+    .pipe b { font-weight: 600; }
+    .pipe p { font-size: 0.9rem; color: var(--slate); }
+    .pipe .tag { justify-self: start; margin-top: var(--space-3xs); }
 
-        /* Chat Area */
-        .chat-messages {
-            flex-grow: 1;
-            padding: 20px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
+    table.kb { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: var(--space-s); }
+    .kb th, .kb td { text-align: start; padding: var(--space-2xs) var(--space-2xs) var(--space-2xs) 0; border-bottom: var(--rule); vertical-align: top; }
+    .kb th { font-family: var(--font-mono); font-size: var(--step--1); color: var(--slate); font-weight: 400; }
+    .kb td:first-child { font-family: var(--font-mono); font-size: 0.75rem; color: var(--slate); white-space: nowrap; }
 
-        .message {
-            max-width: 80%;
-            padding: 15px 20px;
-            border-radius: 15px;
-            font-size: 0.95rem;
-            line-height: 1.5;
-            animation: fadeIn 0.3s ease;
-        }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .message.ai {
-            align-self: flex-start;
-            background: var(--ai-bubble);
-            border-bottom-left-radius: 2px;
-        }
-
-        .message.user {
-            align-self: flex-end;
-            background: var(--user-bubble);
-            border-bottom-right-radius: 2px;
-            color: white;
-        }
-
-        .source-box {
-            margin-top: 10px;
-            padding: 10px;
-            background: rgba(0, 0, 0, 0.2);
-            border-radius: 8px;
-            font-size: 0.8rem;
-            border-left: 3px solid var(--accent);
-        }
-
-        /* Input Area */
-        .chat-input-area {
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.02);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            display: flex;
-            gap: 15px;
-        }
-
-        input {
-            flex-grow: 1;
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 12px 20px;
-            border-radius: 30px;
-            color: white;
-            outline: none;
-        }
-
-        button {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 0 25px;
-            border-radius: 30px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: transform 0.2s, background 0.2s;
-        }
-
-        button:hover {
-            background: #9b59b6;
-            transform: scale(1.05);
-        }
-
-        /* Typing Effect */
-        .typing {
-            font-style: italic;
-            color: #777;
-            font-size: 0.8rem;
-            margin-bottom: 10px;
-            display: none;
-        }
-    </style>
+    @media (max-width: 56rem) {
+      .step + .step, .pipe li + li { padding-left: 0; border-left: 0; }
+      .scope button small { display: none; }
+    }
+    @media (max-width: 40rem) {
+      .hit { grid-template-columns: 2.25rem minmax(0, 1fr) 4rem; }
+      .kb td:nth-child(3), .kb th:nth-child(3) { display: none; }
+    }
+  </style>
 </head>
-
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
 
-    <div class="chat-container">
-        <div class="chat-header">
-            <h2>
-                <div class="status-dot"></div> AI RAG Engine
-            </h2>
-            <div style="font-size: 0.8rem; color: #777;">Connected: knowledge_base.csv</div>
+    <header class="rail">
+      <a class="back" href="../../index.html#work">← All work</a>
+      <a class="rail__mark" href="../../index.html">
+        <span class="rail__name">Chat with your data</span>
+        <span class="rail__role">Demo · retrieval-augmented answers with sources</span>
+      </a>
+
+      <nav aria-label="Choose a use case">
+        <p class="label" style="margin-bottom: var(--space-2xs)">Use case</p>
+        <div class="scope" id="scope"></div>
+      </nav>
+
+      <dl class="meta">
+        <div><dt>Runs</dt><dd>In your browser, offline</dd></div>
+        <div><dt>Data</dt><dd><span id="docCount"></span> sample passages, invented for the demo</dd></div>
+        <div><dt>Live stack</dt><dd>Ollama · Qdrant · FastAPI, on-premises</dd></div>
+      </dl>
+
+      <div class="rail__foot">
+        <a class="link-arrow link-arrow--accent" href="../../index.html#contact">Build this on your data</a>
+      </div>
+    </header>
+
+    <main class="content" id="main">
+      <div class="topbar mono">
+        <span>Demo D1 / sample data</span>
+        <span>No data leaves this page</span>
+      </div>
+
+      <section class="case-head" aria-labelledby="title">
+        <p class="hero__kicker mono">Private AI search · English &amp; Arabic questions</p>
+        <h1 id="title">Ask your documents a question. Get an answer you can check.</h1>
+        <p class="hero__lead">Teams lose hours hunting through reports, policies and KPI handbooks. This demo
+          finds the passages that answer a question, replies from them only, and shows its sources. If
+          nothing relevant exists, it says so instead of guessing.</p>
+      </section>
+
+      <!-- How to demo -->
+      <section aria-labelledby="how-title">
+        <h2 id="how-title" class="label" style="margin-bottom: var(--space-s)">How to use this demo</h2>
+        <div class="steps">
+          <div class="step"><span class="label">01</span><b>Pick a use case</b><p>Retail, telecom KPIs, finance, HR policy or data governance, in the left bar.</p></div>
+          <div class="step"><span class="label">02</span><b>Ask</b><p>Tap a sample question or type your own, in English or Arabic.</p></div>
+          <div class="step"><span class="label">03</span><b>Check the sources</b><p>Every answer cites its passages. Open the trace to see how each one scored.</p></div>
+          <div class="step"><span class="label">04</span><b>Try to break it</b><p>Ask something off-topic, like the weather. It should refuse, not invent.</p></div>
         </div>
 
-        <div class="chat-messages" id="chatMessages">
-            <div class="message ai">
-                Hello! I am your AI Data Assistant. Ask me anything about your <b>Finance</b>, <b>Inventory</b>, or
-                <b>Clinical</b> data.
-            </div>
+        <div class="chat" aria-label="Chat">
+          <div class="chat__bar mono"><span id="scopeLabel">Searching: all use cases</span><span>top 3 passages</span></div>
+          <div class="log" id="log" aria-live="polite"></div>
+          <div class="chips" id="chips" aria-label="Sample questions"></div>
+          <form class="ask" id="ask">
+            <label for="q" class="skip-link">Your question</label>
+            <input id="q" name="q" autocomplete="off" placeholder="Ask a question about the sample documents…" dir="auto">
+            <button type="submit">Ask</button>
+          </form>
         </div>
+      </section>
 
-        <div class="typing" id="typingIndicator" style="padding: 0 20px;">AI is analyzing data...</div>
+      <!-- Pipeline -->
+      <section class="section" id="pipeline" aria-labelledby="pipe-title" style="margin-top: var(--space-xl)">
+        <div class="section__head"><span class="label">01</span><h2 id="pipe-title">What happens behind each answer</h2></div>
+        <ol class="pipe" role="list">
+          <li><b>Load documents</b><p>Policies, reports and KPI handbooks are split into short passages.</p><span class="tag">Python</span></li>
+          <li><b>Index</b><p>Each passage is turned into a vector and stored with its source.</p><span class="tag">Qdrant</span></li>
+          <li><b>Retrieve</b><p>The question is matched to the closest passages, filtered by use case and access rights.</p><span class="tag">FastAPI</span></li>
+          <li><b>Answer</b><p>A local language model writes the reply from those passages only.</p><span class="tag">Ollama</span></li>
+          <li><b>Cite</b><p>The reply links each statement to its source, so people can verify it.</p><span class="tag">Audit log</span></li>
+        </ol>
+        <p class="note" style="margin-top: var(--space-m)">To run on a static page, this demo swaps two parts: keyword
+          scoring (BM25) in the browser stands in for vector search, and answers quote the best passages instead of
+          being written by a model. In a client deployment everything runs on their own servers, and no data goes to an
+          outside AI service.</p>
+      </section>
 
-        <div class="chat-input-area">
-            <input type="text" id="userInput" placeholder="Ask about growth, churn, or readmission..."
-                onkeypress="if(event.key === 'Enter') sendMessage()">
-            <button onclick="sendMessage()">Send</button>
-        </div>
-    </div>
+      <!-- Use cases -->
+      <section class="section" id="use-cases" aria-labelledby="uc-title">
+        <div class="section__head"><span class="label">02</span><h2 id="uc-title">Where this pays off</h2></div>
+        <div class="index" id="ucList"></div>
+      </section>
 
-    <script>
-        const chatMessages = document.getElementById('chatMessages');
-        const userInput = document.getElementById('userInput');
-        const typingIndicator = document.getElementById('typingIndicator');
+      <!-- Knowledge base -->
+      <section class="section" id="kb" aria-labelledby="kb-title">
+        <div class="section__head"><span class="label">03</span><h2 id="kb-title">The sample knowledge base</h2></div>
+        <p class="muted" style="max-width: var(--measure)">All passages are invented for this demo. Companies, operators and figures are fictional.</p>
+        <details style="margin-top: var(--space-s)">
+          <summary class="link-arrow" style="cursor:pointer">Show all passages</summary>
+          <table class="kb"><thead><tr><th>ID</th><th>Passage</th><th>Source</th></tr></thead><tbody id="kbRows"></tbody></table>
+        </details>
+      </section>
 
-        // Pre-baked RAG responses for the showcase
-        const ragData = [
-            {
-                keywords: ['growth', 'revenue', 'finance'],
-                answer: "Based on the analysis of <b>Revenue Growth</b>, Q3 Revenue grew by 15% due to increased digital sales. This reflects a healthy ROI and supports further investment.",
-                source: "Source: knowledge_base.csv | Field: growth_rate"
-            },
-            {
-                keywords: ['churn', 'customer', 'risk'],
-                answer: "<b>Churn risk</b> is highest among users with less than 2 logins per month (Score: 0.72). I recommend triggering an automated outreach campaign for this segment.",
-                source: "Source: knowledge_base.csv | Field: risk_score"
-            },
-            {
-                keywords: ['readmission', 'clinical', 'hospital'],
-                answer: "<b>Cardiology readmission rate</b> stands at 24.5%. This exceeds the safety benchmark of 15% and requires an immediate review of post-discharge protocols.",
-                source: "Source: warehouse.db | Table: knowledge_base"
-            }
-        ];
+      <footer class="footer mono">
+        <span>© 2026 Mohamed Fawzy</span>
+        <a href="https://github.com/Mfawzycode/Portfolio/tree/master/09_ai_rag_system">Code on GitHub →</a>
+      </footer>
+    </main>
+  </div>
 
-        function sendMessage() {
-            const text = userInput.value.trim();
-            if (!text) return;
+  <script src="./knowledge-base.js"></script>
+  <script>
+  {
+    const UC = window.USE_CASES, KB = window.KB;
+    const ucName = id => (UC.find(u => u.id === id) || {}).name || id;
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const $ = id => document.getElementById(id);
+    let scope = "all";
 
-            // User Message
-            addMessage(text, 'user');
-            userInput.value = '';
+    /* ---------- Text processing (English + Arabic) ---------- */
+    const STOP = new Set("a an the of to in on for and or is are was were be been do does did i we you my our your it its this that what which who whom how when why can could should would will with by at from as about any much many get got have has there their they them me us than then out up down per had most كم ما هو هي في من على عن هل ماذا كيف متى لي لدي".split(" "));
+    const SYN = { stockouts: "stockout", "out-of-stock": "stockout", leave: "leave holiday vacation", vacation: "leave annual", holiday: "leave annual",
+      taxi: "taxi ride-hailing", cab: "taxi", uber: "taxi ride-hailing", salary: "salary payroll", pay: "salary payroll",
+      sla: "sla availability", uptime: "availability", drop: "drop fell", dropped: "drop fell", fall: "fell drop", fell: "fell drop",
+      cssr: "call setup success", defined: "definition", define: "definition", definition: "net", owns: "owns owner", owner: "owns",
+      budget: "budget variance", overspend: "budget over", spend: "spend budget", deadline: "due close", turnover: "turnover turns",
+      remote: "remote", wfh: "remote", sick: "sick medical", speed: "speed download mbps" };
+    const normAr = s => s.replace(/[ً-ْـ]/g, "").replace(/[إأآا]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
+    const stem = w => {
+      if (/[؀-ۿ]/.test(w)) { w = normAr(w); return w.length > 4 && w.startsWith("ال") ? w.slice(2) : w; }
+      return w.length > 4 ? w.replace(/(ings|ing|ies|ed|es|s)$/, m => (m === "ies" ? "y" : "")) : w;
+    };
+    const tokens = s => (s.toLowerCase().match(/[a-z0-9][a-z0-9.\-]*|[\u0621-\u0652]+/g) || [])
+      .map(t => t.replace(/[.\-]+$/, "")).filter(t => t.length > 1 && !STOP.has(t)).map(stem);
+    const expand = toks => toks.flatMap(t => [t, ...(SYN[t] ? tokens(SYN[t]) : [])]);
 
-            // AI Response logic
-            typingIndicator.style.display = 'block';
+    /* ---------- BM25 index ---------- */
+    const docs = KB.map(d => ({ ...d, toks: tokens(d.src + " " + d.text + " " + (d.ar || "")) }));
+    const avgLen = docs.reduce((a, d) => a + d.toks.length, 0) / docs.length;
+    const df = {};
+    docs.forEach(d => new Set(d.toks).forEach(t => (df[t] = (df[t] || 0) + 1)));
+    const idf = t => Math.log(1 + (docs.length - (df[t] || 0) + 0.5) / ((df[t] || 0) + 0.5));
+    const bm25 = (q, d) => {
+      const k1 = 1.4, b = 0.75; let s = 0;
+      new Set(q).forEach(t => {
+        const f = d.toks.filter(x => x === t).length; if (!f) return;
+        s += idf(t) * (f * (k1 + 1)) / (f + k1 * (1 - b + b * d.toks.length / avgLen));
+      });
+      return s;
+    };
+    const MIN_SCORE = 2.2;
 
-            setTimeout(() => {
-                typingIndicator.style.display = 'none';
-                const response = getAIResponse(text);
-                addMessage(response.answer, 'ai', response.source);
-            }, 1500);
-        }
+    /* Coverage: share of the question's own terms (or their synonyms) found in a passage.
+       Stops a single shared word, like a city name, from producing an answer. */
+    const MIN_COVERAGE = 0.5;
+    const coverage = (raw, d) => {
+      if (!raw.length) return 0;
+      const has = raw.filter(t => d.toks.includes(t) || (SYN[t] ? tokens(SYN[t]) : []).some(x => d.toks.includes(x)));
+      return has.length / raw.length;
+    };
 
-        function addMessage(text, sender, source = null) {
-            const div = document.createElement('div');
-            div.className = `message ${sender}`;
+    function search(question) {
+      const raw = [...new Set(tokens(question))];
+      const q = expand(raw);
+      const pool = docs.filter(d => scope === "all" || d.uc === scope);
+      const ranked = pool.map(d => ({ d, s: bm25(q, d), c: coverage(raw, d) })).filter(h => h.s > 0).sort((a, b) => b.s - a.s).slice(0, 3);
+      return { terms: [...new Set(q)], hits: ranked };
+    }
 
-            let content = `<div>${text}</div>`;
-            if (source) {
-                content += `<div class="source-box">${source}</div>`;
-            }
+    /* ---------- Answer composition (extractive, grounded) ---------- */
+    function answer(question) {
+      const t0 = performance.now();
+      const { terms, hits } = search(question);
+      const ms = (performance.now() - t0).toFixed(1);
+      const isAr = /[؀-ۿ]/.test(question);
+      if (!hits.length || hits[0].s < MIN_SCORE || hits[0].c < MIN_COVERAGE) {
+        return { html: `<p class="refuse">I couldn't find this in the ${scope === "all" ? "sample documents" : esc(ucName(scope)) + " documents"}, so I won't guess. Try one of the sample questions${scope === "all" ? "" : ", or switch the use case to All"}.</p>`, terms, hits, used: [], ms };
+      }
+      const used = [hits[0]];
+      if (hits[1] && hits[1].s >= hits[0].s * 0.75 && hits[1].c >= MIN_COVERAGE) used.push(hits[1]);
+      let html = used.map((h, i) => `<p>${esc(h.d.text)}<span class="cite">[${i + 1}]</span></p>`).join("");
+      if (isAr) html += `<p class="muted" style="font-size:.88rem">The sample passages are in English. In a live system the model answers in Arabic.</p>`;
+      html += `<div class="sources">${used.map((h, i) => `<span>[${i + 1}] ${esc(h.d.src)} · ${esc(ucName(h.d.uc))}</span>`).join("")}</div>`;
+      return { html, terms, hits, used, ms };
+    }
 
-            div.innerHTML = content;
-            chatMessages.appendChild(div);
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-        }
+    /* ---------- Rendering ---------- */
+    const log = $("log");
+    function addUser(text) {
+      const el = document.createElement("div");
+      el.className = "msg msg--user";
+      el.innerHTML = `<span class="msg__who">You</span><p class="msg__text" dir="auto"></p>`;
+      el.querySelector("p").textContent = text;
+      log.appendChild(el);
+    }
+    function addAI(r) {
+      const top = r.hits.length ? r.hits[0].s : 1;
+      const usedIds = new Set(r.used.map(h => h.d.id));
+      const el = document.createElement("div");
+      el.className = "msg msg--ai";
+      el.innerHTML = `<span class="msg__who">Assistant</span><div class="msg__text">${r.html}</div>
+        <details class="trace"><summary>Retrieval trace · ${r.hits.length} match${r.hits.length === 1 ? "" : "es"} · ${r.ms} ms</summary>
+          <p class="trace__terms">Search terms: ${esc(r.terms.join(" · ") || "none")}</p>
+          <div class="hits">${r.hits.length ? r.hits.map(h => `<div class="hit${usedIds.has(h.d.id) ? " hit--used" : ""}">
+            <span class="hit__id">${esc(h.d.id)}</span><span>${esc(h.d.src)}</span>
+            <span class="hit__bar" title="score ${h.s.toFixed(2)}"><i style="width:${Math.max(6, (h.s / top) * 100).toFixed(0)}%"></i></span></div>`).join("")
+            : `<p class="trace__terms">No passage shared any search term.</p>`}</div>
+          <p class="trace__terms">An answer needs a score of ${MIN_SCORE}+ and at least half of your terms in one passage (top passage: ${r.hits.length ? Math.round(r.hits[0].c * 100) : 0}%). Highlighted IDs were used.</p>
+        </details>`;
+      log.appendChild(el);
+      log.scrollTop = log.scrollHeight;
+    }
+    function ask(text) {
+      text = text.trim(); if (!text) return;
+      addUser(text);
+      addAI(answer(text));
+    }
 
-        function getAIResponse(query) {
-            const queryLower = query.toLowerCase();
-            const match = ragData.find(item =>
-                item.keywords.some(k => queryLower.includes(k))
-            );
+    function renderScope() {
+      const opts = [{ id: "all", name: "All use cases", who: "Search every sample document" }, ...UC];
+      $("scope").innerHTML = opts.map((u, i) => `<button type="button" data-id="${u.id}" aria-pressed="${u.id === scope}">
+        <span class="mono">${String(i).padStart(2, "0")}</span><span>${esc(u.name)}</span><small>${esc(u.who)}</small></button>`).join("");
+      $("scopeLabel").textContent = "Searching: " + (scope === "all" ? "all use cases" : ucName(scope));
+      const samples = scope === "all" ? UC.map(u => u.samples[0]) : UC.find(u => u.id === scope).samples;
+      $("chips").innerHTML = samples.map(s => `<button type="button" class="chip" dir="auto">${esc(s)}</button>`).join("");
+    }
+    $("scope").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      scope = b.dataset.id; renderScope();
+    });
+    $("chips").addEventListener("click", e => {
+      const b = e.target.closest(".chip"); if (b) ask(b.textContent);
+    });
+    $("ask").addEventListener("submit", e => { e.preventDefault(); ask($("q").value); $("q").value = ""; });
 
-            if (match) {
-                return match;
-            } else {
-                return {
-                    answer: "I couldn't find specific data for that request. Try asking about 'revenue growth', 'churn risk', or 'readmission rates'.",
-                    source: "System: Zero relevant segments found."
-                };
-            }
-        }
-    </script>
+    $("ucList").innerHTML = UC.map((u, i) => `<button type="button" class="index__row" data-id="${u.id}" style="all:unset;display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:baseline;row-gap:var(--space-2xs);padding-block:var(--space-m);border-bottom:var(--rule);cursor:pointer">
+        <span class="index__no">${String(i + 1).padStart(2, "0")}</span><span class="index__year">${KB.filter(d => d.uc === u.id).length} docs</span>
+        <span class="index__body"><span class="index__title">${esc(u.name)}</span><span class="index__sub">${esc(u.who)}. Try: “${esc(u.samples[0])}”</span></span>
+        <span class="index__go" aria-hidden="true">↑</span></button>`).join("");
+    $("ucList").addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      scope = b.dataset.id; renderScope();
+      document.querySelector(".chat").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+
+    $("kbRows").innerHTML = KB.map(d => `<tr><td>${esc(d.id)}</td><td>${esc(d.text)}</td><td>${esc(d.src)}</td></tr>`).join("");
+    $("docCount").textContent = KB.length;
+
+    renderScope();
+    const intro = document.createElement("div");
+    intro.className = "msg msg--ai";
+    intro.innerHTML = `<span class="msg__who">Assistant</span><p class="msg__text">Hello. I answer only from the ${KB.length} sample passages, and I show where every answer came from. Pick a question below to start.</p>`;
+    log.appendChild(intro);
+  }
+  </script>
 </body>
-
 </html>
