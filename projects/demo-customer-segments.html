@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customer segmentation — demo · Mohamed Fawzy</title>
+  <meta name="description" content="Every customer scored on how recently, how often and how much they buy (RFM), grouped into segments a marketing team can act on.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="rail">
+      <a class="back" href="../index.html#work">← All work</a>
+      <a class="rail__mark" href="../index.html">
+        <span class="rail__name">Mohamed Fawzy</span>
+        <span class="rail__role">Data platforms, Power BI &amp; data governance</span>
+      </a>
+      <nav class="rail__nav" aria-label="On this page">
+        <ol role="list">
+          <li><a href="#business"><span class="mono">01</span>Business view</a></li>
+          <li><a href="#technical"><span class="mono">02</span>Technical view</a></li>
+        </ol>
+      </nav>
+      <dl class="meta">
+        <div><dt>Demo</dt><dd>D3 · sample data</dd></div>
+        <div><dt>For</dt><dd>Marketing, CRM and loyalty teams</dd></div>
+        <div><dt>Data</dt><dd>3,000 customers · transactions and behaviour logs</dd></div>
+        <div><dt>Stack</dt><dd><span class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">RFM</span><span class="tag">Cohorts</span><span class="tag">Plotly</span></span></dd></div>
+      </dl>
+      <div class="rail__foot">
+        <a class="link-arrow link-arrow--accent" href="../index.html#contact">Build this on your data</a>
+      </div>
+    </header>
+
+    <main class="content" id="main">
+      <div class="topbar mono"><span>Demo D3</span><span>Generated sample data, not client data</span></div>
+
+      <section class="case-head" aria-labelledby="t">
+        <p class="hero__kicker mono">Retail · Customer analytics</p>
+        <h1 id="t">Who are our best customers, and who is quietly drifting away?</h1>
+        <p class="hero__lead">Every customer scored on how recently, how often and how much they buy (RFM), grouped into segments a marketing team can act on.</p>
+        <nav class="views" aria-label="Views">
+          <a href="#business">Business view</a><a href="#technical">Technical view</a><a href="../07_customer_analysis/outputs/customer_insights_dashboard.html">Open the live dashboard →</a>
+        </nav>
+      </section>
+
+      <section class="section" id="business" aria-labelledby="b-t">
+        <div class="section__head"><span class="label">01</span><h2 id="b-t">For business owners</h2></div>
+        <figure class="viz"><p class="legend"><span><i class="accent"></i>Segments to act on first</span><span><i class=""></i>Other segments</span></p><div class="bars"><div class="bar"><span>Champions · 659</span><span class="bar__track"><span class="bar__fill bar__fill--accent" style="width:100.0%"></span></span><span class="bar__val">32% revenue</span></div><div class="bar"><span>Loyal Customers · 642</span><span class="bar__track"><span class="bar__fill " style="width:77.3%"></span></span><span class="bar__val">25% revenue</span></div><div class="bar"><span>At Risk (Big Spenders) · 273</span><span class="bar__track"><span class="bar__fill bar__fill--accent" style="width:41.4%"></span></span><span class="bar__val">13% revenue</span></div><div class="bar"><span>Hibernating · 690</span><span class="bar__track"><span class="bar__fill " style="width:37.8%"></span></span><span class="bar__val">12% revenue</span></div><div class="bar"><span>Others · 433</span><span class="bar__track"><span class="bar__fill " style="width:32.7%"></span></span><span class="bar__val">11% revenue</span></div><div class="bar"><span>Promising (New) · 303</span><span class="bar__track"><span class="bar__fill " style="width:19.5%"></span></span><span class="bar__val">6% revenue</span></div></div><figcaption>Revenue by segment, with the number of customers in each. Bars grow to each segment's share of revenue.</figcaption></figure>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">The answer</h3><div class="prose"><p><b>Champions</b> are 22% of customers but bring <b>32%</b> of revenue. <b>273 big spenders are at risk</b>: they used to buy often but have not bought recently, and they hold 13% of revenue.</p></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">What you can do with it</h3><div class="prose"><ul><li>Protect Champions with early access and service, not discounts.</li><li>Win back the 273 at-risk big spenders with a personal offer before they lapse.</li><li>Nudge "Promising" new customers toward a second purchase within 30 days.</li></ul></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Fits</h3><div class="prose"><p>Multi-brand retailers, malls and loyalty programmes across the GCC that have transaction data but no clear segments.</p></div></div>
+      </section>
+
+      <section class="section" id="technical" aria-labelledby="x-t">
+        <div class="section__head"><span class="label">02</span><h2 id="x-t">For technical teams</h2></div>
+        <div class="flowline"><div><span class="label">01</span><b>Ingest</b><p>Transactions, customer profiles and behaviour logs.</p></div><div><span class="label">02</span><b>RFM</b><p>Recency, frequency and monetary value per customer.</p></div><div><span class="label">03</span><b>Score</b><p>Quintile scores 1 to 5 per dimension.</p></div><div><span class="label">04</span><b>Segment</b><p>Rules on R and F scores map customers to named segments.</p></div><div><span class="label">05</span><b>Cohorts</b><p>Monthly retention matrix by first-purchase month.</p></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Techniques</h3><div class="prose"><ul><li>RFM scoring with quintiles, so segments adapt to each business's spending levels.</li><li>Named segments from clear rules that marketing can read and challenge.</li><li>Cohort retention matrix to see whether newer customers stay longer.</li></ul></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Key logic</h3><div class="prose"><pre class="code"><code>rfm[&quot;R&quot;] = pd.qcut(rfm.Recency, q=5, labels=[5, 4, 3, 2, 1])
+rfm[&quot;F&quot;] = pd.qcut(rfm.Frequency.rank(method=&quot;first&quot;), q=5, labels=[1, 2, 3, 4, 5])
+
+def segment_customer(row):
+    r, f = int(row.R), int(row.F)
+    if r &gt;= 4 and f &gt;= 4: return &quot;Champions&quot;
+    if r &gt;= 3 and f &gt;= 3: return &quot;Loyal Customers&quot;
+    if r &gt;= 4 and f &lt;= 2: return &quot;Promising (New)&quot;
+    if r &lt;= 2 and f &gt;= 4: return &quot;At Risk (Big Spenders)&quot;
+    if r &lt;= 2 and f &lt;= 2: return &quot;Hibernating&quot;
+    return &quot;Others&quot;</code></pre></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Code</h3><div class="prose"><p><a class="link-arrow" href="https://github.com/Mfawzycode/Portfolio/tree/master/07_customer_analysis">07_customer_analysis on GitHub</a></p></div></div>
+      </section>
+
+      <nav class="next" aria-label="More demos">
+        <a class="back" href="../index.html#work">← All work</a>
+        <a class="link-arrow" href="./demo-inventory-abc.html">Next: inventory ABC</a>
+      </nav>
+      <footer class="footer mono"><span>© 2026 Mohamed Fawzy</span><span>All figures come from generated sample data.</span></footer>
+    </main>
+  </div>
+</body>
+</html>

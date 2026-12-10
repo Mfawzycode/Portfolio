@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory ABC &amp; stock risk — demo · Mohamed Fawzy</title>
+  <meta name="description" content="Products ranked by the revenue they bring (ABC), with stock cover checked against safety stock, so buyers focus on the few items that matter most.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="rail">
+      <a class="back" href="../index.html#work">← All work</a>
+      <a class="rail__mark" href="../index.html">
+        <span class="rail__name">Mohamed Fawzy</span>
+        <span class="rail__role">Data platforms, Power BI &amp; data governance</span>
+      </a>
+      <nav class="rail__nav" aria-label="On this page">
+        <ol role="list">
+          <li><a href="#business"><span class="mono">01</span>Business view</a></li>
+          <li><a href="#technical"><span class="mono">02</span>Technical view</a></li>
+        </ol>
+      </nav>
+      <dl class="meta">
+        <div><dt>Demo</dt><dd>D4 · sample data</dd></div>
+        <div><dt>For</dt><dd>Buyers, merchandisers and supply chain</dd></div>
+        <div><dt>Data</dt><dd>200 SKUs · sales, suppliers and stock levels</dd></div>
+        <div><dt>Stack</dt><dd><span class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">ABC analysis</span><span class="tag">Plotly</span></span></dd></div>
+      </dl>
+      <div class="rail__foot">
+        <a class="link-arrow link-arrow--accent" href="../index.html#contact">Build this on your data</a>
+      </div>
+    </header>
+
+    <main class="content" id="main">
+      <div class="topbar mono"><span>Demo D4</span><span>Generated sample data, not client data</span></div>
+
+      <section class="case-head" aria-labelledby="t">
+        <p class="hero__kicker mono">Retail · Inventory</p>
+        <h1 id="t">Which products deserve daily attention, and which are about to run out?</h1>
+        <p class="hero__lead">Products ranked by the revenue they bring (ABC), with stock cover checked against safety stock, so buyers focus on the few items that matter most.</p>
+        <nav class="views" aria-label="Views">
+          <a href="#business">Business view</a><a href="#technical">Technical view</a><a href="../06_inventory_analysis/outputs/inventory_analysis_dashboard.html">Open the live dashboard →</a>
+        </nav>
+      </section>
+
+      <section class="section" id="business" aria-labelledby="b-t">
+        <div class="section__head"><span class="label">01</span><h2 id="b-t">For business owners</h2></div>
+        <figure class="viz"><p class="legend"><span><i class="ghost"></i>Share of SKUs</span><span><i class="accent"></i>Class A share of revenue</span><span><i class=""></i>Class B and C share of revenue</span></p><div class="bars"><div class="bar"><span>Class A · share of SKUs</span><span class="bar__track"><span class="bar__fill bar__fill--ghost" style="width:29.5%"></span></span><span class="bar__val">30% SKUs</span></div><div class="bar"><span>Class A · share of revenue</span><span class="bar__track"><span class="bar__fill bar__fill--accent" style="width:79.6%"></span></span><span class="bar__val">80% revenue</span></div><div class="bar"><span>Class B · share of SKUs</span><span class="bar__track"><span class="bar__fill bar__fill--ghost" style="width:29.0%"></span></span><span class="bar__val">29% SKUs</span></div><div class="bar"><span>Class B · share of revenue</span><span class="bar__track"><span class="bar__fill " style="width:15.3%"></span></span><span class="bar__val">15% revenue</span></div><div class="bar"><span>Class C · share of SKUs</span><span class="bar__track"><span class="bar__fill bar__fill--ghost" style="width:41.5%"></span></span><span class="bar__val">42% SKUs</span></div><div class="bar"><span>Class C · share of revenue</span><span class="bar__track"><span class="bar__fill " style="width:5.1%"></span></span><span class="bar__val">5% revenue</span></div></div><figcaption>For each class, the outlined bar is its share of products and the filled bar its share of revenue.</figcaption></figure>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">The answer</h3><div class="prose"><p>Just <b>30% of products (class A) bring 80% of revenue</b>. The stockout rate is <b>9.5%</b> against a target under 3%, and <b>63 items</b> are flagged for action, most of them below safety stock.</p></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">What you can do with it</h3><div class="prose"><ul><li>Review class A items daily and C items weekly.</li><li>Reorder the 63 flagged items, starting with those marked High severity.</li><li>Cut range depth in class C to free cash tied up in slow stock.</li></ul></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Fits</h3><div class="prose"><p>Retailers and distributors with hundreds or thousands of SKUs and recurring stockouts on best sellers.</p></div></div>
+      </section>
+
+      <section class="section" id="technical" aria-labelledby="x-t">
+        <div class="section__head"><span class="label">02</span><h2 id="x-t">For technical teams</h2></div>
+        <div class="flowline"><div><span class="label">01</span><b>Ingest</b><p>Products, suppliers, stock levels and sales transactions.</p></div><div><span class="label">02</span><b>Enrich</b><p>Revenue, days of inventory and turnover per SKU.</p></div><div><span class="label">03</span><b>Classify</b><p>Cumulative revenue share splits SKUs into A, B and C.</p></div><div><span class="label">04</span><b>Flag</b><p>Stock below safety stock or repeated stockouts.</p></div><div><span class="label">05</span><b>Serve</b><p>Dashboard plus CSV extracts for buyers.</p></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Techniques</h3><div class="prose"><ul><li>ABC classification on cumulative revenue share (80/15/5).</li><li>Days of inventory and turnover per SKU and category.</li><li>Rule-based alerts with a severity and a recommended action per item.</li></ul></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Key logic</h3><div class="prose"><pre class="code"><code>df = df.sort_values(&quot;revenue_rank_value&quot;, ascending=False)
+df[&quot;cumulative_revenue_pct&quot;] = (df.revenue_rank_value.cumsum()
+                                / df.revenue_rank_value.sum() * 100)
+df[&quot;abc_class&quot;] = df.cumulative_revenue_pct.apply(
+    lambda pct: &quot;A&quot; if pct &lt;= 80 else &quot;B&quot; if pct &lt;= 95 else &quot;C&quot;)
+
+low_stock = df[df.current_quantity &lt;= df.safety_stock]</code></pre></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Code</h3><div class="prose"><p><a class="link-arrow" href="https://github.com/Mfawzycode/Portfolio/tree/master/06_inventory_analysis">06_inventory_analysis on GitHub</a></p></div></div>
+      </section>
+
+      <nav class="next" aria-label="More demos">
+        <a class="back" href="../index.html#work">← All work</a>
+        <a class="link-arrow" href="./demo-data-pipeline.html">Next: pipeline &amp; data quality</a>
+      </nav>
+      <footer class="footer mono"><span>© 2026 Mohamed Fawzy</span><span>All figures come from generated sample data.</span></footer>
+    </main>
+  </div>
+</body>
+</html>

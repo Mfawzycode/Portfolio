@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demand forecasting &amp; churn risk — demo · Mohamed Fawzy</title>
+  <meta name="description" content="A 30-day sales forecast with a confidence range for stock planning, and a churn risk score for every customer so retention teams know who to call first.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="rail">
+      <a class="back" href="../index.html#work">← All work</a>
+      <a class="rail__mark" href="../index.html">
+        <span class="rail__name">Mohamed Fawzy</span>
+        <span class="rail__role">Data platforms, Power BI &amp; data governance</span>
+      </a>
+      <nav class="rail__nav" aria-label="On this page">
+        <ol role="list">
+          <li><a href="#business"><span class="mono">01</span>Business view</a></li>
+          <li><a href="#technical"><span class="mono">02</span>Technical view</a></li>
+        </ol>
+      </nav>
+      <dl class="meta">
+        <div><dt>Demo</dt><dd>D2 · sample data</dd></div>
+        <div><dt>For</dt><dd>Store, supply chain and CRM managers</dd></div>
+        <div><dt>Data</dt><dd>2,000 customers · daily sales history</dd></div>
+        <div><dt>Stack</dt><dd><span class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">Plotly</span></span></dd></div>
+      </dl>
+      <div class="rail__foot">
+        <a class="link-arrow link-arrow--accent" href="../index.html#contact">Build this on your data</a>
+      </div>
+    </header>
+
+    <main class="content" id="main">
+      <div class="topbar mono"><span>Demo D2</span><span>Generated sample data, not client data</span></div>
+
+      <section class="case-head" aria-labelledby="t">
+        <p class="hero__kicker mono">Retail · Forecasting &amp; churn</p>
+        <h1 id="t">How much will we sell next month, and which customers are about to leave?</h1>
+        <p class="hero__lead">A 30-day sales forecast with a confidence range for stock planning, and a churn risk score for every customer so retention teams know who to call first.</p>
+        <nav class="views" aria-label="Views">
+          <a href="#business">Business view</a><a href="#technical">Technical view</a><a href="../08_predictive_analytics/outputs/demand_intelligence_dashboard.html">Open the live dashboard →</a>
+        </nav>
+      </section>
+
+      <section class="section" id="business" aria-labelledby="b-t">
+        <div class="section__head"><span class="label">01</span><h2 id="b-t">For business owners</h2></div>
+        <figure class="viz"><svg viewBox="0 0 720 240" role="img" aria-label="30-day sales forecast rising from about 139 to 155 units a day, with a shaded confidence band">
+  <g class="grid"><line x1="36" x2="684" y1="186.7" y2="186.7"/><text x="30" y="190.7" text-anchor="end">120</text><line x1="36" x2="684" y1="136.0" y2="136.0"/><text x="30" y="140.0" text-anchor="end">140</text><line x1="36" x2="684" y1="85.3" y2="85.3"/><text x="30" y="89.3" text-anchor="end">160</text><line x1="36" x2="684" y1="34.7" y2="34.7"/><text x="30" y="38.7" text-anchor="end">180</text></g>
+  <polygon class="band" points="36.0,102.4 58.3,126.0 80.7,96.0 103.0,119.4 125.4,79.9 147.7,70.7 170.1,100.3 192.4,85.8 214.8,94.3 237.1,115.7 259.4,62.4 281.8,66.1 304.1,83.5 326.5,100.7 348.8,77.4 371.2,49.8 393.5,74.8 415.9,72.3 438.2,46.5 460.6,72.6 482.9,47.1 505.2,63.8 527.6,39.0 549.9,37.5 572.3,45.6 594.6,71.2 617.0,49.9 639.3,29.6 661.7,60.7 684.0,58.1 684.0,136.8 661.7,138.9 639.3,113.4 617.0,130.0 594.6,147.5 572.3,126.5 549.9,119.9 527.6,121.1 505.2,141.4 482.9,127.7 460.6,148.7 438.2,127.3 415.9,148.4 393.5,150.5 371.2,130.0 348.8,152.5 326.5,171.6 304.1,157.6 281.8,143.3 259.4,140.3 237.1,183.9 214.8,166.4 192.4,159.4 170.1,171.3 147.7,147.1 125.4,154.6 103.0,186.9 80.7,167.7 58.3,192.3 36.0,173.0"/>
+  <path class="draw" pathLength="1" d="M36.0,137.7 L58.3,159.2 L80.7,131.9 L103.0,153.2 L125.4,117.3 L147.7,108.9 L170.1,135.8 L192.4,122.6 L214.8,130.4 L237.1,149.8 L259.4,101.3 L281.8,104.7 L304.1,120.5 L326.5,136.1 L348.8,115.0 L371.2,89.9 L393.5,112.6 L415.9,110.3 L438.2,86.9 L460.6,110.6 L482.9,87.4 L505.2,102.6 L527.6,80.0 L549.9,78.7 L572.3,86.1 L594.6,109.4 L617.0,89.9 L639.3,71.5 L661.7,99.8 L684.0,97.4"/>
+  <text x="36" y="234">Day 1</text><text x="684" y="234" text-anchor="end">Day 30</text>
+  <text x="684" y="20" text-anchor="end" style="fill:var(--accent)">Day 30: 155 a day</text>
+</svg><p class="label" style="margin:var(--space-l) 0 var(--space-s)">Share of customers who actually left, by predicted risk tier</p><div class="bars"><div class="bar"><span>High risk · 211 customers</span><span class="bar__track"><span class="bar__fill bar__fill--accent" style="width:70.1%"></span></span><span class="bar__val">70% left</span></div><div class="bar"><span>Medium risk · 1,052 customers</span><span class="bar__track"><span class="bar__fill " style="width:22.2%"></span></span><span class="bar__val">22% left</span></div><div class="bar"><span>Low risk · 737 customers</span><span class="bar__track"><span class="bar__fill " style="width:3.8%"></span></span><span class="bar__val">4% left</span></div></div><figcaption>The forecast line draws the expected daily sales; the shaded band is the likely range. Bars compare actual churn across the risk tiers the model assigned.</figcaption></figure>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">The answer</h3><div class="prose"><p>Daily sales are expected to climb from about <b>139</b> to <b>155</b> units over the next 30 days. Customers the model marks as high risk really do leave: <b>70%</b> of them churned, against <b>4%</b> of low-risk customers.</p></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">What you can do with it</h3><div class="prose"><ul><li>Order stock against the forecast range instead of last month's sales.</li><li>Hand the 211 high-risk customers to the retention team this week.</li><li>Track forecast accuracy each month and retrain when it drifts.</li></ul></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Fits</h3><div class="prose"><p>Retail and e-commerce groups planning replenishment, and subscription or loyalty programmes that lose customers quietly.</p></div></div>
+      </section>
+
+      <section class="section" id="technical" aria-labelledby="x-t">
+        <div class="section__head"><span class="label">02</span><h2 id="x-t">For technical teams</h2></div>
+        <div class="flowline"><div><span class="label">01</span><b>Ingest</b><p>Daily sales and customer activity from the warehouse.</p></div><div><span class="label">02</span><b>Features</b><p>7-day rolling average, 30-day growth, tenure, logins and support tickets.</p></div><div><span class="label">03</span><b>Model</b><p>7-day moving average with recent growth trend; weighted churn risk score.</p></div><div><span class="label">04</span><b>Score</b><p>Risk tiers High, Medium and Low written back as a table.</p></div><div><span class="label">05</span><b>Serve</b><p>Interactive dashboard; tables ready for Power BI.</p></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Techniques</h3><div class="prose"><ul><li>Baseline forecast: the 7-day moving average projected forward with the last 30 days' growth rate, and a ±10% range.</li><li>Churn risk: a weighted score from logins, support tickets and tenure, bucketed into three tiers.</li><li>Tiers checked against actual churn, the test a business owner cares about.</li><li>Honest scope: these are transparent baselines. On client data the next step is a trained model (for example gradient boosting) measured against them.</li></ul></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Key logic</h3><div class="prose"><pre class="code"><code>df[&quot;risk_score&quot;] = (
+    (1 - df.logins_30d / 30) * 0.5                     # low logins is bad
+  + (df.support_tickets_30d / 5) * 0.3                 # many tickets is bad
+  + (1 - (df.tenure_days / 1000).clip(0, 1)) * 0.2     # new customers are riskier
+).clip(0, 1)
+df[&quot;risk_tier&quot;] = pd.cut(df.risk_score, bins=[0, .4, .7, 1],
+                         labels=[&quot;Low&quot;, &quot;Medium&quot;, &quot;High&quot;])</code></pre></div></div>
+        
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Code</h3><div class="prose"><p><a class="link-arrow" href="https://github.com/Mfawzycode/Portfolio/tree/master/08_predictive_analytics">08_predictive_analytics on GitHub</a></p></div></div>
+      </section>
+
+      <nav class="next" aria-label="More demos">
+        <a class="back" href="../index.html#work">← All work</a>
+        <a class="link-arrow" href="./demo-customer-segments.html">Next: customer segments</a>
+      </nav>
+      <footer class="footer mono"><span>© 2026 Mohamed Fawzy</span><span>All figures come from generated sample data.</span></footer>
+    </main>
+  </div>
+</body>
+</html>
