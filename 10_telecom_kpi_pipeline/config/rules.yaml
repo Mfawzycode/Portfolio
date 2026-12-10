@@ -1,0 +1,39 @@
+# Validation rules for operator KPI feeds.
+# Analysts can change thresholds here without touching code.
+
+expected_columns:
+  - date
+  - operator
+  - cell_id
+  - technology
+  - call_setup_attempts
+  - call_setup_success
+  - call_drops
+  - unavailable_minutes
+  - reported_cssr
+
+# Every operator must submit one file per day for this many cells.
+expected_cells_per_operator: 40
+
+# Batch-level rules: a failing batch is quarantined as a whole.
+batch_rules:
+  schema_match: true            # columns must match expected_columns exactly
+  max_null_rate: 0.0            # share of null cells allowed
+  max_duplicate_rows: 0         # same (date, operator, cell_id) twice
+  min_row_completeness: 1.0     # rows received / expected cells
+
+# Row-level rules: failing rows are quarantined, the rest of the batch is kept.
+row_rules:
+  non_negative: [call_setup_attempts, call_setup_success, call_drops, unavailable_minutes]
+  success_le_attempts: true     # call_setup_success <= call_setup_attempts
+  drops_le_success: true        # call_drops <= call_setup_success
+  max_unavailable_minutes: 1440
+
+# The operator's reported CSSR must match the CSSR recomputed from its own counters.
+recompute_tolerance_pp: 0.2     # percentage points
+
+# Regulatory targets used for SLA compliance (monthly, per operator).
+sla:
+  cssr_min: 98.5
+  drop_rate_max: 1.5
+  availability_min: 99.9

@@ -337,6 +337,24 @@ pre.code {
   .bar__fill { animation: none; }
 }
 
+/* Calendar grid of daily files (telecom pipeline) */
+.cal { display: grid; grid-template-columns: 1.5rem repeat(31, minmax(0, 1fr)); gap: 3px; align-items: center; }
+.cal__day, .cal__op { font-family: var(--font-mono); font-size: 0.7rem; color: var(--slate); }
+.cal__d { aspect-ratio: 1; background: var(--ink); opacity: 0; animation: pop .35s ease-out forwards; animation-delay: calc(var(--i) * 18ms); }
+.cal__d--quarantined { background: #9E2A2B; }
+.cal__d--rejects { background: repeating-linear-gradient(45deg, #9E2A2B 0 3px, var(--paper) 3px 6px); }
+.cal__d--warning { background: var(--paper); box-shadow: inset 0 0 0 2px var(--accent); }
+.cal__d--missing { background: transparent; box-shadow: inset 0 0 0 1px var(--slate); }
+.legend i.cal-q { background: #9E2A2B; } .legend i.cal-r { background: repeating-linear-gradient(45deg, #9E2A2B 0 2px, var(--paper) 2px 4px); }
+.legend i.cal-w { border: 2px solid var(--accent); } .legend i.cal-m { border-style: dashed; }
+.bar__fill--rust { background: #9E2A2B; }
+.sla-mark { position: relative; height: 0; }
+.sla-mark { height: 1rem; }
+.sla-mark::before { content: ""; position: absolute; left: var(--x); bottom: 0.2rem; height: 7.6rem; border-left: 1px dashed var(--ink); }
+.sla-mark::after { content: "target 99.90%"; position: absolute; left: calc(var(--x) + 4px); bottom: 0; font-family: var(--font-mono); font-size: 0.68rem; color: var(--slate); white-space: nowrap; }
+@keyframes pop { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cal__d { animation: none; opacity: 1; } }
+
 /* ---------- 7. Responsive: rail collapses to a top block ---------- */
 @media (max-width: 56rem) {
   .page { grid-template-columns: minmax(0, 1fr); }

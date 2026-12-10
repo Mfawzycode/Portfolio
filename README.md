@@ -20,7 +20,8 @@ Every path is relative, so it works at a domain root (`username.github.io`) and 
 │   └── alyasra-data-warehouse.html
 ├── assets/
 │   └── favicon.svg
-└── 01_… 09_…                  Demo projects on generated sample data
+├── 01_… 09_…                  Demo projects on generated sample data
+└── 10_telecom_kpi_pipeline/   Operator KPI validation pipeline (DuckDB, pytest)
 ```
 
 ## Preview locally

@@ -1,0 +1,4 @@
+operator,month,cssr_pct,drop_rate_pct,availability_pct,reported_cssr_pct,days_used,days_in_month,cell_days
+Operator A,2026-10,99.074,0.888,99.974,99.099,31,31,1238
+Operator B,2026-10,98.882,0.888,99.566,98.882,30,31,1200
+Operator C,2026-10,98.687,0.898,99.968,98.688,29,31,1160
