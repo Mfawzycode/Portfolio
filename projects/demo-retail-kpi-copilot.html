@@ -80,18 +80,20 @@
 
         <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Evaluation</h3><div class="prose"><p><b>The checker.</b> On 22 hand-written drafts, the checker catches <b>13 of 15</b> wrong ones and passes <b>7 of 7</b> right ones. It misses a size written in words ("nearly doubled") and a cause that avoids the usual phrases ("holiday shoppers lifted revenue"). That is why a person approves the text.</p><p><b>A real model.</b> Qwen 2.5 7B, a small open model running on an ordinary 4-core machine, wrote the review for 20 situations. <b>15 of 20</b> first drafts passed every check, 5 passed after one retry, and none fell back to the rule-based draft. The checks were improved along the way using these same situations, so expect a somewhat lower score on new data.</p><p><b>What went wrong first.</b> In a practice run the model invented revenue for three regions, and the checker caught all three. In an early scored run the checker rejected fair questions, and later it let through two drafts with no revenue, profit or margin. Both rules were fixed, and the README tells the full story.</p></div></div>
 
-        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Key logic</h3><div class="prose"><pre class="code"><code>def _check_piece(piece, fact, members):
-    out = []
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Key logic</h3><div class="prose"><pre class="code"><code>def _check_piece(piece: str, cited: list[Fact], members: set[str]) -&gt; list[str]:
+    &quot;&quot;&quot;Check one piece of text against the fact, or facts, cited right after it.&quot;&quot;&quot;
+    out, ids = [], &quot;, &quot;.join(f.id for f in cited)
     for raw, suffix in NUMBER.findall(piece):
-        if not _number_ok(raw, suffix, fact):
-            out.append(f&quot;{raw}{suffix} is not a figure in {fact.id} ({fact.label})&quot;)
-    if UP.search(piece) and fact.direction != &quot;up&quot;:
-        out.append(f&quot;says it went up, but {fact.id} went {fact.direction}&quot;)
-    if DOWN.search(piece) and fact.direction != &quot;down&quot;:
-        out.append(f&quot;says it went down, but {fact.id} went {fact.direction}&quot;)
-    if not _names(piece, fact.terms):
-        out.append(f&quot;cites {fact.id} ({fact.label}) but does not name that KPI&quot;)
-    ...</code></pre></div></div>
+        if not any(_number_ok(raw, suffix, f) for f in cited):
+            out.append(f&quot;{raw}{suffix} is not a figure in {ids} ({&#x27;, &#x27;.join(f.label for f in cited)})&quot;)
+    for fact in cited:
+        if UP.search(piece) and fact.direction != &quot;up&quot;:
+            out.append(f&quot;says it went up, but {fact.id} went {fact.direction}&quot;)
+        if DOWN.search(piece) and fact.direction != &quot;down&quot;:
+            out.append(f&quot;says it went down, but {fact.id} went {fact.direction}&quot;)
+        if not _names(piece, fact.terms):
+            out.append(f&quot;cites {fact.id} ({fact.label}) but does not name that KPI&quot;)
+        ...</code></pre></div></div>
       </section>
 
       <section class="section" id="run" aria-labelledby="r-t">
