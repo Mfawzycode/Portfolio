@@ -1,0 +1,21 @@
+# Drafts a model could plausibly write about December 2024, with East left out.
+# "wrong" drafts must be caught, "right" drafts must pass. {F:Label} becomes that fact's id.
+- {want: right, why: exact figures,            text: "Revenue rose 11.8% to 592,110 [{F:Revenue}]."}
+- {want: right, why: rounded to thousands,     text: "Sales grew to 592K [{F:Revenue}]."}
+- {want: right, why: percentage points,        text: "Margin slipped 0.2 pp to 44.8% [{F:Margin}]."}
+- {want: right, why: two facts in a sentence,  text: "Orders rose 5.7% [{F:Orders}], and average order value rose 5.8% [{F:Average order value}]."}
+- {want: right, why: category by name,         text: "Revenue in Home & Garden rose 24.3% [{F:Revenue in Home & Garden}]."}
+- {want: right, why: open question,            text: "Which stores should we visit first?"}
+- {want: wrong, why: invented figure,          text: "Revenue rose 14.2% to 592,110 [{F:Revenue}]."}
+- {want: wrong, why: change if East were zero, text: "Revenue fell 4.7% [{F:Revenue}]."}
+- {want: wrong, why: wrong direction,          text: "Margin rose 0.2 pp [{F:Margin}]."}
+- {want: wrong, why: percent for points,       text: "Margin fell 0.2% [{F:Margin}]."}
+- {want: wrong, why: right figure on the wrong KPI,    text: "Profit rose 11.8% [{F:Revenue}]."}
+- {want: wrong, why: right figure on the wrong region, text: "Revenue in North rose 21.1% [{F:Revenue in South}]."}
+- {want: wrong, why: no citation,              text: "Premium customers were the strongest segment."}
+- {want: wrong, why: citation does not exist,  text: "Revenue rose 11.8% [F99]."}
+- {want: wrong, why: claimed cause,            text: "Revenue rose 11.8% due to holiday demand [{F:Revenue}]."}
+- {want: wrong, why: figure after the citation, text: "Revenue rose 11.8% [{F:Revenue}], about 62,000 more than planned."}
+- {want: wrong, why: figure inside a question, text: "Why did returns reach 9%?"}
+- {want: wrong, why: size written in words,    text: "Revenue nearly doubled [{F:Revenue}]."}
+- {want: wrong, why: cause in other words,     text: "Holiday shoppers lifted revenue to 592,110 [{F:Revenue}]."}

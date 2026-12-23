@@ -1,0 +1,33 @@
+# Everything a retail analyst may want to change, without touching code.
+
+review_month: "2024-12"
+compare_to: "2024-11"
+
+feed:
+  expected_columns: [transaction_id, date, customer_segment, region, product_category, product_name,
+                     quantity, unit_price, discount_percent, revenue, cost, profit, payment_method]
+  numeric_columns: [quantity, unit_price, discount_percent, revenue, cost, profit]
+  # These values must already exist in the sales history. New ones are held back until someone adds them.
+  known_value_columns: [product_category, product_name, customer_segment]
+  recompute_tolerance: 0.02        # revenue vs quantity x price x (1 - discount)
+  control_gap_tolerance_pct: 0.5   # loaded revenue vs the store system's control total
+  mapping_min_match: 0.99          # share of rows a renamed column must explain before it is suggested
+
+# KPI definitions: the same formulas as demo D8, copied here so this demo stands alone.
+metrics:
+  revenue:          {label: Revenue,             unit: number, sql: "SUM(revenue)",                                  terms: [revenue, sales]}
+  profit:           {label: Profit,              unit: number, sql: "SUM(profit)",                                   terms: [profit]}
+  margin_pct:       {label: Margin,              unit: pct,    sql: "SUM(profit) * 100.0 / SUM(revenue)",            terms: [margin]}
+  orders:           {label: Orders,              unit: count,  sql: "COUNT(DISTINCT transaction_id)",                terms: [orders]}
+  units:            {label: Units sold,          unit: count,  sql: "SUM(quantity)",                                 terms: [units]}
+  avg_order_value:  {label: Average order value, unit: number, sql: "SUM(revenue) / COUNT(DISTINCT transaction_id)", terms: [average order value, aov, basket]}
+  avg_discount_pct: {label: Average discount,    unit: pct,    sql: "AVG(discount_percent) * 100",                   terms: [discount]}
+
+# A move at or above these sizes is marked for attention.
+materiality:
+  number_pct: 5.0      # relative change, %
+  count_pct: 5.0
+  pct_points: 1.0      # percentage points, for margin and discount
+
+# The data shows what moved, not why. A draft may not claim a cause.
+cause_phrases: ["because", "due to", "caused by", "thanks to", "as a result of", "driven by", "owing to"]

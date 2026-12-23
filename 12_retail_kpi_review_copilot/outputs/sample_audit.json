@@ -1,0 +1,375 @@
+{
+  "approved_by": "Demo Reviewer",
+  "approved_at": "2026-12-23T19:18:54+00:00",
+  "review_month": "2024-12",
+  "compared_to": "2024-11",
+  "regions_loaded": [
+    "Central",
+    "East",
+    "North",
+    "South",
+    "West"
+  ],
+  "regions_excluded": [],
+  "files": [
+    {
+      "file": "sales_Central_2024-12.csv",
+      "status": "rows held back",
+      "sha256": "7e1c528a49661611dfeb99e3d37ac247ce1f7210537b16343001b8aecd9ca572",
+      "rows_received": 175,
+      "rows_loaded": 167,
+      "control_gap": 0.0,
+      "findings": [
+        {
+          "rule": "repeated transaction",
+          "rows": 8
+        }
+      ]
+    },
+    {
+      "file": "sales_East_2024-12.csv",
+      "status": "accepted",
+      "sha256": "84c79c00349526adf68c3d861409d898a81dff8ab1454663a96f925e647a4492",
+      "rows_received": 172,
+      "rows_loaded": 172,
+      "control_gap": 0.0,
+      "findings": []
+    },
+    {
+      "file": "sales_North_2024-12.csv",
+      "status": "accepted",
+      "sha256": "1eb9ea23d1ffcdf58921d87ad5c7ee91413d2c177aef649b64d072928591774a",
+      "rows_received": 184,
+      "rows_loaded": 184,
+      "control_gap": 0.0,
+      "findings": []
+    },
+    {
+      "file": "sales_South_2024-12.csv",
+      "status": "accepted",
+      "sha256": "f2d4102381523cb61fcce1ac01ab09217b4003c2012312dae600a776750bf560",
+      "rows_received": 179,
+      "rows_loaded": 179,
+      "control_gap": 0.0,
+      "findings": []
+    },
+    {
+      "file": "sales_West_2024-12.csv",
+      "status": "rows held back",
+      "sha256": "818e144c5817ad7951d845b60eaf96b5132c5a09fb44e0fc91cd639bdbfd5096",
+      "rows_received": 159,
+      "rows_loaded": 156,
+      "control_gap": -528.24,
+      "findings": [
+        {
+          "rule": "unknown product name",
+          "rows": 2
+        },
+        {
+          "rule": "revenue does not match quantity, price and discount",
+          "rows": 1
+        }
+      ]
+    }
+  ],
+  "column_fixes_approved": {
+    "sales_East_2024-12.csv": {
+      "from": "net_sales",
+      "to": "revenue",
+      "match": 1.0
+    }
+  },
+  "gaps_accepted": {},
+  "drafted_by": "rules",
+  "draft_log": [],
+  "edited_by_reviewer": false,
+  "facts": [
+    {
+      "id": "F1",
+      "label": "Revenue",
+      "unit": "number",
+      "value": 739324.1300000007,
+      "prior": 621311.4699999995,
+      "terms": [
+        "revenue",
+        "sales"
+      ],
+      "member": "",
+      "share": null,
+      "material": true,
+      "change": 118012.66,
+      "direction": "up",
+      "change_pct": 18.9941
+    },
+    {
+      "id": "F2",
+      "label": "Profit",
+      "unit": "number",
+      "value": 329780.9099999996,
+      "prior": 281289.81,
+      "terms": [
+        "profit"
+      ],
+      "member": "",
+      "share": null,
+      "material": true,
+      "change": 48491.1,
+      "direction": "up",
+      "change_pct": 17.2388
+    },
+    {
+      "id": "F3",
+      "label": "Margin",
+      "unit": "pct",
+      "value": 44.605727936946856,
+      "prior": 45.273558204228905,
+      "terms": [
+        "margin"
+      ],
+      "member": "",
+      "share": null,
+      "material": false,
+      "change": -0.6678,
+      "direction": "down",
+      "change_pct": -1.4751
+    },
+    {
+      "id": "F4",
+      "label": "Orders",
+      "unit": "count",
+      "value": 858.0,
+      "prior": 785.0,
+      "terms": [
+        "orders"
+      ],
+      "member": "",
+      "share": null,
+      "material": true,
+      "change": 73.0,
+      "direction": "up",
+      "change_pct": 9.2994
+    },
+    {
+      "id": "F5",
+      "label": "Units sold",
+      "unit": "count",
+      "value": 2565.0,
+      "prior": 2308.0,
+      "terms": [
+        "units"
+      ],
+      "member": "",
+      "share": null,
+      "material": true,
+      "change": 257.0,
+      "direction": "up",
+      "change_pct": 11.1352
+    },
+    {
+      "id": "F6",
+      "label": "Average order value",
+      "unit": "number",
+      "value": 861.683135198136,
+      "prior": 791.4795796178338,
+      "terms": [
+        "average order value",
+        "aov",
+        "basket"
+      ],
+      "member": "",
+      "share": null,
+      "material": true,
+      "change": 70.2036,
+      "direction": "up",
+      "change_pct": 8.8699
+    },
+    {
+      "id": "F7",
+      "label": "Average discount",
+      "unit": "pct",
+      "value": 15.230769230769226,
+      "prior": 14.796178343949052,
+      "terms": [
+        "discount"
+      ],
+      "member": "",
+      "share": null,
+      "material": false,
+      "change": 0.4346,
+      "direction": "up",
+      "change_pct": 2.9372
+    },
+    {
+      "id": "F8",
+      "label": "Revenue in Electronics",
+      "unit": "number",
+      "value": 366738.78,
+      "prior": 295831.38,
+      "terms": [
+        "revenue",
+        "sales"
+      ],
+      "member": "Electronics",
+      "share": 60.084570587595685,
+      "material": true,
+      "change": 70907.4,
+      "direction": "up",
+      "change_pct": 23.9689
+    },
+    {
+      "id": "F9",
+      "label": "Revenue in Home & Garden",
+      "unit": "number",
+      "value": 200314.15,
+      "prior": 162498.95,
+      "terms": [
+        "revenue",
+        "sales"
+      ],
+      "member": "Home & Garden",
+      "share": 32.04334179061772,
+      "material": true,
+      "change": 37815.2,
+      "direction": "up",
+      "change_pct": 23.271
+    },
+    {
+      "id": "F10",
+      "label": "Revenue in Sports",
+      "unit": "number",
+      "value": 114629.51,
+      "prior": 108045.51,
+      "terms": [
+        "revenue",
+        "sales"
+      ],
+      "member": "Sports",
+      "share": 5.579062449740505,
+      "material": true,
+      "change": 6584.0,
+      "direction": "up",
+      "change_pct": 6.0937
+    },
+    {
+      "id": "F11",
+      "label": "Revenue in Books",
+      "unit": "number",
+      "value": 13346.210000000001,
+      "prior": 11614.65,
+      "terms": [
+        "revenue",
+        "sales"
+      ],
+      "member": "Books",
+      "share": 1.467266308546883,
+      "material": true,
+      "change": 1731.56,
+      "direction": "up",
+      "change_pct": 14.9084
+    },
+    {
+      "id": "F12",
+      "label": "Revenue in Clothing",
+      "unit": "number",
+      "value": 44295.48,
+      "prior": 43320.98,
+      "terms": [
+        "revenue",
+        "sales"
+      ],
+      "member": "Clothing",
+      "share": 0.8257588634981959,
+      "material": false,
+      "change": 974.5,
+      "direction": "up",
+      "change_pct": 2.2495
+    },
+    {
+      "id": "F13",
+      "label": "Revenue in East",
+      "unit": "number",
+      "value": 147213.86000000002,
+      "prior": 91603.76,
+      "terms": [
+        "revenue",
+        "sales"
+      ],
+      "member": "East",
+      "share": 47.12214774245361,
+      "material": true,
+      "change": 55610.1,
+      "direction": "up",
+      "change_pct": 60.7072
+    },
+    {
+      "id": "F14",
+      "label": "Revenue in South",
+      "unit": "number",
+      "value": 160593.8,
+      "prior": 132567.51,
+      "terms": [
+        "revenue",
+        "sales"
+      ],
+      "member": "South",
+      "share": 23.74854528319224,
+      "material": true,
+      "change": 28026.29,
+      "direction": "up",
+      "change_pct": 21.1411
+    },
+    {
+      "id": "F15",
+      "label": "Revenue in North",
+      "unit": "number",
+      "value": 159249.05000000002,
+      "prior": 132304.55,
+      "terms": [
+        "revenue",
+        "sales"
+      ],
+      "member": "North",
+      "share": 22.831872444871383,
+      "material": true,
+      "change": 26944.5,
+      "direction": "up",
+      "change_pct": 20.3655
+    },
+    {
+      "id": "F16",
+      "label": "Revenue in West",
+      "unit": "number",
+      "value": 128474.61,
+      "prior": 124655.49,
+      "terms": [
+        "revenue",
+        "sales"
+      ],
+      "member": "West",
+      "share": 3.236195167535379,
+      "material": false,
+      "change": 3819.12,
+      "direction": "up",
+      "change_pct": 3.0637
+    },
+    {
+      "id": "F17",
+      "label": "Revenue in Central",
+      "unit": "number",
+      "value": 143792.81,
+      "prior": 140180.16,
+      "terms": [
+        "revenue",
+        "sales"
+      ],
+      "member": "Central",
+      "share": 3.061239361946386,
+      "material": false,
+      "change": 3612.65,
+      "direction": "up",
+      "change_pct": 2.5771
+    }
+  ],
+  "text_sha256": "41e29c15a159f17f6dd660bf48c055451d736c94a0721fcab4abe0080f31d59f",
+  "text": "## Headline\n- This review covers all 5 regions [SCOPE].\n- Revenue rose 19.0% to 739,324 [F1], and profit rose 17.2% to 329,781 [F2].\n- Margin fell 0.7 pp to 44.6% [F3].\n\n## What moved\n- Orders rose 9.3% to 858 [F4], and average order value rose 8.9% to 862 [F6].\n- Revenue in Electronics rose 24.0% to 366,739 [F8], the largest category gain.\n- Revenue in Clothing rose 2.2% to 44,295 [F12].\n- Revenue in East rose 60.7% to 147,214 [F13].\n- Revenue in Central rose 2.6% to 143,793 [F17].\n\n## Questions for the meeting\n- What changed in Electronics, and will it last?\n- What should Clothing do differently next month?"
+}

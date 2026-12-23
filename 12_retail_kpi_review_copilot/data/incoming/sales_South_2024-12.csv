@@ -1,0 +1,180 @@
+transaction_id,date,customer_segment,region,product_category,product_name,quantity,unit_price,discount_percent,revenue,cost,profit,payment_method
+TXN-002245,2024-12-01,Standard,South,Sports,Yoga Mat,1,496.1,0.27,362.15,154.1,208.05,Cash
+TXN-008544,2024-12-01,Standard,South,Books,Biography,2,23.32,0.08,42.91,18.19,24.72,Credit Card
+TXN-009604,2024-12-01,Premium,South,Sports,Dumbbells,2,395.69,0.23,609.36,376.36,233.0,Bank Transfer
+TXN-009681,2024-12-01,Standard,South,Books,Self-Help,4,22.77,0.08,83.79,35.68,48.11,Bank Transfer
+TXN-009377,2024-12-01,Standard,South,Clothing,Sneakers,1,197.78,0.16,166.14,93.34,72.8,Bank Transfer
+TXN-007647,2024-12-01,Standard,South,Books,Self-Help,2,26.14,0.1,47.05,26.89,20.16,Cash
+TXN-000065,2024-12-01,Budget,South,Sports,Running Shoes,4,427.17,0.0,1708.68,757.37,951.31,Debit Card
+TXN-002079,2024-12-02,Standard,South,Clothing,Dress,1,23.14,0.2,18.51,12.25,6.26,Bank Transfer
+TXN-009637,2024-12-02,Budget,South,Electronics,Laptop,3,1317.92,0.27,2886.24,1426.31,1459.93,Debit Card
+TXN-004537,2024-12-02,Premium,South,Home & Garden,Table,5,426.49,0.03,2068.48,1199.97,868.51,Cash
+TXN-002517,2024-12-02,Premium,South,Home & Garden,Lamp,5,680.08,0.3,2380.28,1576.84,803.44,PayPal
+TXN-007456,2024-12-02,Budget,South,Electronics,Smartphone,2,190.24,0.23,292.97,167.14,125.83,Cash
+TXN-001161,2024-12-02,Standard,South,Home & Garden,Rug,5,517.83,0.24,1967.75,1300.43,667.32,Cash
+TXN-000213,2024-12-02,Premium,South,Clothing,Dress,1,93.81,0.29,66.61,26.67,39.94,PayPal
+TXN-000415,2024-12-02,Premium,South,Home & Garden,Lamp,4,278.05,0.17,923.13,527.9,395.23,Cash
+TXN-008228,2024-12-02,Budget,South,Electronics,Smartwatch,1,1488.07,0.04,1428.55,827.46,601.09,Bank Transfer
+TXN-002080,2024-12-03,Premium,South,Clothing,Jacket,2,20.14,0.02,39.47,22.98,16.49,Cash
+TXN-005377,2024-12-03,Budget,South,Books,Fiction Novel,2,19.75,0.16,33.18,15.25,17.93,Cash
+TXN-009471,2024-12-03,Budget,South,Books,Fiction Novel,2,24.11,0.25,36.16,19.23,16.93,Credit Card
+TXN-001708,2024-12-04,Budget,South,Clothing,Sneakers,5,89.77,0.2,359.08,235.15,123.93,Cash
+TXN-003856,2024-12-04,Budget,South,Clothing,T-Shirt,5,55.29,0.02,270.92,108.99,161.93,PayPal
+TXN-000911,2024-12-04,Premium,South,Electronics,Smartphone,1,890.41,0.18,730.14,338.02,392.12,PayPal
+TXN-004639,2024-12-04,Premium,South,Home & Garden,Table,2,426.8,0.24,648.74,426.09,222.65,Credit Card
+TXN-004069,2024-12-04,Standard,South,Sports,Dumbbells,5,58.56,0.26,216.67,127.57,89.1,Bank Transfer
+TXN-001125,2024-12-04,Premium,South,Electronics,Tablet,2,1251.24,0.04,2402.38,1293.1,1109.28,Debit Card
+TXN-006665,2024-12-04,Standard,South,Electronics,Headphones,2,163.13,0.17,270.8,163.76,107.04,Credit Card
+TXN-009662,2024-12-04,Budget,South,Sports,Yoga Mat,5,50.88,0.12,223.87,126.49,97.38,Bank Transfer
+TXN-009714,2024-12-04,Budget,South,Electronics,Headphones,1,875.62,0.22,682.98,310.93,372.05,Debit Card
+TXN-006025,2024-12-04,Standard,South,Home & Garden,Plant Pot,4,488.47,0.04,1875.72,783.55,1092.17,Credit Card
+TXN-004048,2024-12-05,Budget,South,Sports,Tennis Racket,1,222.12,0.2,177.7,102.98,74.72,Bank Transfer
+TXN-008401,2024-12-05,Premium,South,Electronics,Smartwatch,5,602.45,0.02,2952.01,1794.83,1157.18,PayPal
+TXN-005832,2024-12-05,Premium,South,Books,Tech Manual,1,19.36,0.1,17.42,10.66,6.76,Credit Card
+TXN-009603,2024-12-05,Premium,South,Home & Garden,Plant Pot,3,511.8,0.2,1228.32,813.98,414.34,Debit Card
+TXN-005714,2024-12-05,Budget,South,Sports,Yoga Mat,1,499.92,0.04,479.92,268.75,211.17,PayPal
+TXN-007124,2024-12-06,Premium,South,Books,Self-Help,5,28.35,0.04,136.08,68.76,67.32,Cash
+TXN-009792,2024-12-06,Premium,South,Books,Self-Help,5,27.37,0.0,136.85,76.7,60.15,Bank Transfer
+TXN-005422,2024-12-06,Budget,South,Electronics,Smartphone,3,663.24,0.25,1492.29,729.36,762.93,Debit Card
+TXN-008589,2024-12-06,Standard,South,Clothing,Dress,4,76.84,0.21,242.81,152.09,90.72,Cash
+TXN-001229,2024-12-07,Budget,South,Electronics,Smartwatch,1,1285.62,0.24,977.07,453.74,523.33,Cash
+TXN-002981,2024-12-07,Budget,South,Clothing,Dress,4,120.86,0.23,372.25,202.33,169.92,Bank Transfer
+TXN-001499,2024-12-07,Standard,South,Books,Fiction Novel,1,14.48,0.04,13.9,6.0,7.9,PayPal
+TXN-006045,2024-12-07,Budget,South,Electronics,Headphones,3,946.05,0.27,2071.85,1017.9,1053.95,Bank Transfer
+TXN-006600,2024-12-07,Standard,South,Sports,Yoga Mat,2,308.49,0.11,549.11,266.69,282.42,Credit Card
+TXN-001243,2024-12-07,Budget,South,Home & Garden,Rug,3,665.41,0.17,1656.87,819.35,837.52,Credit Card
+TXN-007031,2024-12-08,Premium,South,Sports,Dumbbells,3,292.2,0.07,815.24,531.38,283.86,PayPal
+TXN-006564,2024-12-08,Budget,South,Books,Self-Help,3,22.58,0.04,65.03,45.27,19.76,Credit Card
+TXN-000668,2024-12-08,Standard,South,Electronics,Tablet,3,760.88,0.1,2054.38,890.49,1163.89,Cash
+TXN-004765,2024-12-08,Standard,South,Sports,Tennis Racket,1,467.12,0.3,326.98,222.57,104.41,Cash
+TXN-006291,2024-12-08,Budget,South,Clothing,Dress,5,60.44,0.3,211.54,131.76,79.78,Cash
+TXN-009589,2024-12-08,Standard,South,Home & Garden,Lamp,4,427.71,0.16,1437.11,732.9,704.21,Debit Card
+TXN-000026,2024-12-08,Premium,South,Books,Cookbook,3,39.46,0.23,91.15,47.72,43.43,Debit Card
+TXN-005776,2024-12-08,Standard,South,Electronics,Tablet,2,571.86,0.23,880.66,563.21,317.45,Cash
+TXN-009775,2024-12-09,Standard,South,Home & Garden,Plant Pot,5,107.39,0.27,391.97,156.99,234.98,Credit Card
+TXN-005846,2024-12-09,Budget,South,Electronics,Tablet,5,1312.13,0.2,5248.52,2998.01,2250.51,Debit Card
+TXN-001962,2024-12-09,Premium,South,Home & Garden,Lamp,1,79.24,0.13,68.94,38.6,30.34,Credit Card
+TXN-007708,2024-12-09,Budget,South,Electronics,Headphones,3,1055.87,0.14,2724.14,1249.2,1474.94,PayPal
+TXN-001791,2024-12-09,Budget,South,Clothing,T-Shirt,2,28.13,0.05,53.45,28.08,25.37,Credit Card
+TXN-009074,2024-12-10,Premium,South,Electronics,Headphones,5,1197.05,0.25,4488.94,1928.73,2560.21,PayPal
+TXN-001073,2024-12-10,Premium,South,Books,Tech Manual,2,41.48,0.14,71.35,49.54,21.81,Credit Card
+TXN-000628,2024-12-10,Budget,South,Home & Garden,Rug,2,478.92,0.15,814.16,346.94,467.22,Bank Transfer
+TXN-008218,2024-12-10,Premium,South,Home & Garden,Lamp,3,197.67,0.11,527.78,226.15,301.63,Bank Transfer
+TXN-003954,2024-12-10,Premium,South,Sports,Tennis Racket,5,351.33,0.22,1370.19,890.3,479.89,Credit Card
+TXN-008198,2024-12-10,Premium,South,Sports,Bicycle,5,111.23,0.02,545.03,330.96,214.07,Debit Card
+TXN-003194,2024-12-10,Premium,South,Clothing,Jeans,1,133.82,0.1,120.44,77.07,43.37,Debit Card
+TXN-000656,2024-12-11,Budget,South,Books,Tech Manual,1,37.36,0.18,30.64,21.12,9.52,Cash
+TXN-004657,2024-12-11,Premium,South,Books,Biography,3,10.93,0.29,23.28,13.02,10.26,PayPal
+TXN-007534,2024-12-11,Standard,South,Sports,Dumbbells,2,57.41,0.04,110.23,67.87,42.36,Bank Transfer
+TXN-007515,2024-12-11,Premium,South,Clothing,Jeans,4,130.45,0.05,495.71,246.95,248.76,PayPal
+TXN-004465,2024-12-11,Standard,South,Clothing,T-Shirt,2,40.47,0.26,59.9,27.08,32.82,Cash
+TXN-003180,2024-12-11,Standard,South,Sports,Dumbbells,2,65.37,0.09,118.97,54.31,64.66,Credit Card
+TXN-005723,2024-12-12,Standard,South,Books,Tech Manual,5,46.55,0.03,225.77,131.16,94.61,PayPal
+TXN-007786,2024-12-12,Premium,South,Electronics,Smartwatch,4,526.19,0.26,1557.52,1009.3,548.22,Credit Card
+TXN-005179,2024-12-12,Premium,South,Books,Tech Manual,2,15.2,0.17,25.23,11.81,13.42,Bank Transfer
+TXN-006996,2024-12-13,Budget,South,Home & Garden,Sofa,1,379.31,0.14,326.21,193.71,132.5,PayPal
+TXN-000407,2024-12-13,Budget,South,Books,Fiction Novel,3,17.83,0.09,48.68,31.07,17.61,Bank Transfer
+TXN-000433,2024-12-13,Budget,South,Sports,Tennis Racket,1,309.64,0.24,235.33,124.22,111.11,PayPal
+TXN-003507,2024-12-13,Budget,South,Clothing,Dress,2,64.38,0.04,123.61,60.92,62.69,Debit Card
+TXN-002757,2024-12-13,Standard,South,Home & Garden,Sofa,5,163.97,0.29,582.09,284.47,297.62,Debit Card
+TXN-000712,2024-12-13,Budget,South,Electronics,Laptop,3,1470.64,0.06,4147.2,1896.71,2250.49,Credit Card
+TXN-005583,2024-12-13,Standard,South,Electronics,Tablet,5,470.21,0.11,2092.43,1025.16,1067.27,Debit Card
+TXN-001603,2024-12-14,Budget,South,Sports,Dumbbells,2,51.94,0.17,86.22,39.77,46.45,Debit Card
+TXN-005288,2024-12-14,Standard,South,Clothing,T-Shirt,3,64.25,0.19,156.13,71.87,84.26,Credit Card
+TXN-003216,2024-12-14,Premium,South,Books,Biography,2,44.54,0.13,77.5,32.71,44.79,Credit Card
+TXN-004462,2024-12-14,Premium,South,Electronics,Headphones,4,815.57,0.28,2348.84,1438.84,910.0,PayPal
+TXN-009095,2024-12-14,Standard,South,Electronics,Tablet,3,263.62,0.13,688.05,430.17,257.88,Debit Card
+TXN-006723,2024-12-15,Budget,South,Books,Tech Manual,1,46.55,0.28,33.52,14.27,19.25,Credit Card
+TXN-009661,2024-12-15,Budget,South,Sports,Tennis Racket,5,73.88,0.14,317.68,136.41,181.27,Bank Transfer
+TXN-004706,2024-12-15,Premium,South,Sports,Bicycle,2,132.51,0.28,190.81,95.79,95.02,Bank Transfer
+TXN-002608,2024-12-15,Standard,South,Home & Garden,Rug,5,560.01,0.12,2464.04,1102.98,1361.06,PayPal
+TXN-001414,2024-12-15,Premium,South,Sports,Running Shoes,5,268.52,0.23,1033.8,510.66,523.14,Bank Transfer
+TXN-004460,2024-12-15,Premium,South,Clothing,Jeans,2,38.2,0.1,68.76,32.96,35.8,PayPal
+TXN-003697,2024-12-16,Budget,South,Sports,Running Shoes,3,349.65,0.25,786.71,322.58,464.13,PayPal
+TXN-003266,2024-12-16,Budget,South,Electronics,Headphones,2,383.25,0.29,544.21,373.87,170.34,Credit Card
+TXN-001964,2024-12-16,Budget,South,Electronics,Smartwatch,3,927.42,0.05,2643.15,1387.9,1255.25,Cash
+TXN-003965,2024-12-16,Standard,South,Books,Fiction Novel,4,21.02,0.08,77.35,44.49,32.86,PayPal
+TXN-002701,2024-12-16,Budget,South,Home & Garden,Plant Pot,3,360.61,0.1,973.65,445.69,527.96,Cash
+TXN-005617,2024-12-16,Premium,South,Electronics,Headphones,4,478.79,0.08,1761.95,1156.62,605.33,Cash
+TXN-002580,2024-12-16,Standard,South,Electronics,Headphones,2,1305.0,0.18,2140.2,1108.62,1031.58,Cash
+TXN-003424,2024-12-17,Standard,South,Books,Cookbook,5,29.76,0.13,129.46,53.43,76.03,Credit Card
+TXN-008663,2024-12-17,Premium,South,Clothing,T-Shirt,4,37.76,0.28,108.75,63.5,45.25,Credit Card
+TXN-009895,2024-12-17,Premium,South,Books,Tech Manual,1,16.15,0.24,12.27,6.65,5.62,PayPal
+TXN-009552,2024-12-17,Premium,South,Electronics,Laptop,5,704.67,0.3,2466.34,1417.46,1048.88,Credit Card
+TXN-009460,2024-12-17,Premium,South,Sports,Bicycle,5,70.28,0.11,312.75,215.93,96.82,Bank Transfer
+TXN-003848,2024-12-17,Standard,South,Sports,Running Shoes,5,278.48,0.08,1281.01,692.46,588.55,Bank Transfer
+TXN-000290,2024-12-17,Budget,South,Electronics,Smartphone,4,693.89,0.19,2248.2,1533.1,715.1,Credit Card
+TXN-009724,2024-12-18,Standard,South,Electronics,Headphones,5,106.84,0.05,507.49,220.59,286.9,Cash
+TXN-003522,2024-12-18,Budget,South,Home & Garden,Table,4,174.78,0.16,587.26,404.73,182.53,Debit Card
+TXN-003444,2024-12-18,Standard,South,Home & Garden,Table,5,745.3,0.22,2906.67,1652.41,1254.26,Cash
+TXN-002643,2024-12-18,Premium,South,Sports,Bicycle,4,442.44,0.21,1398.11,666.38,731.73,Debit Card
+TXN-007475,2024-12-18,Premium,South,Clothing,T-Shirt,1,79.59,0.25,59.69,28.46,31.23,PayPal
+TXN-000959,2024-12-18,Premium,South,Electronics,Headphones,1,1097.37,0.01,1086.4,558.89,527.51,PayPal
+TXN-002756,2024-12-18,Budget,South,Electronics,Headphones,2,290.22,0.02,568.83,367.18,201.65,Debit Card
+TXN-007814,2024-12-18,Budget,South,Home & Garden,Sofa,4,260.53,0.22,812.85,539.19,273.66,Bank Transfer
+TXN-001620,2024-12-19,Budget,South,Sports,Running Shoes,4,461.6,0.1,1661.76,1085.69,576.07,Credit Card
+TXN-004264,2024-12-19,Premium,South,Sports,Running Shoes,3,146.21,0.1,394.77,247.31,147.46,Debit Card
+TXN-004329,2024-12-19,Standard,South,Sports,Running Shoes,5,155.27,0.23,597.79,255.1,342.69,Bank Transfer
+TXN-000630,2024-12-20,Budget,South,Sports,Dumbbells,5,87.86,0.19,355.83,194.85,160.98,Debit Card
+TXN-001366,2024-12-20,Budget,South,Clothing,Jacket,2,130.77,0.04,251.08,111.79,139.29,Bank Transfer
+TXN-000277,2024-12-20,Budget,South,Clothing,Dress,4,38.64,0.13,134.47,78.36,56.11,Debit Card
+TXN-009695,2024-12-20,Budget,South,Books,Self-Help,1,28.7,0.26,21.24,12.02,9.22,Cash
+TXN-001828,2024-12-20,Standard,South,Clothing,Dress,5,104.45,0.09,475.25,235.59,239.66,Bank Transfer
+TXN-002174,2024-12-21,Premium,South,Electronics,Smartphone,4,1368.89,0.09,4982.76,2619.81,2362.95,Debit Card
+TXN-001272,2024-12-21,Standard,South,Sports,Yoga Mat,3,327.33,0.07,913.25,380.01,533.24,Bank Transfer
+TXN-008019,2024-12-21,Budget,South,Home & Garden,Lamp,1,513.34,0.09,467.14,326.94,140.2,Credit Card
+TXN-008640,2024-12-21,Standard,South,Books,Fiction Novel,4,24.61,0.11,87.61,54.23,33.38,Cash
+TXN-004029,2024-12-21,Budget,South,Books,Self-Help,1,11.9,0.22,9.28,3.97,5.31,Debit Card
+TXN-008359,2024-12-21,Standard,South,Electronics,Smartphone,1,1464.86,0.08,1347.67,580.85,766.82,Cash
+TXN-003642,2024-12-22,Budget,South,Clothing,Jacket,3,113.29,0.19,275.29,114.28,161.01,PayPal
+TXN-004509,2024-12-22,Premium,South,Sports,Running Shoes,4,196.91,0.02,771.89,375.2,396.69,Cash
+TXN-004305,2024-12-22,Premium,South,Electronics,Headphones,2,348.54,0.08,641.31,347.66,293.65,Bank Transfer
+TXN-002907,2024-12-22,Standard,South,Sports,Yoga Mat,3,91.96,0.03,267.6,169.8,97.8,Bank Transfer
+TXN-002252,2024-12-22,Premium,South,Books,Biography,5,26.25,0.23,101.06,49.31,51.75,Cash
+TXN-004968,2024-12-22,Budget,South,Home & Garden,Lamp,4,479.13,0.24,1456.56,957.57,498.99,Credit Card
+TXN-004112,2024-12-22,Standard,South,Home & Garden,Lamp,1,187.7,0.26,138.9,70.35,68.55,Credit Card
+TXN-002842,2024-12-22,Standard,South,Sports,Dumbbells,5,309.98,0.12,1363.91,734.12,629.79,PayPal
+TXN-004447,2024-12-23,Standard,South,Electronics,Tablet,1,1207.87,0.25,905.9,533.42,372.48,Credit Card
+TXN-001529,2024-12-23,Standard,South,Sports,Running Shoes,1,267.46,0.06,251.41,105.28,146.13,Credit Card
+TXN-001384,2024-12-23,Standard,South,Electronics,Headphones,1,1346.74,0.12,1185.13,599.56,585.57,Bank Transfer
+TXN-002961,2024-12-23,Premium,South,Electronics,Tablet,4,1140.91,0.02,4472.37,2983.29,1489.08,Debit Card
+TXN-005413,2024-12-23,Standard,South,Books,Biography,1,38.94,0.18,31.93,18.41,13.52,Bank Transfer
+TXN-008804,2024-12-23,Budget,South,Home & Garden,Rug,2,321.54,0.08,591.63,242.47,349.16,Bank Transfer
+TXN-008130,2024-12-24,Premium,South,Books,Fiction Novel,5,46.39,0.01,229.63,115.46,114.17,Bank Transfer
+TXN-004094,2024-12-24,Budget,South,Sports,Yoga Mat,5,256.06,0.04,1229.09,684.09,545.0,Cash
+TXN-007680,2024-12-24,Premium,South,Sports,Dumbbells,1,338.97,0.03,328.8,145.87,182.93,Debit Card
+TXN-004099,2024-12-24,Premium,South,Sports,Dumbbells,2,395.93,0.07,736.43,485.74,250.69,Debit Card
+TXN-007541,2024-12-25,Standard,South,Sports,Running Shoes,3,355.45,0.22,831.75,578.43,253.32,Debit Card
+TXN-007535,2024-12-25,Standard,South,Home & Garden,Table,1,676.04,0.16,567.87,278.13,289.74,Credit Card
+TXN-000207,2024-12-25,Premium,South,Home & Garden,Plant Pot,2,136.99,0.04,263.02,161.07,101.95,Debit Card
+TXN-000469,2024-12-25,Premium,South,Clothing,T-Shirt,5,169.68,0.25,636.3,390.54,245.76,Credit Card
+TXN-004280,2024-12-25,Budget,South,Sports,Tennis Racket,4,468.8,0.26,1387.65,914.9,472.75,Cash
+TXN-005624,2024-12-26,Premium,South,Home & Garden,Table,2,554.96,0.21,876.84,401.34,475.5,PayPal
+TXN-001968,2024-12-26,Budget,South,Books,Cookbook,2,29.69,0.17,49.29,26.46,22.83,Debit Card
+TXN-007369,2024-12-26,Budget,South,Home & Garden,Rug,3,225.16,0.1,607.93,308.1,299.83,Debit Card
+TXN-008151,2024-12-26,Budget,South,Home & Garden,Lamp,3,352.19,0.25,792.43,421.73,370.7,Credit Card
+TXN-002830,2024-12-26,Standard,South,Books,Biography,5,21.72,0.29,77.11,40.64,36.47,Debit Card
+TXN-000552,2024-12-27,Standard,South,Books,Self-Help,3,48.5,0.24,110.58,52.37,58.21,Cash
+TXN-009104,2024-12-27,Premium,South,Home & Garden,Sofa,5,257.24,0.16,1080.41,468.45,611.96,Credit Card
+TXN-005408,2024-12-27,Standard,South,Electronics,Smartphone,4,410.7,0.05,1560.66,984.45,576.21,PayPal
+TXN-004248,2024-12-28,Budget,South,Sports,Running Shoes,2,331.29,0.09,602.95,276.87,326.08,Cash
+TXN-003078,2024-12-28,Budget,South,Home & Garden,Table,4,281.81,0.21,890.52,551.62,338.9,PayPal
+TXN-006889,2024-12-28,Standard,South,Books,Tech Manual,4,35.7,0.02,139.94,71.26,68.68,Debit Card
+TXN-001063,2024-12-29,Premium,South,Sports,Yoga Mat,3,316.22,0.14,815.85,437.69,378.16,Debit Card
+TXN-009963,2024-12-29,Premium,South,Clothing,Sneakers,5,167.4,0.28,602.64,337.38,265.26,Debit Card
+TXN-004421,2024-12-29,Standard,South,Electronics,Tablet,2,1444.77,0.05,2745.06,1538.96,1206.1,Bank Transfer
+TXN-006476,2024-12-29,Standard,South,Electronics,Headphones,5,883.28,0.18,3621.45,2142.58,1478.87,Cash
+TXN-007045,2024-12-29,Budget,South,Home & Garden,Lamp,1,524.19,0.02,513.71,237.39,276.32,Debit Card
+TXN-002538,2024-12-29,Budget,South,Electronics,Smartphone,4,1450.99,0.12,5107.48,3292.85,1814.63,PayPal
+TXN-000693,2024-12-29,Premium,South,Clothing,Dress,3,96.25,0.28,207.9,114.46,93.44,Bank Transfer
+TXN-005230,2024-12-29,Premium,South,Books,Tech Manual,5,26.17,0.27,95.52,58.27,37.25,PayPal
+TXN-000512,2024-12-29,Premium,South,Electronics,Smartphone,4,421.8,0.01,1670.33,846.78,823.55,Bank Transfer
+TXN-008590,2024-12-30,Standard,South,Sports,Tennis Racket,2,455.84,0.1,820.51,421.23,399.28,Credit Card
+TXN-004180,2024-12-30,Standard,South,Sports,Bicycle,3,373.14,0.11,996.28,679.12,317.16,Cash
+TXN-008203,2024-12-30,Budget,South,Electronics,Smartphone,2,944.77,0.21,1492.74,828.46,664.28,PayPal
+TXN-000382,2024-12-30,Standard,South,Books,Self-Help,2,44.85,0.05,85.22,37.79,47.43,Bank Transfer
+TXN-007398,2024-12-31,Standard,South,Sports,Tennis Racket,5,423.01,0.09,1924.7,812.78,1111.92,Bank Transfer
+TXN-009659,2024-12-31,Premium,South,Home & Garden,Table,3,718.71,0.08,1983.64,1005.4,978.24,Credit Card
+TXN-005297,2024-12-31,Standard,South,Sports,Running Shoes,5,344.51,0.1,1550.3,676.79,873.51,Debit Card
+TXN-004238,2024-12-31,Premium,South,Books,Self-Help,2,14.0,0.1,25.2,12.19,13.01,Cash
+TXN-006632,2024-12-31,Budget,South,Sports,Bicycle,5,108.7,0.18,445.67,285.27,160.4,Cash

@@ -22,7 +22,8 @@ Every path is relative, so it works at a domain root (`username.github.io`) and 
 │   └── favicon.svg
 ├── 01_… 09_…                  Demo projects on generated sample data
 ├── 10_telecom_kpi_pipeline/   Operator KPI validation pipeline (DuckDB, pytest)
-└── 11_ask_the_warehouse/      Text-to-SQL with guardrails and an eval (DuckDB, Ollama, pytest)
+├── 11_ask_the_warehouse/      Text-to-SQL with guardrails and an eval (DuckDB, Ollama, pytest)
+└── 12_retail_kpi_review_copilot/  Monthly KPI review with human approval (Streamlit, DuckDB, pytest)
 ```
 
 ## Preview locally
