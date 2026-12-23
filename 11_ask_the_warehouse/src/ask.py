@@ -9,6 +9,8 @@ import argparse
 import os
 import sys
 
+import duckdb
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import guardrails  # noqa: E402
 import nl2sql  # noqa: E402
@@ -26,7 +28,11 @@ def answer(question: str, backend, con, layer) -> dict:
     verdict = guardrails.check(sql, layer)
     out["allowed"], out["reasons"] = verdict.ok, verdict.reasons
     if verdict.ok:
-        cur = con.execute(verdict.sql)
+        try:
+            cur = con.execute(verdict.sql)
+        except duckdb.Error as err:      # valid SELECT, but e.g. a column that does not exist
+            out["allowed"], out["reasons"] = False, [f"the SQL did not run: {str(err).splitlines()[0]}"]
+            return out
         out["columns"] = [d[0] for d in cur.description]
         out["rows"] = [list(r) for r in cur.fetchall()]
     return out

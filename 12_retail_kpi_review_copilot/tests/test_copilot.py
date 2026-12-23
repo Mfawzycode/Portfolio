@@ -103,8 +103,17 @@ def test_verifier_evaluation_has_not_regressed():
     sys.path.insert(0, str(ROOT / "eval"))
     import run_eval
     out = run_eval.run()
-    assert out["right_drafts_passed"] == [6, 6]
-    assert out["wrong_drafts_caught"][0] >= 11
+    assert out["right_drafts_passed"] == [7, 7]
+    assert out["wrong_drafts_caught"][0] >= 13
+
+
+def test_one_statement_can_cite_several_facts():
+    _, review = run()
+    scope = draft.scope_line(review) + "\n"
+    assert verify(scope + "Revenue and profit rose, revenue by 11.8% [F1, F2].", review, CONFIG) == []
+    assert verify(scope + "Revenue and profit rose [F1][F2].", review, CONFIG) == []
+    assert verify(scope + "Revenue and margin rose [F1, F3].", review, CONFIG)       # margin fell
+    assert verify(scope + "Revenue and profit rose 14% [F1, F2].", review, CONFIG)
 
 
 def test_look_up_answers_from_facts_or_not_at_all():
@@ -141,12 +150,19 @@ def model_server():
 def test_model_gets_one_chance_to_fix_its_draft(model_server):
     backend, replies, seen = model_server
     _, review = run()
-    good = f"- {draft.scope_line(review)}\n- Revenue rose 11.8% [F1]."
+    good = f"- {draft.scope_line(review)}\n- Revenue rose 11.8% [F1].\n- Profit rose 11.3% [F2].\n- Margin fell 0.2 pp [F3]."
     replies += [good.replace("11.8", "18.1"), good]
     out = draft.write_draft(backend, review, CONFIG)
     assert out["backend"] == "llm:test" and out["text"] == good
     assert "18.1% is not a figure in F1" in seen[1]["messages"][0]["content"]
     assert "TXN-" not in json.dumps(seen)                          # no transaction leaves the app
+
+
+def test_model_may_not_leave_out_a_headline_kpi():
+    _, review = run()
+    text = f"{draft.scope_line(review)}\nRevenue rose 11.8% [F1]. Profit rose 11.3% [F2]."
+    assert [p.reason for p in draft.check_model_draft(text, review, CONFIG)] == ["does not report Margin [F3]"]
+    assert verify(text, review, CONFIG) == []                      # a person may shorten the review
 
 
 def test_model_that_keeps_failing_or_is_down_falls_back_to_rules(model_server):
@@ -197,3 +213,21 @@ def test_app_from_quarantine_to_approval():
 
     app.text_area[0].set_value(good + "\n- What next?").run()      # an edit withdraws the approval
     assert not any("Approved by" in s.value for s in app.success)
+
+
+def test_a_visitor_cannot_choose_the_model_server(monkeypatch):
+    monkeypatch.delenv("COPILOT_MODEL", raising=False)
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
+    assert app.sidebar.radio[0].options == ["Rules (no model)"]
+    monkeypatch.setenv("COPILOT_MODEL", "test")
+    app = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60).run()
+    assert app.sidebar.radio[0].options == ["Rules (no model)", "Language model"]
+    assert not app.sidebar.text_input
+
+
+def test_a_question_may_ask_for_growth_but_not_claim_it():
+    _, review = run()
+    scope = draft.scope_line(review) + "\n"
+    assert verify(scope + "How can we improve margin and increase orders?", review, CONFIG) == []
+    assert verify(scope + "How do we sustain the growth in orders?", review, CONFIG) == []
+    assert verify(scope + "What explains the drop in orders?", review, CONFIG)       # orders rose

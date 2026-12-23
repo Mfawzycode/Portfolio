@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 
 import altair as alt
 import pandas as pd
@@ -38,14 +39,18 @@ state.setdefault("record", None)       # the approved review
 # ------------------------------------------------------------------ sidebar
 with st.sidebar:
     st.subheader("Who writes the draft")
-    writer = st.radio("Who writes the draft", ["Rules (no model)", "Language model"], label_visibility="collapsed",
-                      captions=["Runs anywhere", "Ollama, or any OpenAI-compatible server"])
+    # The model and server come only from the environment. On a public site, a visitor must not be able
+    # to choose which server this app calls, or where its API key is sent.
+    model = os.getenv("COPILOT_MODEL")
+    writer = st.radio("Who writes the draft", ["Rules (no model)"] + (["Language model"] if model else []),
+                      label_visibility="collapsed", captions=["Runs anywhere"] + ([model] if model else []))
     if writer == "Language model":
-        defaults = draft.LLMBackend()
-        backend = draft.LLMBackend(st.text_input("Model", defaults.model), st.text_input("Server", defaults.base_url))
-        st.caption("The model receives the KPI facts, never a transaction. Set a key with COPILOT_API_KEY.")
+        backend = draft.LLMBackend()
+        st.caption("The model receives the KPI facts, never a transaction.")
     else:
         backend = draft.RuleBackend()
+        if not model:
+            st.caption("To use a language model, run the app on your own computer. The README shows how.")
     st.divider()
     st.subheader("Corrected files")
     for up in st.file_uploader("Replace a store file with a corrected one of the same name", type="csv",

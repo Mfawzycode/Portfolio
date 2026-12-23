@@ -41,7 +41,8 @@ def main():
         results.append({"question": c["q"], "sql": r["sql"], "correct": got == gold, "reasons": r["reasons"]})
     score = sum(x["correct"] for x in results)
     out = {"backend": backend.name, "score": score, "total": len(results), "results": results}
-    path = os.path.join(HERE, "..", "outputs", f"eval_{backend.name}.json")
+    name = backend.name if a.backend == "rules" else f"{backend.name}_{a.model.replace(':', '-')}"
+    path = os.path.join(HERE, "..", "outputs", f"eval_{name}.json")
     json.dump(out, open(path, "w"), indent=2)
     for x in results:
         print(("PASS " if x["correct"] else "FAIL ") + x["question"])
