@@ -1,0 +1,35 @@
+{
+  "month": "2024-12",
+  "files": [
+    {
+      "file": "sales_Central_2024-12.csv",
+      "region": "Central",
+      "rows": 167,
+      "revenue": 143792.81
+    },
+    {
+      "file": "sales_East_2024-12.csv",
+      "region": "East",
+      "rows": 172,
+      "revenue": 147213.86
+    },
+    {
+      "file": "sales_North_2024-12.csv",
+      "region": "North",
+      "rows": 184,
+      "revenue": 159249.05
+    },
+    {
+      "file": "sales_South_2024-12.csv",
+      "region": "South",
+      "rows": 179,
+      "revenue": 160593.8
+    },
+    {
+      "file": "sales_West_2024-12.csv",
+      "region": "West",
+      "rows": 157,
+      "revenue": 129002.85
+    }
+  ]
+}

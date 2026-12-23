@@ -1,0 +1,16 @@
+[theme]
+base = "light"
+primaryColor = "#1B4332"
+backgroundColor = "#F7F6F2"
+secondaryBackgroundColor = "#EFEDE6"
+textColor = "#141413"
+borderColor = "#E2E0D8"
+font = "Inter, sans-serif"
+headingFont = "Newsreader, Georgia, serif"
+baseRadius = "none"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

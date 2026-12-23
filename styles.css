@@ -376,6 +376,11 @@ pre.code {
 @keyframes fadein { from { opacity: 0; transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .console__q::after { animation: none; } .console__out table { animation: none; } }
 
+/* App screenshots (retail KPI copilot) */
+.shot { width: 100%; border: var(--rule); }
+.viz:has(.shot) { margin-bottom: var(--space-l); }
+.shot + figcaption, picture + figcaption { max-width: var(--measure); }
+
 /* ---------- 7. Responsive: rail collapses to a top block ---------- */
 @media (max-width: 56rem) {
   .page { grid-template-columns: minmax(0, 1fr); }

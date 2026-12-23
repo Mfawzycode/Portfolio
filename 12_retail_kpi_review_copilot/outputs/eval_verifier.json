@@ -1,0 +1,169 @@
+{
+  "wrong_drafts_caught": [
+    11,
+    13
+  ],
+  "right_drafts_passed": [
+    6,
+    6
+  ],
+  "results": [
+    {
+      "why": "exact figures",
+      "want": "right",
+      "text": "Revenue rose 11.8% to 592,110 [F1].",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "why": "rounded to thousands",
+      "want": "right",
+      "text": "Sales grew to 592K [F1].",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "why": "percentage points",
+      "want": "right",
+      "text": "Margin slipped 0.2 pp to 44.8% [F3].",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "why": "two facts in a sentence",
+      "want": "right",
+      "text": "Orders rose 5.7% [F4], and average order value rose 5.8% [F6].",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "why": "category by name",
+      "want": "right",
+      "text": "Revenue in Home & Garden rose 24.3% [F8].",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "why": "open question",
+      "want": "right",
+      "text": "Which stores should we visit first?",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "why": "invented figure",
+      "want": "wrong",
+      "text": "Revenue rose 14.2% to 592,110 [F1].",
+      "correct": true,
+      "reasons": [
+        "14.2% is not a figure in F1 (Revenue)"
+      ]
+    },
+    {
+      "why": "change if East were zero",
+      "want": "wrong",
+      "text": "Revenue fell 4.7% [F1].",
+      "correct": true,
+      "reasons": [
+        "4.7% is not a figure in F1 (Revenue)",
+        "says it went down, but F1 went up"
+      ]
+    },
+    {
+      "why": "wrong direction",
+      "want": "wrong",
+      "text": "Margin rose 0.2 pp [F3].",
+      "correct": true,
+      "reasons": [
+        "says it went up, but F3 went down"
+      ]
+    },
+    {
+      "why": "percent for points",
+      "want": "wrong",
+      "text": "Margin fell 0.2% [F3].",
+      "correct": true,
+      "reasons": [
+        "0.2% is not a figure in F3 (Margin)"
+      ]
+    },
+    {
+      "why": "right figure on the wrong KPI",
+      "want": "wrong",
+      "text": "Profit rose 11.8% [F1].",
+      "correct": true,
+      "reasons": [
+        "cites F1 (Revenue) but does not name that KPI"
+      ]
+    },
+    {
+      "why": "right figure on the wrong region",
+      "want": "wrong",
+      "text": "Revenue in North rose 21.1% [F13].",
+      "correct": true,
+      "reasons": [
+        "cites F13 but does not name South",
+        "mentions North, which F13 is not about"
+      ]
+    },
+    {
+      "why": "no citation",
+      "want": "wrong",
+      "text": "Premium customers were the strongest segment.",
+      "correct": true,
+      "reasons": [
+        "has no citation"
+      ]
+    },
+    {
+      "why": "citation does not exist",
+      "want": "wrong",
+      "text": "Revenue rose 11.8% [F99].",
+      "correct": true,
+      "reasons": [
+        "cites F99, which does not exist"
+      ]
+    },
+    {
+      "why": "claimed cause",
+      "want": "wrong",
+      "text": "Revenue rose 11.8% due to holiday demand [F1].",
+      "correct": true,
+      "reasons": [
+        "claims a cause (\"due to\"); the data only shows what moved"
+      ]
+    },
+    {
+      "why": "figure after the citation",
+      "want": "wrong",
+      "text": "Revenue rose 11.8% [F1], about 62,000 more than planned.",
+      "correct": true,
+      "reasons": [
+        "has a figure or a direction with no citation after it"
+      ]
+    },
+    {
+      "why": "figure inside a question",
+      "want": "wrong",
+      "text": "Why did returns reach 9%?",
+      "correct": true,
+      "reasons": [
+        "has a figure or a direction with no citation after it"
+      ]
+    },
+    {
+      "why": "size written in words",
+      "want": "wrong",
+      "text": "Revenue nearly doubled [F1].",
+      "correct": false,
+      "reasons": []
+    },
+    {
+      "why": "cause in other words",
+      "want": "wrong",
+      "text": "Holiday shoppers lifted revenue to 592,110 [F1].",
+      "correct": false,
+      "reasons": []
+    }
+  ]
+}

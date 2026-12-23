@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Retail KPI review copilot — demo · Mohamed Fawzy</title>
+  <meta name="description" content="Store files are checked before any KPI is calculated, a draft review is written from the results, and every figure in it is tested against the data. A person makes the decisions and approves the text.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="rail">
+      <a class="back" href="../index.html#work">← All work</a>
+      <a class="rail__mark" href="../index.html">
+        <span class="rail__name">Mohamed Fawzy</span>
+        <span class="rail__role">Data platforms, Power BI &amp; data governance</span>
+      </a>
+      <nav class="rail__nav" aria-label="On this page">
+        <ol role="list">
+          <li><a href="#business"><span class="mono">01</span>Business view</a></li>
+          <li><a href="#technical"><span class="mono">02</span>Technical view</a></li>
+          <li><a href="#run"><span class="mono">03</span>Run it locally</a></li>
+        </ol>
+      </nav>
+      <dl class="meta">
+        <div><dt>Demo</dt><dd>D9 · sample data</dd></div>
+        <div><dt>For</dt><dd>Commercial directors, retail finance and BI teams</dd></div>
+        <div><dt>Data</dt><dd>5 store files · 10,000 sales rows</dd></div>
+        <div><dt>Stack</dt><dd><span class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">DuckDB</span><span class="tag">Altair</span><span class="tag">YAML</span><span class="tag">pytest</span></span></dd></div>
+      </dl>
+      <div class="rail__foot">
+        <a class="link-arrow link-arrow--accent" href="../index.html#contact">Build this on your data</a>
+      </div>
+    </header>
+
+    <main class="content" id="main">
+      <div class="topbar mono"><span>Demo D9</span><span>Generated sample data, not client data</span></div>
+
+      <section class="case-head" aria-labelledby="t">
+        <p class="hero__kicker mono">Retail · Review copilot with human approval</p>
+        <h1 id="t">Did sales really fall, or did a store file fail?</h1>
+        <p class="hero__lead">Store files are checked before any KPI is calculated, a draft review is written from the results, and every figure in it is tested against the data. A person makes the decisions and approves the text.</p>
+        <nav class="views" aria-label="Views">
+          <a href="#business">Business view</a><a href="#technical">Technical view</a><a href="#run">Run it locally</a><a href="https://github.com/Mfawzycode/Portfolio/tree/master/12_retail_kpi_review_copilot">View the code →</a>
+        </nav>
+      </section>
+
+      <section class="section" id="business" aria-labelledby="b-t">
+        <div class="section__head"><span class="label">01</span><h2 id="b-t">For business owners</h2></div>
+        <figure class="viz"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../12_retail_kpi_review_copilot/docs/feed-check.png"><img class="shot" src="../12_retail_kpi_review_copilot/docs/copilot-demo.gif" width="960" height="649" alt="Screen recording of the copilot: the East file is quarantined, the reviewer approves a fix, sees what moved, reads the draft, has a wrong figure caught, and approves the review."></picture><figcaption>The app itself, from feed check to approval, in 17 seconds.</figcaption></figure>
+        <dl class="metrics" style="margin-top:var(--space-l)">
+          <div class="metric"><dt class="metric__label">December revenue if the failed East file counts as zero</dt><dd class="metric__value">−4.7%</dd></div>
+          <div class="metric"><dt class="metric__label">Like for like, with East left out of both months</dt><dd class="metric__value">+11.8%</dd></div>
+          <div class="metric"><dt class="metric__label">After the reviewer approves the fix for East</dt><dd class="metric__value">+19.0%</dd></div>
+        </dl>
+
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">The answer</h3><div class="prose"><p><b>Sales rose. A file failed.</b> East renamed one column, so its December file could not be loaded. A report that counted East as zero would have shown a 4.7% fall. The copilot kept East out of both months, showed that the renamed column matches quantity, price and discount on every row, and asked a person to approve the fix. Revenue was then up 19.0% on November.</p></div></div>
+
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">What you can do with it</h3><div class="prose"><ul><li>Go into the monthly meeting with a review whose figures have been checked.</li><li>See which region or category moved revenue, and which moves are large enough to discuss.</li><li>Show an auditor which files, fixes and people stand behind each approved review.</li></ul></div></div>
+
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">What stays with people</h3><div class="prose"><p>The copilot never fixes a file, accepts a gap or approves a review alone. It reports what moved and leaves the reasons to the meeting, because sales data cannot show a cause.</p></div></div>
+
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Fits</h3><div class="prose"><p>Retailers with several stores, brands or systems, where the monthly review depends on files that sometimes arrive late or wrong.</p></div></div>
+      </section>
+
+      <section class="section" id="technical" aria-labelledby="x-t">
+        <div class="section__head"><span class="label">02</span><h2 id="x-t">For technical teams</h2></div>
+        <div class="flowline"><div><span class="label">01</span><b>Check</b><p>Columns, rows and control totals. Bad files and rows are held back with a reason.</p></div><div><span class="label">02</span><b>Calculate</b><p>Seven KPIs from one YAML file become numbered facts.</p></div><div><span class="label">03</span><b>Draft</b><p>Rules or a language model write the text, citing those facts.</p></div><div><span class="label">04</span><b>Verify</b><p>Each figure and direction is checked against the fact it cites.</p></div><div><span class="label">05</span><b>Approve</b><p>A named person signs off and downloads the audit record.</p></div></div>
+        <figure class="viz"><img class="shot" src="../12_retail_kpi_review_copilot/docs/feed-check.png" width="1080" height="730" loading="lazy" alt="Feed check screen: five store files with rows received, rows loaded and control totals. East is quarantined and a fix is suggested."><figcaption>Feed check. The fix is suggested only because net_sales equals quantity × price × (1 − discount) on every row.</figcaption></figure>
+        <figure class="viz"><img class="shot" src="../12_retail_kpi_review_copilot/docs/what-moved.png" width="1080" height="730" loading="lazy" alt="What moved screen: revenue, margin, orders and average order value, with a bar chart of revenue change by category led by Electronics."><figcaption>What moved. The category changes add up to the total change.</figcaption></figure>
+        <figure class="viz"><img class="shot" src="../12_retail_kpi_review_copilot/docs/draft-check.png" width="1080" height="730" loading="lazy" alt="Draft screen: the reviewer changed 19.0% to 29.0%, and the check reports that 29.0% is not a figure in fact F1."><figcaption>Draft check. A figure was changed by hand to 29.0%, so approval is locked.</figcaption></figure>
+        <figure class="viz"><img class="shot" src="../12_retail_kpi_review_copilot/docs/approval.png" width="1080" height="730" loading="lazy" alt="Approval screen: the review is approved by Demo Reviewer, with buttons to download the review and the audit record."><figcaption>Approval. Nothing is sent; the reviewer downloads the review and its audit record.</figcaption></figure>
+
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Techniques</h3><div class="prose"><ul><li>Every file is reconciled to the control total its store system sent, so a gap is shown and never hidden.</li><li>A missing region is left out of both months, which keeps the comparison like for like.</li><li>A model sees the KPI facts and never a transaction. If its draft fails twice, the app uses the rule-based draft and says so.</li><li>Works with a local Ollama or any OpenAI-compatible server. The page and tests use the rule-based draft; no real model has been measured yet.</li><li>19 pytest tests, including the app itself from quarantine to approval.</li></ul></div></div>
+
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Evaluation</h3><div class="prose"><p>On 19 hand-written drafts, the checker catches <b>11 of 13</b> wrong ones and passes <b>6 of 6</b> right ones. It misses a size written in words ("nearly doubled") and a cause that avoids the usual phrases ("holiday shoppers lifted revenue"). That is why a person approves the text.</p></div></div>
+
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Key logic</h3><div class="prose"><pre class="code"><code>def _check_piece(piece, fact, members):
+    out = []
+    for raw, suffix in NUMBER.findall(piece):
+        if not _number_ok(raw, suffix, fact):
+            out.append(f&quot;{raw}{suffix} is not a figure in {fact.id} ({fact.label})&quot;)
+    if UP.search(piece) and fact.direction != &quot;up&quot;:
+        out.append(f&quot;says it went up, but {fact.id} went {fact.direction}&quot;)
+    if DOWN.search(piece) and fact.direction != &quot;down&quot;:
+        out.append(f&quot;says it went down, but {fact.id} went {fact.direction}&quot;)
+    if not _names(piece, fact.terms):
+        out.append(f&quot;cites {fact.id} ({fact.label}) but does not name that KPI&quot;)
+    ...</code></pre></div></div>
+      </section>
+
+      <section class="section" id="run" aria-labelledby="r-t">
+        <div class="section__head"><span class="label">03</span><h2 id="r-t">Run it on your computer</h2></div>
+        <div class="prose"><p>You need Python 3.10 or newer. No API key and no model are required.</p>
+        <pre class="code"><code>cd 12_retail_kpi_review_copilot
+python -m venv .venv
+source .venv/bin/activate      # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py           # opens http://localhost:8501</code></pre>
+        <p>In the app, press <b>Read net_sales as revenue</b>, then change a figure in the draft and click outside the box to see the check fail.</p>
+        <p><a class="link-arrow" href="https://github.com/Mfawzycode/Portfolio/tree/master/12_retail_kpi_review_copilot">12_retail_kpi_review_copilot on GitHub</a></p></div>
+      </section>
+
+      <nav class="next" aria-label="More demos">
+        <a class="back" href="../index.html#work">← All work</a>
+        <a class="link-arrow" href="./demo-ask-the-warehouse.html">Next: ask the warehouse</a>
+      </nav>
+      <footer class="footer mono"><span>© 2026 Mohamed Fawzy</span><span>All figures come from generated sample data.</span></footer>
+    </main>
+  </div>
+
+</body>
+</html>
