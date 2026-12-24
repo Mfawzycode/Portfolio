@@ -8,6 +8,8 @@ leaves the approval to a person.
 
 Showcase page: [`projects/demo-retail-kpi-copilot.html`](../projects/demo-retail-kpi-copilot.html)
 
+Live app: https://retail-kpi-copilot-t7he.onrender.com (free hosting, so the first load can take about a minute)
+
 > All data is synthetic and no currency is implied. The December file problems were planted on purpose.
 
 ## Run it locally
