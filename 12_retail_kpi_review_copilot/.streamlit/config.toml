@@ -12,5 +12,8 @@ baseRadius = "none"
 [client]
 toolbarMode = "minimal"
 
+[server]
+maxUploadSize = 5
+
 [browser]
 gatherUsageStats = false

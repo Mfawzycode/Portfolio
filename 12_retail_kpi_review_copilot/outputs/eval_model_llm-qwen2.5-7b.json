@@ -1,0 +1,369 @@
+{
+  "backend": "llm:qwen2.5:7b",
+  "situations": 20,
+  "passed_first_try": 15,
+  "passed_after_retry": 5,
+  "fell_back_to_rules": 0,
+  "complete": 20,
+  "first_try_problems": {
+    "left out a headline KPI": 15,
+    "invented citation": 1
+  },
+  "median_seconds_per_draft": 71.9,
+  "mean_tokens_per_draft": {
+    "prompt_tokens": 714,
+    "completion_tokens": 235
+  },
+  "results": [
+    {
+      "situation": "2024-03, all regions",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 73.5,
+          "text": "## Headline\n- This review covers all 5 regions [SCOPE].\n- Revenue rose 15.7% to 759,599 [F1]\n- Profit rose 17.1% to 343,166 [F2]\n- Margin rose 0.5 pp to 45.2% [F3]\n\n## What moved\n- Orders rose 16.0% to 877 [F4]\n- Average order value fell 0.2% to 866 [F6]\n- Revenue in Home & Garden rose 29.2% to 222,454 [F8]\n- Revenue in Electronics rose 14.0% to 365,116 [F9]\n- Revenue in East rose 31.3% to 142,237 [F13]\n- Revenue in West rose 20.9% to 171,147 [F14]\n\n## Questions for the meeting\n- How can we sustain the growth in Home & Garden while maintaining our margins?\n- What strategies can we implement to improve the average order value in the long term?\n- Are there specific regions where we can further optimize our operations to boost revenue?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    },
+    {
+      "situation": "2024-03, South missing",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 78.9,
+          "text": "## Headline\n- This review covers 4 of 5 regions; South is left out of both months, pending a valid file [SCOPE].\n- Revenue rose 17.3% to 604,681 [F1]\n- Profit rose 19.0% to 275,714 [F2]\n- Margin rose 0.6 pp to 45.6% [F3]\n\n## What moved\n- Orders rose 11.2% to 687 [F4]\n- Average order value rose 5.5% to 880 [F6]\n- Revenue in Home & Garden rose 34.6% to 183,303 [F8]\n- Revenue in Electronics rose 17.7% to 292,959 [F9]\n- Revenue in East rose 31.3% to 142,237 [F13]\n- Revenue in West rose 20.9% to 171,147 [F14]\n\n## Questions for the meeting\n- How can we sustain the growth in Home & Garden and Electronics?\n- Are there any regional strategies that could be applied to other areas to replicate the success in East and West?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    },
+    {
+      "situation": "2024-04, all regions",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 64.2,
+          "text": "## Headline\n- This review covers all 5 regions [SCOPE].\n- Revenue fell 13.8% to 654,616 [F1]\n- Profit fell 14.9% to 292,176 [F2]\n- Margin fell 0.5 pp to 44.6% [F3]\n\n## What moved\n- Orders fell 10.0% to 789 [F4]\n- Average order value fell 4.2% to 830 [F6]\n- Revenue in Home & Garden fell 27.5% to 161,258 [F12]\n- Revenue in Electronics fell 8.3% to 334,858 [F11]\n- Revenue in West fell 24.5% to 129,195 [F17]\n- Revenue in South fell 17.9% to 127,244 [F16]\n\n## Questions for the meeting\n- How can we improve customer engagement to boost order volumes?\n- Are there specific areas in Home & Garden or Electronics that are performing poorly, and why?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    },
+    {
+      "situation": "2024-04, West missing",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 77.9,
+          "text": "## Headline\n- This review covers 4 of 5 regions; West is left out of both months, pending a valid file [SCOPE].\n- Revenue fell 10.7% to 525,422 [F1]\n- Profit fell 13.0% to 232,157 [F2]\n- Margin fell 1.2 pp to 44.2% [F3]\n\n## What moved\n- Orders fell 9.8% to 629 [F4]\n- Average order value fell 1.1% to 835 [F6]\n- Revenue in Home & Garden fell 36.6% to 109,598 [F12]\n- Revenue in Sports fell 15.6% to 84,761 [F11]\n- Revenue in South fell 17.9% to 127,244 [F16]\n- Revenue in North fell 13.4% to 135,973 [F15]\n\n## Questions for the meeting\n- How can we improve customer engagement to boost order volumes?\n- What strategies can we implement to stabilize our margin performance?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    },
+    {
+      "situation": "2024-05, all regions",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 63.6,
+          "text": "## Headline\n- This review covers all 5 regions [SCOPE].\n- Revenue in Sports rose 18.7% to 118,010 [F8]\n- Revenue in Central fell 33.1% to 94,286 [F17]\n- Revenue in East rose 19.1% to 144,482 [F13]\n\n## What moved\n- Orders rose 0.8% to 795 [F4]\n- Average order value rose 2.4% to 850 [F6]\n- Revenue in Clothing fell 13.4% to 41,117 [F12]\n\n## Questions for the meeting\n- How can we sustain the growth in Sports and East while addressing the decline in Central?\n- What strategies can we implement to improve the performance in Clothing?",
+          "problems": [
+            {
+              "kind": "left out a headline KPI",
+              "reason": "does not report Revenue [F1]",
+              "text": ""
+            },
+            {
+              "kind": "left out a headline KPI",
+              "reason": "does not report Profit [F2]",
+              "text": ""
+            },
+            {
+              "kind": "left out a headline KPI",
+              "reason": "does not report Margin [F3]",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "seconds": 73.9,
+          "text": "## Headline\n- This review covers all 5 regions [SCOPE].\n- Revenue in Toys rose 3.2% to 675,360 [F1]\n- Profit rose 3.7% to 302,919 [F2]\n- Margin rose 0.2 pp to 44.9% [F3]\n\n## What moved\n- Orders rose 0.8% to 795 [F4]\n- Average order value rose 2.4% to 850 [F6]\n- Revenue in Sports rose 18.7% to 118,010 [F8]\n- Revenue in Clothing fell 13.4% to 41,117 [F12]\n- Revenue in Central fell 33.1% to 94,286 [F17]\n- Revenue in East rose 19.1% to 144,482 [F13]\n\n## Questions for the meeting\n- How can we sustain the growth in Sports and East while addressing the decline in Clothing and Central?\n- What strategies can we implement to improve the performance in our underperforming regions?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    },
+    {
+      "situation": "2024-05, Central missing",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 77.9,
+          "text": "## Headline\n- This review covers 4 of 5 regions; Central is left out of both months, pending a valid file [SCOPE].\n- Revenue in Electronics rose 21.1% to 298,338 [F8]\n- Revenue in Sports rose 26.9% to 102,278 [F9]\n- Revenue in East rose 19.1% to 144,482 [F13]\n- Revenue in South rose 17.8% to 149,885 [F14]\n\n## What moved\n- Revenue rose 13.1% to 581,074 [F1]\n- Profit rose 12.2% to 260,431 [F2]\n- Margin fell 0.4 pp to 44.8% [F3]\n- Orders rose 6.5% to 668 [F4]\n- Average order value rose 6.2% to 870 [F6]\n\n## Questions for the meeting\n- How can we sustain the growth in Electronics and Sports?\n- Are there any regional strategies that could further boost performance in East and South?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    },
+    {
+      "situation": "2024-06, all regions",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 56.4,
+          "text": "## Headline\n- This review covers all 5 regions [SCOPE].\n- Revenue in Toys rose 4.0% to 1,000 [F99].\n\n## What moved\n- Orders rose 5.5% to 839 [F4].\n- Average order value fell 3.4% to 821 [F6].\n- Revenue in Electronics fell 5.9% to 320,914 [F12].\n- Revenue in Home & Garden rose 10.6% to 181,389 [F8].\n- Revenue in Central rose 51.6% to 142,937 [F13].\n- Revenue in South fell 10.8% to 133,677 [F17].\n\n## Questions for the meeting\n- How can we sustain the growth in Home & Garden while addressing the decline in Electronics?\n- What strategies can we implement to improve the overall margin despite the decrease?",
+          "problems": [
+            {
+              "kind": "invented citation",
+              "reason": "cites F99, which does not exist",
+              "text": "Revenue in Toys rose 4.0% to 1,000 [F99]."
+            },
+            {
+              "kind": "left out a headline KPI",
+              "reason": "does not report Revenue [F1]",
+              "text": ""
+            },
+            {
+              "kind": "left out a headline KPI",
+              "reason": "does not report Profit [F2]",
+              "text": ""
+            },
+            {
+              "kind": "left out a headline KPI",
+              "reason": "does not report Margin [F3]",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "seconds": 66.2,
+          "text": "## Headline\n- This review covers all 5 regions [SCOPE].\n- Revenue rose 1.9% to 688,489 [F1]\n- Profit rose 1.0% to 306,049 [F2]\n- Margin fell 0.4 pp to 44.5% [F3]\n\n## What moved\n- Orders rose 5.5% to 839 [F4]\n- Average order value fell 3.4% to 821 [F6]\n- Revenue in Electronics fell 5.9% to 320,914 [F12]\n- Revenue in Home & Garden rose 10.6% to 181,389 [F8]\n- Revenue in Central rose 51.6% to 142,937 [F13]\n- Revenue in South fell 10.8% to 133,677 [F17]\n\n## Questions for the meeting\n- How can we sustain the growth in Home & Garden while addressing the decline in Electronics?\n- What strategies can we implement to improve the average order value across all categories?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    },
+    {
+      "situation": "2024-06, East missing",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 58.7,
+          "text": "## Headline\n- This review covers 4 of 5 regions; East is left out of both months, pending a valid file [SCOPE].\n- Revenue in Home & Garden rose 12.3% to 142,794 [F8]\n- Revenue in Central rose 51.6% to 142,937 [F13]\n\n## What moved\n- Orders rose 8.2% to 671 [F4]\n- Revenue in Electronics fell 2.3% to 264,235 [F12]\n- Revenue in South fell 10.8% to 133,677 [F16]\n- Average order value fell 4.2% to 821 [F6]\n\n## Questions for the meeting\n- How can we sustain the growth in Home & Garden while ensuring profitability?\n- What strategies can we implement to reverse the decline in South's revenue?",
+          "problems": [
+            {
+              "kind": "left out a headline KPI",
+              "reason": "does not report Revenue [F1]",
+              "text": ""
+            },
+            {
+              "kind": "left out a headline KPI",
+              "reason": "does not report Profit [F2]",
+              "text": ""
+            },
+            {
+              "kind": "left out a headline KPI",
+              "reason": "does not report Margin [F3]",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "seconds": 64.9,
+          "text": "## Headline\n- This review covers 4 of 5 regions; East is left out of both months, pending a valid file [SCOPE].\n- Revenue in Home & Garden rose 12.3% to 142,794 [F8]\n- Revenue in Central rose 51.6% to 142,937 [F13]\n- Revenue in South fell 10.8% to 133,677 [F16]\n\n## What moved\n- Revenue rose 3.7% to 550,560 [F1]\n- Profit rose 2.9% to 244,604 [F2]\n- Margin fell 0.3 pp to 44.4% [F3]\n- Orders rose 8.2% to 671 [F4]\n- Average order value fell 4.2% to 821 [F6]\n- Revenue in Electronics fell 2.3% to 264,235 [F12]\n\n## Questions for the meeting\n- How can we sustain the growth in Home & Garden while ensuring profitability?\n- What strategies can we implement to improve the average order value across all departments?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    },
+    {
+      "situation": "2024-07, all regions",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 72.0,
+          "text": "## Headline\n- This review covers all 5 regions [SCOPE].\n- Revenue fell 10.9% to 613,228 [F1]\n- Profit fell 9.7% to 276,439 [F2]\n- Margin rose 0.6 pp to 45.1% [F3]\n\n## What moved\n- Orders fell 2.5% to 818 [F4]\n- Average order value fell 8.6% to 750 [F6]\n- Revenue in Electronics fell 14.8% to 273,422 [F12]\n- Revenue in Sports fell 20.4% to 100,254 [F11]\n- Revenue in East fell 15.9% to 116,030 [F17]\n- Revenue in Central fell 15.3% to 121,110 [F16]\n\n## Questions for the meeting\n- How can we improve order volumes without compromising the average order value?\n- What strategies can we implement to boost sales in the Sports and Electronics categories?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    },
+    {
+      "situation": "2024-07, North missing",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 75.7,
+          "text": "## Headline\n- This review covers 4 of 5 regions; North is left out of both months, pending a valid file [SCOPE].\n- Revenue fell 11.7% to 481,012 [F1]\n- Profit fell 10.7% to 216,705 [F2]\n- Margin rose 0.5 pp to 45.1% [F3]\n\n## What moved\n- Orders fell 6.0% to 640 [F4]\n- Average order value fell 6.1% to 752 [F6]\n- Revenue in Electronics fell 14.9% to 207,652 [F12]\n- Revenue in Sports fell 19.9% to 84,198 [F11]\n- Revenue in East fell 15.9% to 116,030 [F16]\n- Revenue in Central fell 15.3% to 121,110 [F15]\n\n## Questions for the meeting\n- How can we improve customer orders and average order value?\n- What strategies can we implement to boost revenue in declining categories?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    },
+    {
+      "situation": "2024-08, all regions",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 49.2,
+          "text": "## Headline\n- This review covers all 5 regions [SCOPE].\n- Revenue in Electronics rose 37.6% to 376,200 [F8]\n- Revenue in Home & Garden rose 17.2% to 209,103 [F9]\n- Revenue in North rose 30.5% to 172,589 [F13]\n- Revenue in East rose 34.1% to 155,576 [F14]\n\n## What moved\n- Orders rose 10.9% to 907 [F4]\n- Average order value rose 13.3% to 849 [F6]\n\n## Questions for the meeting\n- How can we sustain the growth in Electronics and Home & Garden?\n- Are there any regional strategies that contributed to the success in North and East?",
+          "problems": [
+            {
+              "kind": "left out a headline KPI",
+              "reason": "does not report Revenue [F1]",
+              "text": ""
+            },
+            {
+              "kind": "left out a headline KPI",
+              "reason": "does not report Profit [F2]",
+              "text": ""
+            },
+            {
+              "kind": "left out a headline KPI",
+              "reason": "does not report Margin [F3]",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "seconds": 72.1,
+          "text": "## Headline\n- This review covers all 5 regions [SCOPE].\n- Revenue in Electronics rose 37.6% to 376,200 [F8]\n- Revenue in Home & Garden rose 17.2% to 209,103 [F9]\n- Revenue in North rose 30.5% to 172,589 [F13]\n- Revenue in East rose 34.1% to 155,576 [F14]\n\n## What moved\n- Revenue rose 25.6% to 770,406 [F1]\n- Profit rose 27.7% to 352,901 [F2]\n- Margin rose 0.7 pp to 45.8% [F3]\n- Orders rose 10.9% to 907 [F4]\n- Average order value rose 13.3% to 849 [F6]\n\n## Questions for the meeting\n- How can we sustain the growth in Electronics and Home & Garden?\n- Are there any regional strategies that could further boost performance in North and East?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    },
+    {
+      "situation": "2024-08, South missing",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 80.0,
+          "text": "## Headline\n- This review covers 4 of 5 regions; South is left out of both months, pending a valid file [SCOPE].\n- Revenue rose 24.6% to 620,063 [F1]\n- Profit rose 26.0% to 282,597 [F2]\n- Margin rose 0.5 pp to 45.6% [F3]\n\n## What moved\n- Orders rose 11.3% to 731 [F4]\n- Average order value rose 12.0% to 848 [F6]\n- Revenue in Electronics rose 34.1% to 304,573 [F8]\n- Revenue in Home & Garden rose 21.1% to 170,769 [F9]\n- Revenue in North rose 30.5% to 172,589 [F13]\n- Revenue in East rose 34.1% to 155,576 [F14]\n\n## Questions for the meeting\n- How can we sustain the growth in orders and average order value?\n- What strategies are driving the success in the Electronics and Home & Garden categories?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    },
+    {
+      "situation": "2024-09, all regions",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 82.0,
+          "text": "## Headline\n- This review covers all 5 regions [SCOPE].\n- Revenue fell 14.3% to 660,176 [F1]\n- Profit fell 17.8% to 289,970 [F2]\n- Margin fell 1.9 pp to 43.9% [F3]\n\n## What moved\n- Orders fell 7.1% to 843 [F4]\n- Average order value fell 7.8% to 783 [F6]\n- Revenue in Home & Garden fell 30.3% to 145,848 [F12]\n- Revenue in Electronics fell 8.6% to 343,996 [F11]\n- Revenue in Central fell 24.3% to 117,486 [F17]\n- Revenue in South fell 17.6% to 123,900 [F16]\n\n## Questions for the meeting\n- How can we improve customer engagement to boost order volumes?\n- Are there specific areas in Home & Garden or Electronics that are performing poorly, and why?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    },
+    {
+      "situation": "2024-09, West missing",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 66.5,
+          "text": "## Headline\n- This review covers 4 of 5 regions; West is left out of both months, pending a valid file [SCOPE].\n- Revenue fell 17.0% to 526,118 [F1]\n- Profit fell 19.8% to 231,060 [F2]\n- Margin fell 1.5 pp to 43.9% [F3]\n\n## What moved\n- Orders fell 7.0% to 682 [F4]\n- Average order value fell 10.8% to 771 [F6]\n- Revenue in Home & Garden fell 36.7% to 108,731 [F12]\n- Revenue in Electronics fell 10.2% to 276,200 [F11]\n- Revenue in Central fell 24.3% to 117,486 [F16]\n- Revenue in South fell 17.6% to 123,900 [F15]\n\n## Questions for the meeting\n- How can we improve customer engagement to boost order volumes?\n- Are there specific areas in Home & Garden or Electronics that are performing poorly, and why?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    },
+    {
+      "situation": "2024-10, all regions",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 47.8,
+          "text": "## Headline\n- This review covers all 5 regions [SCOPE].\n- Revenue in Home & Garden rose 21.1% to 176,636 [F8]\n- Revenue in Central rose 32.2% to 155,280 [F13]\n- Revenue in South rose 18.9% to 147,370 [F14]\n\n## What moved\n- Orders rose 1.8% to 858 [F4]\n- Average order value rose 0.1% to 784 [F6]\n- Revenue in Electronics fell 3.9% to 330,729 [F12]\n\n## Questions for the meeting\n- How can we sustain the growth in Home & Garden?\n- What strategies are effective in the Central region that we can apply elsewhere?\n- Are there any underlying factors contributing to the decline in Electronics sales?",
+          "problems": [
+            {
+              "kind": "left out a headline KPI",
+              "reason": "does not report Revenue [F1]",
+              "text": ""
+            },
+            {
+              "kind": "left out a headline KPI",
+              "reason": "does not report Profit [F2]",
+              "text": ""
+            },
+            {
+              "kind": "left out a headline KPI",
+              "reason": "does not report Margin [F3]",
+              "text": ""
+            }
+          ]
+        },
+        {
+          "seconds": 65.8,
+          "text": "## Headline\n- This review covers all 5 regions [SCOPE].\n- Revenue in Home & Garden rose 21.1% to 176,636 [F8]\n- Revenue in Central rose 32.2% to 155,280 [F13]\n- Revenue in South rose 18.9% to 147,370 [F14]\n\n## What moved\n- Revenue rose 1.9% to 672,928 [F1]\n- Profit rose 3.5% to 300,251 [F2]\n- Margin rose 0.7 pp to 44.6% [F3]\n- Orders rose 1.8% to 858 [F4]\n- Average order value rose 0.1% to 784 [F6]\n- Revenue in Electronics fell 3.9% to 330,729 [F12]\n\n## Questions for the meeting\n- How can we sustain the growth in Home & Garden while maintaining profitability?\n- What strategies can we implement to improve performance in Electronics?\n- Are there any underlying trends in the regional revenue that we should explore further?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    },
+    {
+      "situation": "2024-10, Central missing",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 71.9,
+          "text": "## Headline\n- This review covers 4 of 5 regions; Central is left out of both months, pending a valid file [SCOPE].\n- Revenue fell 4.6% to 517,648 [F1]\n- Profit fell 3.6% to 231,344 [F2]\n- Margin rose 0.5 pp to 44.7% [F3]\n\n## What moved\n- Orders rose 0.9% to 686 [F4]\n- Average order value fell 5.4% to 755 [F6]\n- Revenue in Electronics fell 15.1% to 243,471 [F12]\n- Revenue in Home & Garden rose 19.5% to 141,931 [F8]\n- Revenue in South rose 18.9% to 147,370 [F13]\n- Revenue in East fell 13.8% to 116,990 [F16]\n\n## Questions for the meeting\n- How can we sustain the growth in Home & Garden while addressing the decline in Electronics?\n- What strategies can we implement to improve the average order value across all categories?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    },
+    {
+      "situation": "2024-11, all regions",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 70.5,
+          "text": "## Headline\n- This review covers all 5 regions [SCOPE].\n- Revenue fell 7.7% to 621,311 [F1]\n- Profit fell 6.3% to 281,290 [F2]\n- Margin rose 0.7 pp to 45.3% [F3]\n\n## What moved\n- Orders fell 8.5% to 785 [F4]\n- Average order value rose 0.9% to 791 [F6]\n- Revenue in Electronics fell 10.6% to 295,831 [F12]\n- Revenue in Home & Garden fell 8.0% to 162,499 [F11]\n- Revenue in East fell 21.7% to 91,604 [F17]\n- Revenue in Central fell 9.7% to 140,180 [F16]\n\n## Questions for the meeting\n- How can we improve order volume while maintaining or increasing average order value?\n- What strategies can we implement to stabilize revenue in the East region?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    },
+    {
+      "situation": "2024-11, East missing",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 72.5,
+          "text": "## Headline\n- This review covers 4 of 5 regions; East is left out of both months, pending a valid file [SCOPE].\n- Revenue fell 4.7% to 529,708 [F1]\n- Profit fell 4.5% to 238,540 [F2]\n- Margin rose 0.1 pp to 45.0% [F3]\n\n## What moved\n- Orders fell 6.1% to 649 [F4]\n- Average order value rose 1.4% to 816 [F6]\n- Revenue in Home & Garden fell 10.1% to 130,646 [F12]\n- Revenue in Electronics fell 3.6% to 268,425 [F11]\n- Revenue in Central fell 9.7% to 140,180 [F16]\n- Revenue in South fell 10.0% to 132,568 [F15]\n\n## Questions for the meeting\n- How can we improve customer orders in the coming months?\n- What strategies can we implement to boost revenue in the Home & Garden department?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    },
+    {
+      "situation": "2024-12, East quarantined",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 61.3,
+          "text": "## Headline\n- This review covers 4 of 5 regions; East is left out of both months, pending a valid file [SCOPE].\n- Revenue in Home & Garden rose 24.3% to 162,362 [F8]\n- Revenue in Electronics rose 6.5% to 285,779 [F9]\n- Revenue in South rose 21.1% to 160,594 [F13]\n- Revenue in North rose 20.4% to 159,249 [F14]\n\n## What moved\n- Revenue rose 11.8% to 592,110 [F1]\n- Profit rose 11.3% to 265,459 [F2]\n- Margin fell 0.2 pp to 44.8% [F3]\n- Orders rose 5.7% to 686 [F4]\n- Average order value rose 5.8% to 863 [F6]\n\n## Questions for the meeting\n- How can we sustain the growth in Home & Garden and Electronics?\n- Are there any regional strategies that could be applied to other areas to replicate the success in South and North?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    },
+    {
+      "situation": "2024-12, East fixed",
+      "passed": true,
+      "attempts": [
+        {
+          "seconds": 75.1,
+          "text": "## Headline\n- This review covers all 5 regions [SCOPE].\n- Revenue rose 19.0% to 739,324 [F1]\n- Profit rose 17.2% to 329,781 [F2]\n- Margin fell 0.7 pp to 44.6% [F3]\n\n## What moved\n- Orders rose 9.3% to 858 [F4]\n- Average order value rose 8.9% to 862 [F6]\n- Revenue in Electronics rose 24.0% to 366,739 [F8]\n- Revenue in Home & Garden rose 23.3% to 200,314 [F9]\n- Revenue in East rose 60.7% to 147,214 [F13]\n- Revenue in South rose 21.1% to 160,594 [F14]\n\n## Questions for the meeting\n- How can we sustain the growth in Electronics and Home & Garden?\n- Are there any regional strategies that could be applied to other areas to replicate the success in East?",
+          "problems": []
+        }
+      ],
+      "complete": true
+    }
+  ]
+}

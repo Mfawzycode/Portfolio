@@ -1,0 +1,91 @@
+{
+  "backend": "ollama",
+  "score": 10,
+  "total": 14,
+  "results": [
+    {
+      "question": "Which region had the highest revenue?",
+      "sql": "SELECT region, SUM(revenue) AS region_revenue\nFROM sales\nGROUP BY region\nORDER BY region_revenue DESC\nLIMIT 1;",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "Revenue by product category",
+      "sql": "SELECT product_category, ROUND(SUM(revenue), 2) AS revenue\nFROM sales\nGROUP BY product_category;",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "Top 3 products by profit in the West",
+      "sql": "SELECT product_name, SUM(profit) AS total_profit\nFROM sales\nWHERE region = 'West'\nGROUP BY product_name\nORDER BY total_profit DESC\nLIMIT 3;",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "Monthly revenue trend for Premium customers",
+      "sql": "SELECT \n    DATE_TRUNC('month', date) AS month, \n    ROUND(SUM(revenue), 2) AS monthly_revenue\nFROM \n    sales\nJOIN \n    customers ON sales.customer_id = customers.customer_id\nWHERE \n    customers.segment = 'Premium'\nGROUP BY \n    DATE_TRUNC('month', date)\nORDER BY \n    month;",
+      "correct": false,
+      "reasons": []
+    },
+    {
+      "question": "What is the average order value by payment method?",
+      "sql": "SELECT payment_method, ROUND(SUM(revenue) / COUNT(DISTINCT transaction_id), 2) AS avg_order_value\nFROM sales\nGROUP BY payment_method;",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "Margin by segment in Q2",
+      "sql": "SELECT \n    customer_segment, \n    ROUND(SUM(profit) * 100.0 / SUM(revenue), 2) AS margin_pct\nFROM \n    sales\nWHERE \n    date BETWEEN '2024-04-01' AND '2024-06-30'\nGROUP BY \n    customer_segment;",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "How many orders were placed in March?",
+      "sql": "SELECT COUNT(DISTINCT transaction_id) AS orders\nFROM sales\nWHERE date BETWEEN '2024-03-01' AND '2024-03-31';",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "Electronics revenue in the North",
+      "sql": "SELECT ROUND(SUM(CASE WHEN product_category = 'Electronics' THEN revenue ELSE 0 END), 2) AS electronics_revenue_north\nFROM sales\nWHERE region = 'North';",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "Which category has the lowest margin?",
+      "sql": "SELECT product_category\nFROM sales\nGROUP BY product_category\nORDER BY SUM(profit) * 100.0 / SUM(revenue) ASC\nLIMIT 1;",
+      "correct": false,
+      "reasons": []
+    },
+    {
+      "question": "Average discount by region",
+      "sql": "SELECT region, ROUND(AVG(discount_percent) * 100, 2) AS avg_discount_pct\nFROM sales\nGROUP BY region;",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "Units sold per category in Q4",
+      "sql": "SELECT product_category, SUM(quantity) AS units_sold\nFROM sales\nWHERE date BETWEEN '2023-10-01' AND '2023-12-31'\nGROUP BY product_category;",
+      "correct": false,
+      "reasons": []
+    },
+    {
+      "question": "Total profit",
+      "sql": "SELECT ROUND(SUM(profit), 2) AS total_profit\nFROM sales;",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "How many customers are older than 50?",
+      "sql": "SELECT COUNT(*) AS customer_count\nFROM customers\nWHERE age > 50;",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "question": "Which payment method do Budget customers use most?",
+      "sql": "SELECT payment_method\nFROM sales\nJOIN customers ON sales.customer_id = customers.customer_id\nWHERE customers.segment = 'Budget'\nGROUP BY payment_method\nORDER BY COUNT(*) DESC\nLIMIT 1;",
+      "correct": false,
+      "reasons": []
+    }
+  ]
+}

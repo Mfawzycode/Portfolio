@@ -6,6 +6,9 @@
 - {want: right, why: two facts in a sentence,  text: "Orders rose 5.7% [{F:Orders}], and average order value rose 5.8% [{F:Average order value}]."}
 - {want: right, why: category by name,         text: "Revenue in Home & Garden rose 24.3% [{F:Revenue in Home & Garden}]."}
 - {want: right, why: open question,            text: "Which stores should we visit first?"}
+- {want: right, why: question about a real rise, text: "How can we sustain the growth in Home & Garden?"}
+- {want: wrong, why: question about a fall that did not happen, text: "What explains the decline in South?"}
+- {want: wrong, why: question that names nothing, text: "How do we keep this growth across the business?"}
 - {want: wrong, why: invented figure,          text: "Revenue rose 14.2% to 592,110 [{F:Revenue}]."}
 - {want: wrong, why: change if East were zero, text: "Revenue fell 4.7% [{F:Revenue}]."}
 - {want: wrong, why: wrong direction,          text: "Margin rose 0.2 pp [{F:Margin}]."}

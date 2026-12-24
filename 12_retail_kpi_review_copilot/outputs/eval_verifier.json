@@ -1,11 +1,11 @@
 {
   "wrong_drafts_caught": [
-    11,
-    13
+    13,
+    15
   ],
   "right_drafts_passed": [
-    6,
-    6
+    7,
+    7
   ],
   "results": [
     {
@@ -49,6 +49,31 @@
       "text": "Which stores should we visit first?",
       "correct": true,
       "reasons": []
+    },
+    {
+      "why": "question about a real rise",
+      "want": "right",
+      "text": "How can we sustain the growth in Home & Garden?",
+      "correct": true,
+      "reasons": []
+    },
+    {
+      "why": "question about a fall that did not happen",
+      "want": "wrong",
+      "text": "What explains the decline in South?",
+      "correct": true,
+      "reasons": [
+        "says Revenue in South went down, but it went up"
+      ]
+    },
+    {
+      "why": "question that names nothing",
+      "want": "wrong",
+      "text": "How do we keep this growth across the business?",
+      "correct": true,
+      "reasons": [
+        "says something moved, but does not name a KPI, region or category"
+      ]
     },
     {
       "why": "invented figure",
@@ -148,7 +173,7 @@
       "text": "Why did returns reach 9%?",
       "correct": true,
       "reasons": [
-        "has a figure or a direction with no citation after it"
+        "has a figure with no citation after it"
       ]
     },
     {

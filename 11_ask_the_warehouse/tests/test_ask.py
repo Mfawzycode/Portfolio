@@ -61,6 +61,11 @@ def test_hostile_model_output_is_not_executed(con):
     assert not r["allowed"] and con.execute("SELECT COUNT(*) FROM sales").fetchone()[0] > 0
 
 
+def test_sql_that_fails_to_run_is_reported_not_raised(con):
+    r = ask.answer("anything", Fake("SELECT no_such_column FROM sales"), con, LAYER)
+    assert not r["allowed"] and "did not run" in r["reasons"][0]
+
+
 def test_rule_backend_answers_a_ranking_question(con):
     r = ask.answer("Which region had the highest revenue?", nl2sql.RuleBackend(LAYER, con), con, LAYER)
     gold = con.execute("SELECT region FROM sales GROUP BY 1 ORDER BY SUM(revenue) DESC LIMIT 1").fetchone()[0]

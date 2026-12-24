@@ -32,23 +32,23 @@ Then try this:
 Run the tests and the evaluation:
 
 ```bash
-python -m pytest -q                # 19 tests, including the app from quarantine to approval
+python -m pytest -q                # 23 tests, including the app from quarantine to approval
 python eval/run_eval.py            # scores the draft checker
 ```
 
 ### Use a language model (optional)
 
-Choose **Language model** in the sidebar. It works with any server that has an OpenAI-compatible chat API.
-The default is a local Ollama:
+It works with any server that has an OpenAI-compatible chat API. The default server is a local Ollama:
 
 ```bash
 ollama pull qwen2.5:7b
-streamlit run app.py
+COPILOT_MODEL=qwen2.5:7b streamlit run app.py      # Windows PowerShell: $env:COPILOT_MODEL="qwen2.5:7b"
 ```
 
-For another server, set `COPILOT_BASE_URL`, `COPILOT_MODEL` and `COPILOT_API_KEY` before starting the app.
-The model receives the KPI facts and never a transaction. This path is tested against a stand-in server;
-**it has not been measured with a real model yet**.
+Then choose **Language model** in the sidebar. The option appears only when `COPILOT_MODEL` is set. For another
+server, also set `COPILOT_BASE_URL` and `COPILOT_API_KEY`. On a computer without a graphics card, set
+`COPILOT_TIMEOUT=600`, because a draft can take a few minutes. The model receives the KPI facts and never a
+transaction.
 
 ## How it works
 
@@ -71,8 +71,8 @@ KPI definitions, thresholds and banned wording are in [`config/review.yaml`](con
 
 ## How good is the draft checker?
 
-[`eval/cases.yaml`](eval/cases.yaml) holds 19 hand-written drafts. The checker catches **11 of 13** wrong
-drafts and passes **6 of 6** right ones. It misses:
+[`eval/cases.yaml`](eval/cases.yaml) holds 22 hand-written drafts. The checker catches **13 of 15** wrong
+drafts and passes **7 of 7** right ones. It misses:
 
 - a size written in words ("nearly doubled")
 - a cause that avoids the usual phrases ("holiday shoppers lifted revenue")
@@ -80,12 +80,61 @@ drafts and passes **6 of 6** right ones. It misses:
 It also cannot judge tone, or claims such as "the largest gain". This is why a person approves the text.
 The set is small and written by the same author as the checker, so treat the score as a regression test.
 
+## How well does a real model write the review?
+
+Measured in December 2026 with Qwen 2.5 7B (4-bit) in Ollama, on a 4-core machine with no graphics card. The 20
+situations are nine months, each with all regions and with one missing, plus December before and after the fix.
+
+| Result | Situations |
+|---|---|
+| First draft passed every check | **15 of 20** |
+| Passed after one retry | 5 of 20 |
+| Rule-based draft used instead | 0 of 20 |
+
+A draft took about 72 seconds, with 714 tokens in and 235 out. Every draft and every failed check is in
+[`outputs/eval_model_llm-qwen2.5-7b.json`](outputs/eval_model_llm-qwen2.5-7b.json).
+
+What the runs taught, in order:
+
+1. **The model invented figures.** On the practice month (February), one prompt had a heading that asked for more
+   regions than the facts covered. The model filled the space with made-up revenue for three regions. The checker
+   caught all three. Now the app picks the facts for each heading and writes the scope line itself.
+2. **The checker was too strict.** In the first scored run only 4 of 11 drafts passed. Most failures were fair
+   questions such as "How can we sustain the growth in Home & Garden?". A question may now mention a
+   direction, if the data agrees with it.
+3. **The checker was too loose.** In the next run, two drafts passed without reporting revenue, profit or margin.
+   A model's draft must now report all three.
+
+The model's meeting questions are true to the data but often generic, so expect to edit them.
+
+The prompt was written on February only, which is not scored. The checks were improved after seeing drafts from
+these 20 situations, so expect a somewhat lower score on new data.
+
+```bash
+python eval/run_model_eval.py --model qwen2.5:7b      # 20 situations; about 30 minutes without a graphics card
+```
+
 ## Where the data and ideas come from
 
 - The sales rows come from the portfolio's shared synthetic sample, the same one demo D8 uses. They are
   copied into `data/` without customer identifiers.
 - The seven KPI formulas are the same as in D8. The quarantine, row rules and file hashes follow ideas from D7.
 - Nothing is imported from those folders. `scripts/generate_feeds.py` rebuilds the files if you need it.
+
+## Put it online
+
+The app runs on any host that can run Python. It needs about 240 MB of memory and no secrets.
+
+| Setting | Value |
+|---|---|
+| Root directory | `12_retail_kpi_review_copilot` |
+| Build command | `pip install -r requirements.txt` |
+| Start command | `streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true` |
+| Health check | `/_stcore/health` |
+
+Leave `COPILOT_MODEL` unset on a public site, so visitors get the rule-based draft and cannot run up a model
+bill. The model and server are never editable on screen. Each visitor's uploads and edits stay in their own
+session and are not saved.
 
 ## What a real deployment would add
 

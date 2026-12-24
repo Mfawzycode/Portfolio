@@ -4,7 +4,8 @@ The text is split at each citation, and each piece must agree with the fact it c
   - every number equals one of the fact's own figures, at the precision written
   - rose/fell words match the direction of the change
   - it names the same KPI, and the same region or category
-No statement may go uncited, and none may claim a cause.
+No statement may go uncited, and none may claim a cause. A question needs no citation, but any
+direction it takes for granted must be true.
 """
 from __future__ import annotations
 
@@ -13,10 +14,14 @@ from dataclasses import dataclass
 
 from .kpis import Fact
 
-CITE = re.compile(r"\[(F\d+|SCOPE)\]")
+CITE = re.compile(r"((?:\s*\[(?:F\d+|SCOPE)(?:\s*,\s*(?:F\d+|SCOPE))*\])+)")      # [F1], [F1, F2] or [F1][F2]
+FACT_ID = re.compile(r"F\d+|SCOPE")
 NUMBER = re.compile(r"(?<![\w.])([+\-−]?\d[\d,]*(?:\.\d+)?)\s*(pp\b|percentage points?\b|%|K\b|M\b|million\b|thousand\b)?")
 UP = re.compile(r"\b(rose|rise|risen|grew|grow|growth|increased?|up|higher|gained?|improved?|climbed|jumped|surged|soared)\b", re.I)
 DOWN = re.compile(r"\b(fell|fall|fallen|dropped|drop|declined?|decreased?|down|lower|lost|shrank|slipped|plunged|sank|worsened)\b", re.I)
+# "How can we increase orders?" asks for something. It does not claim that orders increased.
+WISH = re.compile(r"\b(to|can|could|should|would|might|we|and|or)\s+(?:further\s+)?"
+                  r"(rise|grow|increase|gain|improve|fall|drop|decline|decrease)\b", re.I)
 SCALE = {"K": 1e3, "thousand": 1e3, "M": 1e6, "million": 1e6}
 
 
@@ -49,22 +54,43 @@ def _names(text: str, words) -> bool:
     return any(re.search(rf"\b{re.escape(w)}\b", text, re.I) for w in words)
 
 
-def _check_piece(piece: str, fact: Fact, members: set[str]) -> list[str]:
-    out = []
+def _check_piece(piece: str, cited: list[Fact], members: set[str]) -> list[str]:
+    """Check one piece of text against the fact, or facts, cited right after it."""
+    out, ids = [], ", ".join(f.id for f in cited)
     for raw, suffix in NUMBER.findall(piece):
-        if not _number_ok(raw, suffix, fact):
-            out.append(f"{raw}{suffix} is not a figure in {fact.id} ({fact.label})")
-    if UP.search(piece) and fact.direction != "up":
-        out.append(f"says it went up, but {fact.id} went {fact.direction}")
-    if DOWN.search(piece) and fact.direction != "down":
-        out.append(f"says it went down, but {fact.id} went {fact.direction}")
-    if not _names(piece, fact.terms):
-        out.append(f"cites {fact.id} ({fact.label}) but does not name that KPI")
-    if fact.member and not _names(piece, [fact.member]):
-        out.append(f"cites {fact.id} but does not name {fact.member}")
-    others = [m for m in members if m != fact.member and _names(piece, [m])]
+        if not any(_number_ok(raw, suffix, f) for f in cited):
+            out.append(f"{raw}{suffix} is not a figure in {ids} ({', '.join(f.label for f in cited)})")
+    for fact in cited:
+        if UP.search(piece) and fact.direction != "up":
+            out.append(f"says it went up, but {fact.id} went {fact.direction}")
+        if DOWN.search(piece) and fact.direction != "down":
+            out.append(f"says it went down, but {fact.id} went {fact.direction}")
+        if not _names(piece, fact.terms):
+            out.append(f"cites {fact.id} ({fact.label}) but does not name that KPI")
+        if fact.member and not _names(piece, [fact.member]):
+            out.append(f"cites {fact.id} but does not name {fact.member}")
+    others = [m for m in members if m not in {f.member for f in cited} and _names(piece, [m])]
     if others:
-        out.append(f"mentions {', '.join(sorted(others))}, which {fact.id} is not about")
+        out.append(f"mentions {', '.join(sorted(others))}, which {ids} is not about")
+    return out
+
+
+def _check_question(question: str, facts: list[Fact]) -> list[str]:
+    """A question needs no citation, but "the growth in Sports" must still be true of Sports."""
+    out = []
+    if NUMBER.search(question):
+        out.append("has a figure with no citation after it")
+    for clause in re.split(r",|\b(?:while|but|whereas)\b", question):
+        ways = [w for w, words in (("up", UP), ("down", DOWN)) if words.search(clause)]
+        if not ways:
+            continue
+        named = [f for f in facts if f.member and _names(clause, [f.member])]
+        named = named or [f for f in facts if not f.member and _names(clause, f.terms)]
+        if not named:
+            out.append("says something moved, but does not name a KPI, region or category")
+        for f in named:
+            if ways != [f.direction]:
+                out.append(f"says {f.label} went {' and '.join(ways)}, but it went {f.direction}")
     return out
 
 
@@ -86,16 +112,23 @@ def verify(draft: str, review: dict, config: dict) -> list[Problem]:
                 problems.append(Problem(n, sentence, reason))
 
             clean = periods.sub("", sentence)
+            if sentence.endswith("?"):
+                clean = WISH.sub(r"\1", clean)
             for phrase in config["cause_phrases"]:
                 if re.search(rf"\b{re.escape(phrase)}\b", clean, re.I):
                     report(f'claims a cause ("{phrase}"); the data only shows what moved')
             parts = CITE.split(clean)          # text, id, text, id, ..., tail
-            pieces, ids, tail = parts[0:-1:2], parts[1::2], parts[-1]
-            if not ids and not sentence.endswith("?"):
-                report("has no citation")
+            pieces, tail = parts[0:-1:2], parts[-1]
+            ids = [FACT_ID.findall(c) for c in parts[1::2]]
+            if not ids:
+                if sentence.endswith("?"):
+                    for reason in _check_question(clean, review["facts"]):
+                        report(reason)
+                else:
+                    report("has no citation")
                 continue
-            for piece, fid in zip(pieces, ids):
-                if fid == "SCOPE":
+            for piece, group in zip(pieces, ids):
+                if "SCOPE" in group:
                     cited_scope = True
                     counts = {str(len(review["loaded"])), str(review["expected_regions"])}
                     for raw, suffix in NUMBER.findall(piece):
@@ -104,10 +137,12 @@ def verify(draft: str, review: dict, config: dict) -> list[Problem]:
                     missing = [r for r in review["excluded"] if not _names(piece, [r])]
                     if missing:
                         report(f"does not say that {', '.join(missing)} is left out")
-                elif fid not in facts:
-                    report(f"cites {fid}, which does not exist")
-                else:
-                    for reason in _check_piece(piece, facts[fid], members):
+                    continue
+                unknown = [i for i in group if i not in facts]
+                for i in unknown:
+                    report(f"cites {i}, which does not exist")
+                if not unknown:
+                    for reason in _check_piece(piece, [facts[i] for i in group], members):
                         report(reason)
             if NUMBER.search(tail) or UP.search(tail) or DOWN.search(tail):
                 report("has a figure or a direction with no citation after it")
