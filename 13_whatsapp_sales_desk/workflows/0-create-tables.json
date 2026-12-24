@@ -1,0 +1,231 @@
+{
+  "id": "salesDesk00Setup",
+  "name": "Sales desk 0: create tables",
+  "nodes": [
+    {
+      "id": "2a95b3fe-8918-fd19-be8a-ba3c9f1f7b39",
+      "name": "Run once",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "dd87b6e7-74d9-9a17-bb39-94a4074c879e",
+      "name": "Create sales_leads",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "sales_leads",
+        "columns": {
+          "column": [
+            {
+              "name": "lead_id",
+              "type": "string"
+            },
+            {
+              "name": "wa_id",
+              "type": "string"
+            },
+            {
+              "name": "phone_number_id",
+              "type": "string"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "language",
+              "type": "string"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "product",
+              "type": "string"
+            },
+            {
+              "name": "quantity",
+              "type": "number"
+            },
+            {
+              "name": "city",
+              "type": "string"
+            },
+            {
+              "name": "timing",
+              "type": "string"
+            },
+            {
+              "name": "budget",
+              "type": "number"
+            },
+            {
+              "name": "score",
+              "type": "number"
+            },
+            {
+              "name": "tier",
+              "type": "string"
+            },
+            {
+              "name": "last_message",
+              "type": "string"
+            },
+            {
+              "name": "draft",
+              "type": "string"
+            },
+            {
+              "name": "slack_ts",
+              "type": "string"
+            },
+            {
+              "name": "enquired_at",
+              "type": "string"
+            },
+            {
+              "name": "last_inbound_at",
+              "type": "string"
+            },
+            {
+              "name": "answered_at",
+              "type": "string"
+            },
+            {
+              "name": "decided_by",
+              "type": "string"
+            },
+            {
+              "name": "wa_reply_id",
+              "type": "string"
+            },
+            {
+              "name": "reminded",
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "id": "7b1286ee-3646-1403-075c-123086198380",
+      "name": "Create sales_seen_messages",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "sales_seen_messages",
+        "columns": {
+          "column": [
+            {
+              "name": "message_id",
+              "type": "string"
+            },
+            {
+              "name": "wa_id",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "id": "f220e534-27ed-e0e6-05a6-e57cd96c7f2f",
+      "name": "When published",
+      "type": "n8n-nodes-base.n8nTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        180
+      ],
+      "parameters": {
+        "events": [
+          "activate",
+          "init"
+        ]
+      }
+    },
+    {
+      "id": "829b26f3-b21d-97a5-c922-085ba6be9f12",
+      "name": "Note 4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -240
+      ],
+      "parameters": {
+        "content": "## Run this first\nCreates the two data tables the other workflows use. It runs when you publish it or press Execute. Running it again changes nothing.",
+        "width": 340,
+        "height": 180,
+        "color": 7
+      }
+    }
+  ],
+  "connections": {
+    "Run once": {
+      "main": [
+        [
+          {
+            "node": "Create sales_leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create sales_leads": {
+      "main": [
+        [
+          {
+            "node": "Create sales_seen_messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When published": {
+      "main": [
+        [
+          {
+            "node": "Create sales_leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dubai",
+    "errorWorkflow": "salesDesk05Error"
+  },
+  "pinData": {}
+}

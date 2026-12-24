@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp and Slack simulator</title>
+<style>
+  :root { --paper:#F7F6F2; --ink:#141413; --slate:#575652; --line:#E2E0D8; --accent:#1B4332; }
+  * { box-sizing:border-box } body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.5 Inter,system-ui,"Noto Sans Arabic",sans-serif }
+  header { padding:14px 24px; border-bottom:1px solid var(--line); display:flex; gap:16px; justify-content:space-between; flex-wrap:wrap; align-items:center } header b { font-size:17px }
+  header span { color:var(--slate); font-size:13px }
+  main { display:grid; grid-template-columns:minmax(300px,380px) 1fr; height:calc(100vh - 60px) }
+  section { display:flex; flex-direction:column; min-height:0 } section + section { border-left:1px solid var(--line) }
+  h2 { font-size:14px; margin:0; padding:12px 20px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:12px; align-items:center }
+  .scroll { overflow:auto; flex:1; padding:16px 20px } select,button,textarea { font:inherit; color:inherit; background:#fff; border:1px solid var(--line); border-radius:6px; padding:6px 10px } button { cursor:pointer } button:focus-visible,select:focus-visible,textarea:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+  .bubble { max-width:88%; padding:8px 12px; border-radius:10px; margin:0 0 10px; border:1px solid var(--line); background:#fff; white-space:pre-wrap; overflow-wrap:anywhere } .bubble.business { margin-left:auto; background:#DDE9E1; border-color:#C5D8CC } .bubble small { display:block; color:var(--slate); font-size:12px }
+  .samples { display:flex; gap:6px; flex-wrap:wrap; padding:10px 20px 0 } .samples button { font-size:13px; padding:4px 8px }
+  form { display:flex; gap:8px; padding:12px 20px 16px } textarea { flex:1; resize:none; height:64px }
+  .primary { background:var(--accent); color:#fff; border-color:var(--accent) }
+  .msg { padding:10px 0; border-top:1px solid var(--line); white-space:pre-wrap; overflow-wrap:anywhere } .msg:first-child { border-top:0 } .thread { margin:8px 0 0 6px; padding-left:16px; border-left:2px solid var(--line) } .thread .msg { border:0; padding:6px 0 }
+  .msg .who { font-weight:600; font-size:13px } .msg .who span { font-weight:400; color:var(--slate); margin-left:6px } blockquote { margin:4px 0; padding:2px 10px; border-left:3px solid #C9C6BB; white-space:pre-wrap }
+  .only { color:var(--slate); font-style:italic } .actions { display:flex; gap:8px; margin-top:8px } a { color:var(--accent) } .empty { color:var(--slate) }
+  @media (max-width:760px) { main { grid-template-columns:1fr; height:auto } section + section { border-left:0; border-top:1px solid var(--line) } .scroll { max-height:60vh } }
+</style>
+</head>
+<body>
+<header><b>WhatsApp and Slack simulator</b><span>Sample customers. Nothing is sent to WhatsApp or Slack. The automation itself runs in <a href="http://localhost:5678">n8n</a>.</span></header>
+<main>
+  <section aria-label="Customer phone">
+    <h2><label for="customer">Customer's WhatsApp</label><select id="customer"></select></h2>
+    <div class="scroll" id="chat" aria-live="polite"></div>
+    <div class="samples" id="samples"></div>
+    <form id="form"><textarea id="text" aria-label="Message" dir="auto" placeholder="Write as the customer"></textarea><button class="primary">Send</button></form>
+  </section>
+  <section aria-label="Slack channel">
+    <h2><span>Slack · #sales-leads</span><span><label for="user">You are </label><select id="user"></select></span></h2>
+    <div class="scroll" id="slack" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+const CUSTOMERS = [['971500000011','Sara Haddad'],['971500000012','خالد'],['971500000013','James Lee'],['971500000014','Mona Aziz']];
+const SAMPLES = [['Hot lead','Hi, we need 25 office chairs delivered to Dubai this week. Budget AED 15,000.'],['Few details','Hello, do you sell desks?'],['Second message','12 of them, for our Sharjah office, next week'],['Arabic','السلام عليكم، نحتاج ٣٠ كرسي مكتب في أبوظبي خلال أسبوع'],['Order problem','One of the chairs arrived broken, I want a refund'],['Stop','STOP']];
+const EMOJI = { fire:'🔥', large_yellow_circle:'🟡', snowflake:'❄️', white_check_mark:'✅', x:'❌', warning:'⚠️', no_entry:'⛔', speech_balloon:'💬', raised_hand:'✋', pencil2:'✏️', hourglass:'⌛', alarm_clock:'⏰', bar_chart:'📊', rotating_light:'🚨' };
+const $ = (id) => document.getElementById(id), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const post = (p, b) => fetch(p, { method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(b) });
+const time = (ms) => new Date(ms).toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
+CUSTOMERS.forEach(([id, n]) => $('customer').add(new Option(`${n}  +${id}`, id)));
+SAMPLES.forEach(([l, t]) => { const b = el('button', '', l); b.type = 'button'; b.onclick = () => { $('text').value = t; $('text').focus(); }; $('samples').append(b); });
+let users = {}, last = '';
+function rich(text) { // Slack's own markup: *bold*, _italic_, <link|label>, :emoji:, > quote
+  const box = el('div');
+  const plain = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const line = (into, s) => { for (const p of s.split(/(<[^>]+>|\*[^*\n]+\*|\b_[^_\n]+_\b|:[a-z_0-9]+:)/)) {
+    let m; if (!p) continue;
+    if ((m = p.match(/^<@(\w+)>$/))) into.append(el('b', '', '@' + (users[m[1]]?.real ?? m[1])));
+    else if ((m = p.match(/^<(https:[^|>]+)\|?([^>]*)>$/))) { const a = el('a', '', plain(m[2] || m[1])); a.href = m[1]; a.rel = 'noopener'; into.append(a); }
+    else if ((m = p.match(/^\*(.+)\*$/))) { const b = el('b'); line(b, m[1]); into.append(b); }
+    else if ((m = p.match(/^_(.+)_$/))) into.append(el('i', '', plain(m[1])));
+    else if ((m = p.match(/^:([a-z_0-9]+):$/)) && EMOJI[m[1]]) into.append(EMOJI[m[1]]);
+    else into.append(plain(p)); } };
+  String(text ?? '').split('\n').forEach((l) => { const q = l.startsWith('>'), d = el(q ? 'blockquote' : 'div'); d.dir = 'auto'; line(d, q ? l.slice(1) : l); box.append(d); });
+  return box;
+}
+function message(m, all) {
+  const d = el('div', 'msg'), w = el('div', 'who', 'Sales desk'); w.append(el('span', '', time(m.at) + (m.only ? ` · only ${users[m.only]?.real} sees this` : ''))); d.append(w);
+  if (m.blocks) for (const b of m.blocks) { if (b.type === 'section' && b.text.text.trim()) d.append(rich(b.text.text)); if (b.type === 'actions') { const a = el('div', 'actions'); for (const e of [...b.elements].reverse()) { const k = el('button', e.style === 'primary' ? 'primary' : '', e.text.text); k.onclick = () => { k.disabled = true; post('/click', { ts: m.ts, user: $('user').value, approve: /approve/.test(e.action_id) }).then(tick); }; a.append(k); } d.append(a); } }
+  else { const r = rich(m.text); if (m.only) r.className = 'only'; d.append(r); }
+  const kids = all.filter((x) => x.thread_ts === m.ts); if (kids.length) { const t = el('div', 'thread'); kids.forEach((k) => t.append(message(k, all))); d.append(t); }
+  return d;
+}
+async function tick(force) {
+  const s = await fetch('/state').then((r) => r.json()); users = s.users;
+  if (!$('user').options.length) Object.entries(users).forEach(([id, u]) => $('user').add(new Option(u.real, id)));
+  const key = JSON.stringify([s.whatsapp, s.slack, $('customer').value]); if (key === last && force !== true) return; last = key;
+  const chat = $('chat'); chat.replaceChildren(); const mine = s.whatsapp.filter((m) => m.wa_id === $('customer').value);
+  if (!mine.length) chat.append(el('p', 'empty', 'Choose a sample message below, or write your own, and press Send.'));
+  mine.forEach((m) => { const b = el('div', `bubble ${m.from}`, m.text); b.dir = 'auto'; b.append(el('small', '', time(m.at) + (m.status ? ` · ${m.status}` : ''))); chat.append(b); }); chat.scrollTop = chat.scrollHeight;
+  const sl = $('slack'); sl.replaceChildren(); const roots = s.slack.filter((m) => !m.thread_ts);
+  if (!roots.length) sl.append(el('p', 'empty', 'Leads appear here a second or two after the customer writes.'));
+  roots.forEach((m) => sl.append(message(m, s.slack))); sl.scrollTop = sl.scrollHeight;
+}
+$('form').onsubmit = (e) => { e.preventDefault(); const text = $('text').value.trim(); if (!text) return; const id = $('customer').value; $('text').value = ''; post('/customer', { wa_id: id, name: CUSTOMERS.find((c) => c[0] === id)[1], text }).then(tick); };
+$('customer').onchange = () => tick(true); setInterval(tick, 1000); tick();
+</script>
+</body>
+</html>

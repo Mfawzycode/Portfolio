@@ -1,0 +1,507 @@
+{
+  "id": "salesDesk01Intak",
+  "name": "Sales desk 1: WhatsApp intake",
+  "nodes": [
+    {
+      "id": "b444c086-0f09-cd4b-d17b-6beb7dcdcb17",
+      "name": "WhatsApp Trigger",
+      "type": "n8n-nodes-base.whatsAppTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "updates": [
+          "messages"
+        ],
+        "options": {
+          "messageStatusUpdates": [
+            "failed"
+          ]
+        }
+      },
+      "webhookId": "8a1fadce-932d-dc4b-f0be-daf96fb1692d",
+      "credentials": {
+        "whatsAppTriggerApi": {
+          "id": "salesDeskWaTrig1",
+          "name": "WhatsApp trigger"
+        }
+      }
+    },
+    {
+      "id": "cd4c694b-a9f7-d02a-96bd-0c62fc3655dd",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "022baff6-9ce2-4c1a-8bbb-9f2895d62900",
+              "name": "slack_channel",
+              "value": "#sales-leads",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "f05e9e05-dd1b-9494-fbb7-94464921b724",
+      "name": "Split messages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// One WhatsApp webhook call can carry several messages. Returns one entry per message.\nfunction readEvent(value) {\n  const phone_number_id = value.metadata?.phone_number_id ?? '';\n  const names = Object.fromEntries((value.contacts ?? []).map((c) => [c.wa_id, c.profile?.name ?? '']));\n  const messages = (value.messages ?? [])\n    .filter((m) => !['reaction', 'system', 'unsupported'].includes(m.type))\n    .map((m) => ({\n      kind: 'message', message_id: m.id, wa_id: m.from, name: names[m.from] ?? '', phone_number_id,\n      timestamp: m.timestamp, type: m.type,\n      text: m.text?.body ?? m.button?.text ?? m.interactive?.button_reply?.title ?? m.interactive?.list_reply?.title ?? m[m.type]?.caption ?? '',\n    }));\n  const failures = (value.statuses ?? [])\n    .filter((s) => s.status === 'failed')\n    .map((s) => ({ kind: 'failed', message_id: s.id, wa_id: s.recipient_id, error: s.errors?.[0]?.title ?? 'no reason given' }));\n  return [...messages, ...failures];\n}\n\nreturn $('WhatsApp Trigger').all().flatMap((i) => readEvent(i.json)).map((json) => ({ json }));"
+      }
+    },
+    {
+      "id": "d29f8831-659f-4732-c002-e339e6755fef",
+      "name": "Message or failure",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "575c9ec5-36ac-3cab-d030-d899ba6030a6",
+                    "leftValue": "={{ $json.kind }}",
+                    "rightValue": "message",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "message"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "fd1ba026-83dc-2186-2940-db1a0837890c",
+                    "leftValue": "={{ $json.kind }}",
+                    "rightValue": "failed",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "failed"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c9cb22ed-f16a-3b62-639c-c50d88b5c49e",
+      "name": "Skip if already seen",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        900,
+        -100
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "rowNotExists",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales_seen_messages"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "message_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.message_id }}"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "11901dea-6a20-0de8-5103-85696662c536",
+      "name": "Remember message",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        -100
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales_seen_messages"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "message_id": "={{ $json.message_id }}",
+            "wa_id": "={{ $json.wa_id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "message_id",
+              "displayName": "message_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "wa_id",
+              "displayName": "wa_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "e6dc75c7-67ab-9aff-b8f9-bd0c1203a603",
+      "name": "Hand to lead desk",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1340,
+        -100
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "salesDesk02Leads"
+        },
+        "mode": "each",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "message": "={{ JSON.stringify($('Message or failure').item.json) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string"
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      }
+    },
+    {
+      "id": "ad943cb2-346c-2750-f179-21184a4ccd74",
+      "name": "Find failed reply",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        900,
+        140
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales_leads"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "wa_reply_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.message_id }}"
+            }
+          ]
+        },
+        "limit": 1,
+        "options": {}
+      }
+    },
+    {
+      "id": "880c6f5f-2dde-b201-9e7e-c25827cf72f2",
+      "name": "Mark not delivered",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        140
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales_leads"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "lead_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.lead_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "send_failed"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a2133ce5-78ae-ef74-5c3a-070124d91247",
+      "name": "Tell Slack it failed",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        1340,
+        140
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Settings').first().json.slack_channel }}"
+        },
+        "messageType": "text",
+        "text": "=:warning: WhatsApp could not deliver the reply to +{{ $json.wa_id }}: {{ $('Message or failure').item.json.error }}. Please contact the customer another way.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "unfurl_links": false,
+          "thread_ts": {
+            "replyValues": {
+              "thread_ts": "={{ $json.slack_ts }}",
+              "reply_broadcast": true
+            }
+          }
+        }
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "salesDeskSlack01",
+          "name": "Slack bot"
+        }
+      }
+    },
+    {
+      "id": "8a6a5b40-280e-6851-4ac1-9cd8fe7b593f",
+      "name": "Note 10",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -20,
+        -260
+      ],
+      "parameters": {
+        "content": "## WhatsApp in\nn8n checks Meta's signature on every call. Meta can send the same message twice, so each message ID is handled once.\n\nOne WhatsApp trigger is allowed per Meta app.",
+        "width": 420,
+        "height": 200,
+        "color": 7
+      }
+    },
+    {
+      "id": "53bffafa-16b6-f27f-29a1-34e8689a8ea6",
+      "name": "Note 11",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1240,
+        -300
+      ],
+      "parameters": {
+        "content": "## One run per message\nEach message gets its own run of workflow 2, so one waiting approval never holds up another customer.",
+        "width": 300,
+        "height": 160,
+        "color": 7
+      }
+    }
+  ],
+  "connections": {
+    "WhatsApp Trigger": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Split messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split messages": {
+      "main": [
+        [
+          {
+            "node": "Message or failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message or failure": {
+      "main": [
+        [
+          {
+            "node": "Skip if already seen",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Find failed reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip if already seen": {
+      "main": [
+        [
+          {
+            "node": "Remember message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remember message": {
+      "main": [
+        [
+          {
+            "node": "Hand to lead desk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find failed reply": {
+      "main": [
+        [
+          {
+            "node": "Mark not delivered",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark not delivered": {
+      "main": [
+        [
+          {
+            "node": "Tell Slack it failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dubai",
+    "errorWorkflow": "salesDesk05Error"
+  },
+  "pinData": {}
+}

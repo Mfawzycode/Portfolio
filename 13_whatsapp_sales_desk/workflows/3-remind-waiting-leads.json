@@ -1,0 +1,255 @@
+{
+  "id": "salesDesk03Watch",
+  "name": "Sales desk 3: remind about waiting leads",
+  "nodes": [
+    {
+      "id": "a468c91d-b909-6ab6-8e60-7b3ba4df5136",
+      "name": "Every 5 minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "028b2480-6379-6ff2-17c2-a18ff2bc2bf6",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "022baff6-9ce2-4c1a-8bbb-9f2895d62900",
+              "name": "slack_channel",
+              "value": "#sales-leads",
+              "type": "string"
+            },
+            {
+              "id": "5b27a495-f7e6-2831-fa71-a01f44c5210a",
+              "name": "hot_minutes",
+              "value": 15,
+              "type": "number"
+            },
+            {
+              "id": "0e275020-21bb-b6f7-1bbc-0ee0912c29ba",
+              "name": "other_minutes",
+              "value": 60,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "295b6578-28c2-6b87-9f20-38f76b0bfdbd",
+      "name": "Waiting leads",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales_leads"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "waiting"
+            }
+          ]
+        },
+        "returnAll": true,
+        "options": {}
+      }
+    },
+    {
+      "id": "187bdaa6-affc-6104-f9f6-0d07040ad2ce",
+      "name": "Waiting too long?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Which leads need a nudge, and what the morning summary says.\nconst MIN = 60 * 1000;\n\nfunction overdue(leads, settings, now) {\n  return leads.filter((l) => l.status === 'waiting' && !l.reminded\n    && now - Date.parse(l.enquired_at) >= (l.tier === 'hot' ? settings.hot_minutes : settings.other_minutes) * MIN);\n}\n\nfunction median(values) {\n  if (!values.length) return null;\n  const s = [...values].sort((a, b) => a - b), m = s.length >> 1;\n  return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;\n}\n\nfunction dailySummary(leads, now) {\n  const day = leads.filter((l) => now - Date.parse(l.enquired_at) < 24 * 60 * MIN);\n  const count = (f) => day.filter(f).length;\n  const times = day.filter((l) => l.status === 'sent' && l.answered_at).map((l) => (Date.parse(l.answered_at) - Date.parse(l.enquired_at)) / MIN);\n  const med = median(times);\n  const time = med == null ? 'no replies yet' : med < 1 ? 'under 1 minute' : `${Math.round(med)} min`;\n  return [\n    ':bar_chart: *WhatsApp leads, last 24 hours*',\n    `Leads: *${day.length}*  |  hot ${count((l) => l.tier === 'hot')}, warm ${count((l) => l.tier === 'warm')}, cool ${count((l) => l.tier === 'cool')}`,\n    `Replied: *${count((l) => l.status === 'sent')}*  |  still waiting ${count((l) => l.status === 'waiting')}, declined ${count((l) => l.status === 'declined')}, not sent ${count((l) => ['expired', 'send_failed'].includes(l.status))}`,\n    `Median time to reply: *${time}*`,\n  ].join('\\n');\n}\n\nreturn overdue($input.all().map((i) => i.json), $('Settings').first().json, Date.now()).map((l) => ({ json: { ...l, waited: Math.round((Date.now() - Date.parse(l.enquired_at)) / 60000) } }));"
+      }
+    },
+    {
+      "id": "371e9939-0d9b-04fd-13f7-b2e7689c179b",
+      "name": "Remind only once",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales_leads"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "lead_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.lead_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "reminded": true
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "reminded",
+              "displayName": "reminded",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "f0cb00ea-001e-9d51-c514-e513e13ef551",
+      "name": "Remind the team",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Settings').first().json.slack_channel }}"
+        },
+        "messageType": "text",
+        "text": "=:alarm_clock: This {{ $json.tier }} lead has waited {{ $('Waiting too long?').item.json.waited }} minutes for a reply.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "unfurl_links": false,
+          "thread_ts": {
+            "replyValues": {
+              "thread_ts": "={{ $json.slack_ts }}",
+              "reply_broadcast": true
+            }
+          }
+        }
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "salesDeskSlack01",
+          "name": "Slack bot"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Every 5 minutes": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Waiting leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Waiting leads": {
+      "main": [
+        [
+          {
+            "node": "Waiting too long?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Waiting too long?": {
+      "main": [
+        [
+          {
+            "node": "Remind only once",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remind only once": {
+      "main": [
+        [
+          {
+            "node": "Remind the team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dubai",
+    "errorWorkflow": "salesDesk05Error"
+  },
+  "pinData": {}
+}

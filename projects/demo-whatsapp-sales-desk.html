@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WhatsApp sales desk — demo · Mohamed Fawzy</title>
+  <meta name="description" content="A WhatsApp enquiry is read, scored and posted to Slack with a drafted reply. A salesperson approves it, and n8n sends it. Nothing reaches the customer without that approval.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap">
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="rail">
+      <a class="back" href="../index.html#work">← All work</a>
+      <a class="rail__mark" href="../index.html">
+        <span class="rail__name">Mohamed Fawzy</span>
+        <span class="rail__role">Data platforms, Power BI &amp; data governance</span>
+      </a>
+      <nav class="rail__nav" aria-label="On this page">
+        <ol role="list">
+          <li><a href="#business"><span class="mono">01</span>Business view</a></li>
+          <li><a href="#technical"><span class="mono">02</span>Technical view</a></li>
+          <li><a href="#run"><span class="mono">03</span>Run it locally</a></li>
+        </ol>
+      </nav>
+      <dl class="meta">
+        <div><dt>Demo</dt><dd>D10 · sample data</dd></div>
+        <div><dt>For</dt><dd>Sales managers and small businesses that sell on WhatsApp</dd></div>
+        <div><dt>Data</dt><dd>Invented company, customers and messages</dd></div>
+        <div><dt>Stack</dt><dd><span class="tags"><span class="tag">n8n</span><span class="tag">WhatsApp Cloud API</span><span class="tag">Slack</span><span class="tag">JavaScript</span><span class="tag">Docker</span></span></dd></div>
+      </dl>
+      <div class="rail__foot">
+        <a class="link-arrow link-arrow--accent" href="../index.html#contact">Build this for your team</a>
+      </div>
+    </header>
+
+    <main class="content" id="main">
+      <div class="topbar mono"><span>Demo D10</span><span>Invented customers, not client data</span></div>
+
+      <section class="case-head" aria-labelledby="t">
+        <p class="hero__kicker mono">Sales · WhatsApp and Slack automation</p>
+        <h1 id="t">Who is answering the customer on WhatsApp?</h1>
+        <p class="hero__lead">A WhatsApp enquiry is read, scored and posted to Slack with a drafted reply. A salesperson approves it, and n8n sends it. Nothing reaches the customer without that approval.</p>
+        <nav class="views" aria-label="Views">
+          <a href="#business">Business view</a><a href="#technical">Technical view</a><a href="#run">Run it locally</a><a href="https://github.com/Mfawzycode/Portfolio/tree/master/13_whatsapp_sales_desk">View the code →</a>
+        </nav>
+      </section>
+
+      <section class="section" id="business" aria-labelledby="b-t">
+        <div class="section__head"><span class="label">01</span><h2 id="b-t">For business owners</h2></div>
+        <figure class="viz"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../13_whatsapp_sales_desk/docs/approval.png"><img class="shot" src="../13_whatsapp_sales_desk/docs/sales-desk-demo.gif" width="960" height="570" alt="Screen recording: a customer asks for 25 chairs on WhatsApp, the lead appears in Slack with a score and a draft, the salesperson approves it and the reply arrives. An Arabic enquiry follows, then an order problem that goes to a person."></picture><figcaption>The automation runs in n8n. WhatsApp and Slack are simulated on this screen, so it works without accounts.</figcaption></figure>
+
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">The problem</h3><div class="prose"><p>Enquiries arrive on one phone. A large order can sit unread next to small talk, and nobody can say how long customers wait.</p></div></div>
+
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">What the team gets</h3><div class="prose"><ul><li>Each enquiry in one Slack channel, with the largest and most urgent marked hot.</li><li>A polite first reply, in the customer&#x27;s language, ready to approve. It asks for whatever is missing, such as quantity or city.</li><li>A reminder when a hot lead has waited 15 minutes, and a summary at 08:00 with the median time to reply.</li></ul></div></div>
+
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">What stays with people</h3><div class="prose"><p>A person approves every reply. Drafts never state a price, a stock level or a delivery promise. Voice notes, order problems and job requests go straight to a person.</p></div></div>
+
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Fits</h3><div class="prose"><p>Showrooms, distributors and service companies in the GCC whose customers write on WhatsApp and whose team already uses Slack.</p></div></div>
+
+      </section>
+
+      <section class="section" id="technical" aria-labelledby="x-t">
+        <div class="section__head"><span class="label">02</span><h2 id="x-t">For technical teams</h2></div>
+        <div class="flowline"><div><span class="label">01</span><b>Receive</b><p>n8n checks Meta's signature and handles each message once.</p></div><div><span class="label">02</span><b>Score</b><p>Product, quantity, city, timing and budget, in English or Arabic.</p></div><div><span class="label">03</span><b>Alert</b><p>Slack shows the lead, the score and the reason for every point.</p></div><div><span class="label">04</span><b>Approve</b><p>A named person sends the draft or takes over.</p></div><div><span class="label">05</span><b>Reply</b><p>The lead is checked again, then n8n answers on WhatsApp.</p></div></div>
+        <figure class="viz"><img class="shot" src="../13_whatsapp_sales_desk/docs/n8n-workflow.png" width="1600" height="900" loading="lazy" alt="n8n editor showing the main workflow: score the lead, save it, post to Slack, wait for approval, check again, send on WhatsApp, with separate paths for declined, expired and failed replies."><figcaption>The main workflow in n8n, one of six. Every way a reply can fail has its own path back to Slack.</figcaption></figure>
+        <figure class="viz"><img class="shot" src="../13_whatsapp_sales_desk/docs/approval.png" width="1280" height="760" loading="lazy" alt="Slack side: a hot lead scored 100 out of 100 with the reason for each point, and a thread with the drafted reply and two buttons, Send on WhatsApp and I will reply myself."><figcaption>The approval, in the simulator. n8n pauses here until someone on the approver list answers.</figcaption></figure>
+        <figure class="viz"><img class="shot" src="../13_whatsapp_sales_desk/docs/arabic-lead.png" width="1280" height="760" loading="lazy" alt="An Arabic enquiry for 30 chairs in Abu Dhabi within a week, scored 90 out of 100, with an Arabic draft reply."><figcaption>An Arabic enquiry with Arabic digits, scored by the same rules.</figcaption></figure>
+
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Techniques</h3><div class="prose"><ul><li>Each message gets its own run, so one open approval never blocks another customer.</li><li>Signed webhooks on both sides. A forged WhatsApp call or Slack click does nothing.</li><li>The approval ends an hour before WhatsApp&#x27;s 24-hour reply window closes, and the lead is read again just before sending.</li><li>A reply counts as sent only when WhatsApp returns a message ID. An expired token, a rate limit or a failed delivery is reported in Slack.</li><li>The rules are plain JavaScript files with tests. A script copies them into the n8n workflows.</li></ul></div></div>
+
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Evaluation</h3><div class="prose"><p><b>The workflow.</b> 16 of 16 full runs pass through a real n8n with its own WhatsApp and Slack nodes, including forged calls, repeated messages, a customer who writes &quot;stop&quot; during an approval, and nobody answering in time.</p><p><b>The rules.</b> On 20 fresh messages, <b>11</b> were read fully right and <b>14</b> went down the right path. The rules miss phrasing they do not know, such as &quot;take me off your list&quot;. That is why a person approves every reply, and why a language model would be the next thing to test here.</p><p><b>Not tested yet.</b> WhatsApp and Slack themselves were simulated. It has not run against a live WhatsApp number or Slack workspace.</p></div></div>
+
+        <div class="case-block"><h3 class="label" style="font-family:var(--font-mono);font-size:var(--step--1);color:var(--slate);font-weight:400">Key logic</h3><div class="prose"><pre class="code"><code>// Last check before anything is sent: things can change while the approval waits.
+function maySend(lead, now) {
+  if (!lead || !lead.lead_id) return { ok: false, reason: &#x27;the lead could not be found&#x27; };
+  if (lead.status === &#x27;opted_out&#x27;) return { ok: false, reason: &#x27;the customer asked us to stop&#x27; };
+  if (lead.status !== &#x27;waiting&#x27;) return { ok: false, reason: `the lead is already marked ${lead.status}` };
+  if (now - Date.parse(lead.last_inbound_at) &gt;= 24 * HOUR) return { ok: false, reason: &#x27;the 24-hour reply window has closed&#x27; };
+  return { ok: true, reason: &#x27;&#x27; };
+}</code></pre></div></div>
+
+      </section>
+
+      <section class="section" id="run" aria-labelledby="r-t">
+        <div class="section__head"><span class="label">03</span><h2 id="r-t">Run it on your computer</h2></div>
+        <div class="prose"><p>You need Docker. No WhatsApp, Slack or n8n account is required.</p>
+        <pre class="code"><code>cd 13_whatsapp_sales_desk
+docker compose up              # then open http://localhost:8088</code></pre>
+        <p>Pick a sample message, press <b>Send</b>, and approve it on the Slack side. Then choose <b>Omar</b> as the Slack user and see his approval refused.</p>
+        <p>The README explains how to connect your own WhatsApp number and Slack workspace.</p>
+        <p><a class="link-arrow" href="https://github.com/Mfawzycode/Portfolio/tree/master/13_whatsapp_sales_desk">13_whatsapp_sales_desk on GitHub</a></p></div>
+      </section>
+
+      <nav class="next" aria-label="More demos">
+        <a class="back" href="../index.html#work">← All work</a>
+        <a class="link-arrow" href="./demo-retail-kpi-copilot.html">Next: retail KPI review copilot</a>
+      </nav>
+      <footer class="footer mono"><span>© 2026 Mohamed Fawzy</span><span>All customers and messages are invented.</span></footer>
+    </main>
+  </div>
+
+</body>
+</html>
