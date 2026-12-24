@@ -1,0 +1,22 @@
+[
+  {"text":"Hey there, could you quote 35 ergonomic chairs + delivery to Abu Dhabi? Needed asap","want":{"route":"approve","product":"chairs","quantity":35,"city":"Abu Dhabi","tier":"hot"}},
+  {"text":"my table came with the wrong legs","want":{"route":"by_hand"}},
+  {"text":"Is the sofa in your Instagram post still available?","want":{"route":"approve","product":"sofas","quantity":null,"city":null,"tier":"cool"}},
+  {"text":"Take me off your list","want":{"route":"stop"}},
+  {"text":"We are a clinic in Ajman, need a reception desk and 14 waiting room chairs in 10 days","want":{"route":"approve","product":"desks","quantity":14,"city":"Ajman","tier":"hot"}},
+  {"text":"Looking for work as carpenter, 6 years experience","want":{"route":"by_hand"}},
+  {"text":"25 seats for training room, Doha, this month","want":{"route":"approve","product":"chairs","quantity":25,"city":"Doha","tier":"hot"}},
+  {"text":"ok thank you will get back to you","want":{"route":"by_hand"}},
+  {"text":"How much for four desks delivered in RAK","want":{"route":"approve","product":"desks","quantity":4,"city":null,"tier":"cool"}},
+  {"text":"Need 200 lockers for a gym in Jeddah, budget SAR 90,000, next month","want":{"route":"approve","product":"cabinets","quantity":200,"city":"Jeddah","tier":"hot"}},
+  {"text":"Hi, is anyone there?","want":{"route":"approve","product":null,"quantity":null,"city":null,"tier":"cool"}},
+  {"text":"The invoice you sent has the wrong TRN number","want":{"route":"by_hand"}},
+  {"text":"أحتاج عرض سعر لـ 18 كرسي و 6 مكاتب، التوصيل دبي، الأسبوع القادم","want":{"route":"approve","product":"chairs","quantity":18,"city":"Dubai","tier":"warm"}},
+  {"text":"وين طلبيتي؟ صار لي أسبوعين أنتظر","want":{"route":"by_hand"}},
+  {"text":"كم سعر طاولة الاجتماعات لعشرة أشخاص؟","want":{"route":"approve","product":"meeting tables","quantity":null,"city":null,"tier":"cool"}},
+  {"text":"الرجاء حذف رقمي من القائمة","want":{"route":"stop"}},
+  {"text":"نبي نأثث مكتب كامل في الكويت، ٧ موظفين، خلال شهر","want":{"route":"approve","product":"desks","quantity":7,"city":"Kuwait","tier":"hot"}},
+  {"text":"شكراً، وصلت الكراسي","want":{"route":"by_hand"}},
+  {"text":"chairs 60 pcs abudhabi musaffah tomorrow possible?","want":{"route":"approve","product":"chairs","quantity":60,"city":"Abu Dhabi","tier":"hot"}},
+  {"text":"Do you rent furniture for events? 80 chairs, 10 tables, Dubai, 3 days only in January","want":{"route":"approve","product":"chairs","quantity":80,"city":"Dubai","tier":"warm"}}
+]

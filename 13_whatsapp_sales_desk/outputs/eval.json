@@ -1,0 +1,152 @@
+{
+  "used to improve the rules": {
+    "messages": 30,
+    "right": {
+      "route": [
+        30,
+        30
+      ],
+      "product": [
+        20,
+        20
+      ],
+      "quantity": [
+        20,
+        20
+      ],
+      "city": [
+        20,
+        20
+      ],
+      "tier": [
+        20,
+        20
+      ],
+      "fully right": [
+        30,
+        30
+      ]
+    },
+    "misses": []
+  },
+  "fresh messages": {
+    "messages": 20,
+    "right": {
+      "route": [
+        14,
+        20
+      ],
+      "product": [
+        10,
+        12
+      ],
+      "quantity": [
+        12,
+        12
+      ],
+      "city": [
+        12,
+        12
+      ],
+      "tier": [
+        9,
+        12
+      ],
+      "fully right": [
+        11,
+        20
+      ]
+    },
+    "misses": [
+      {
+        "text": "my table came with the wrong legs",
+        "wrong": {
+          "route": {
+            "want": "by_hand",
+            "got": "approve"
+          }
+        }
+      },
+      {
+        "text": "Take me off your list",
+        "wrong": {
+          "route": {
+            "want": "stop",
+            "got": "approve"
+          }
+        }
+      },
+      {
+        "text": "We are a clinic in Ajman, need a reception desk and 14 waiting room chairs in 10 days",
+        "wrong": {
+          "product": {
+            "want": "desks",
+            "got": "chairs"
+          },
+          "tier": {
+            "want": "hot",
+            "got": "warm"
+          }
+        }
+      },
+      {
+        "text": "Looking for work as carpenter, 6 years experience",
+        "wrong": {
+          "route": {
+            "want": "by_hand",
+            "got": "approve"
+          }
+        }
+      },
+      {
+        "text": "25 seats for training room, Doha, this month",
+        "wrong": {
+          "product": {
+            "want": "chairs",
+            "got": null
+          },
+          "tier": {
+            "want": "hot",
+            "got": "warm"
+          }
+        }
+      },
+      {
+        "text": "The invoice you sent has the wrong TRN number",
+        "wrong": {
+          "route": {
+            "want": "by_hand",
+            "got": "approve"
+          }
+        }
+      },
+      {
+        "text": "أحتاج عرض سعر لـ 18 كرسي و 6 مكاتب، التوصيل دبي، الأسبوع القادم",
+        "wrong": {
+          "tier": {
+            "want": "warm",
+            "got": "hot"
+          }
+        }
+      },
+      {
+        "text": "الرجاء حذف رقمي من القائمة",
+        "wrong": {
+          "route": {
+            "want": "stop",
+            "got": "approve"
+          }
+        }
+      },
+      {
+        "text": "شكراً، وصلت الكراسي",
+        "wrong": {
+          "route": {
+            "want": "by_hand",
+            "got": "approve"
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,2320 @@
+{
+  "id": "salesDesk02Leads",
+  "name": "Sales desk 2: score, approve, reply",
+  "nodes": [
+    {
+      "id": "f08a48ed-41c9-c9f2-62f5-810c953080e2",
+      "name": "One WhatsApp message",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "message",
+              "type": "string"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "17845c03-bcd8-ac78-1110-efb97a3ea2b1",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        200,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f168ccdd-9154-8c5a-8c87-1bd4b9b757c5",
+              "name": "company",
+              "value": "Sample Office Furniture",
+              "type": "string"
+            },
+            {
+              "id": "022baff6-9ce2-4c1a-8bbb-9f2895d62900",
+              "name": "slack_channel",
+              "value": "#sales-leads",
+              "type": "string"
+            },
+            {
+              "id": "07b5b42e-5dfb-644e-8d4b-4c600060291e",
+              "name": "approver_ids",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "24139d5b-2112-b4ac-feae-ea2f6a009a80",
+              "name": "reply_window_hours",
+              "value": 23,
+              "type": "number"
+            },
+            {
+              "id": "54a3afe0-b309-7f23-abdc-c5753c66e771",
+              "name": "merge_days",
+              "value": 7,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b5075953-a46d-fc4e-38d5-9e07aa3dba0a",
+      "name": "Find latest lead",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        400,
+        0
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales_leads"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "wa_id",
+              "condition": "eq",
+              "keyValue": "={{ JSON.parse($('One WhatsApp message').first().json.message).wa_id }}"
+            }
+          ]
+        },
+        "limit": 1,
+        "orderBy": true,
+        "orderByColumn": "updatedAt",
+        "orderByDirection": "DESC",
+        "options": {}
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "1919d79a-8436-3e02-9caf-a9feda20c01d",
+      "name": "Score and draft",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        600,
+        0
+      ],
+      "parameters": {
+        "jsCode": "// Reads one WhatsApp message and works out what the customer wants, how promising\n// the lead is, and what a polite first reply would say. Rules only: no model, no network.\n// scripts/build-workflows.mjs copies this file into the \"Score and draft\" node.\n\nconst PRODUCTS = [\n  { key: 'chairs', en: /\\bchairs?\\b|\\bseating\\b/, ar: /كرسي|كراسي/, ar_name: 'كراسي' },\n  { key: 'desks', en: /\\bdesks?\\b|\\bworkstations?\\b/, ar: /مكتب(?!ة)|مكاتب|محطات عمل/, ar_name: 'مكاتب' },\n  { key: 'meeting tables', en: /\\b(?:meeting|conference|boardroom)\\s+tables?\\b|\\btables?\\b/, ar: /طاول[ةه]|طاولات/, ar_name: 'طاولات' },\n  { key: 'sofas', en: /\\bsofas?\\b|\\bcouch(?:es)?\\b/, ar: /كنب[ةه]?|كنبات|أريك[ةه]|ارائك|أرائك/, ar_name: 'كنب' },\n  { key: 'cabinets', en: /\\bcabinets?\\b|\\blockers?\\b|\\bstorage\\b/, ar: /خزان[ةه]|خزائن|خزانات/, ar_name: 'خزائن' },\n];\n\nconst CITIES = [\n  ['Dubai', /\\bdubai\\b|دبي/, 'دبي'],\n  ['Abu Dhabi', /\\babu\\s*dhabi\\b|[أا]بو\\s*ظبي/, 'أبوظبي'],\n  ['Sharjah', /\\bsharjah?\\b|(?:ال|لل)شارق[ةه]/, 'الشارقة'],\n  ['Ajman', /\\bajman\\b|عجمان/, 'عجمان'],\n  ['Riyadh', /\\briyadh\\b|(?:ال|لل)رياض/, 'الرياض'],\n  ['Jeddah', /\\bjeddah\\b|جد[ةه](?![\\u0600-\\u06FF])/, 'جدة'],\n  ['Kuwait', /\\bkuwait\\b|(?:ال|لل)كويت/, 'الكويت'],\n  ['Doha', /\\bdoha\\b|(?:ال|لل)دوح[ةه]/, 'الدوحة'],\n];\n\nconst STOP = /^\\s*(?:stop|unsubscribe|cancel messages|إلغاء الاشتراك|الغاء الاشتراك|توقف|إيقاف|ايقاف)\\s*[.!]*\\s*$|\\b(?:stop|don'?t|do not|no more)\\s+(?:sending|send|messaging|message|contacting|contact|texting|text)(?:\\s+me)?\\b|\\bremove me\\b|لا\\s+ترسل|(?:أوقف|اوقف|وقف)وا?\\s+(?:الرسائل|رسائل)/i;\nconst JOB = /\\b(?:cv|resume|vacanc(?:y|ies)|hiring|jobs?|apply(?:ing)?\\s+for)\\b|وظيف[ةه]|وظائف|سيرتي الذاتي[ةه]|توظيف/i;\nconst SUPPORT = /\\b(?:broken|damaged|scratched|faulty|refund|complain(?:t|ing)?|warranty|repair|wrong (?:item|colou?r|size)|missing|my (?:order|delivery)|not arrived|hasn'?t arrived|still waiting)\\b|مكسور|تالف|شكوى|استرجاع|ضمان|لم يصل|ما وصل|طلبي/i;\nconst BUYING = /\\b(?:buy|purchase|place (?:my|an) order|quote|quotation|need|want|looking for|planning)\\b|نحتاج|محتاج|أريد|اريد|أبغى|ابغى|شراء/;\nconst TROUBLE = /\\b(?:broken|damaged|scratched|faulty|refund|complain(?:t|ing)?|not arrived|hasn'?t arrived)\\b|مكسور|تالف|شكوى|استرجاع|لم يصل|ما وصل/i;\nconst THANKS = /^\\s*(?:ok(?:ay)?|thanks?|thank you|thx|noted|received|great|perfect|شكرا|شكراً|تمام|مشكور)(?![\\p{L}\\p{N}])/iu;\n\nconst URGENT = /\\b(?:urgent(?:ly)?|immediately|asap|today|tomorrow|this week|(?:in|within)\\s+(?:a|one|1)\\s+week|(?:in|within)\\s+[1-7]\\s+days?)\\b|عاجل|ضروري|اليوم|غد[اًا]?(?![\\u0600-\\u06FF])|بكر[ةه]|هذا الأسبوع|هذا الاسبوع|خلال أسبوع(?!ين)|خلال اسبوع(?!ين)/;\nconst SOON = /\\b(?:next week|this month|(?:in|within)\\s+(?:two|three|[2-4])\\s+weeks|(?:in|within)\\s+(?:a|one|1)\\s+month)\\b|الأسبوع القادم|الاسبوع القادم|الأسبوع المقبل|هذا الشهر|خلال شهر|خلال أسبوعين|خلال اسبوعين/;\nconst LATER = /\\b(?:next month|next quarter|next year|(?:in|within)\\s+(?:[2-9]|two|three|six)\\s+months)\\b|الشهر القادم|الشهر المقبل|السنة القادمة/;\n\nconst MONEY = /(?:(?:aed|dhs?|dirhams?|sar|kwd|qar|usd|\\$)\\s*(\\d[\\d,.]*)\\s*(k)?|(\\d[\\d,.]*)\\s*(k)?\\s*(?:aed|dhs?|dirhams?|sar|kwd|qar|usd|درهم|ريال|دينار))/i;\n\nconst WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, dozen: 12, twenty: 20, thirty: 30, forty: 40, fifty: 50, hundred: 100 };\nconst WORDS_AR = [['عشرين', 20], ['عشرون', 20], ['ثلاثين', 30], ['ثلاثون', 30], ['أربعين', 40], ['اربعين', 40], ['خمسين', 50], ['خمسون', 50], ['مئة', 100], ['مائة', 100], ['مية', 100], ['عشرة', 10], ['عشر', 10], ['خمسة', 5], ['خمس', 5]];\n\nfunction latinDigits(text) {\n  return text\n    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))\n    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));\n}\n\nfunction readQuantity(text) {\n  // Take out numbers that are not quantities before looking for one.\n  const t = text\n    .replace(new RegExp(MONEY.source, 'gi'), ' ')\n    .replace(/\\+?\\d[\\d\\s-]{7,}\\d/g, ' ')\n    .replace(/\\d+\\s*(?:days?|weeks?|months?|years?|hours?|am|pm|cm|mm|m|يوم|أيام|ايام|أسابيع|اسابيع|سم)(?![a-z\\u0600-\\u06FF])/g, ' ')\n    .replace(/\\b(?:floor|office|villa|flat|unit|building|street|room)\\s+(?:no\\.?\\s*)?\\d+/g, ' ')\n    .replace(/\\d+(?:st|nd|rd|th)\\b/g, ' ')\n    .replace(/\\b\\d+\\s+(?:schools|branches|offices|stores|shops|floors|rooms|january|february|march|april|may|june|july|august|september|october|november|december)\\b/g, ' ');\n  const digits = t.match(/(?<![\\d.])(\\d{1,3}(?:,\\d{3})+|\\d{1,5})(?![\\d.]\\d)/);\n  if (digits) return Number(digits[1].replace(/,/g, '')) || null;\n  const dozens = t.match(/\\b(two|three|four|five)\\s+dozens?\\b/);\n  if (dozens) return WORDS[dozens[1]] * 12;\n  const word = t.match(new RegExp(`\\\\b(${Object.keys(WORDS).join('|')})\\\\b`));\n  if (word) return WORDS[word[1]];\n  const arabic = WORDS_AR.find(([w]) => new RegExp(`(?<![\\\\u0600-\\\\u06FF])${w}(?![\\\\u0600-\\\\u06FF])`).test(t));\n  return arabic ? arabic[1] : null;\n}\n\nfunction readBudget(text) {\n  const m = text.match(MONEY);\n  if (!m) return null;\n  const n = Number((m[1] || m[3]).replace(/,/g, '').replace(/\\.$/, ''));\n  if (!Number.isFinite(n) || n <= 0) return null;\n  return n * (m[2] || m[4] ? 1000 : 1);\n}\n\nfunction readMessage(raw) {\n  const original = String(raw || '').trim();\n  const text = latinDigits(original).toLowerCase();\n  const product = PRODUCTS.find((p) => p.en.test(text) || p.ar.test(text));\n  const city = CITIES.find(([, re]) => re.test(text));\n  const quantity = readQuantity(text);\n  // \"What is the warranty? I want 30\" is a sale; \"it arrived broken\" is not.\n  const support = SUPPORT.test(text) && (TROUBLE.test(text) || !(product && BUYING.test(text)));\n  const intent = STOP.test(original) ? 'stop' : JOB.test(text) ? 'job' : support ? 'support' : THANKS.test(original) && !product && !quantity ? 'thanks' : 'sales';\n  return {\n    language: /[\\u0600-\\u06FF]/.test(original) ? 'ar' : 'en',\n    intent,\n    product: product ? product.key : null,\n    quantity,\n    city: city ? city[0] : null,\n    timing: URGENT.test(text) ? 'within a week' : SOON.test(text) ? 'within a month' : LATER.test(text) ? 'later' : null,\n    budget: readBudget(text),\n  };\n}\n\n// Keep what an earlier message already told us; newer answers win.\nfunction mergeDetails(known, fresh) {\n  const out = { ...fresh };\n  for (const k of ['product', 'quantity', 'city', 'timing', 'budget']) {\n    if (out[k] == null && known && known[k] != null && known[k] !== '') out[k] = known[k];\n  }\n  return out;\n}\n\nfunction scoreLead(d) {\n  const reasons = [];\n  let score = 0;\n  const add = (points, why) => { score += points; reasons.push(`${why} +${points}`); };\n  if (d.product) add(20, `asks for ${d.product}`);\n  if (d.quantity >= 20) add(30, `${d.quantity} units`);\n  else if (d.quantity >= 5) add(20, `${d.quantity} units`);\n  else if (d.quantity >= 1) add(10, `${d.quantity} units`);\n  if (d.city) add(15, d.city);\n  if (d.timing === 'within a week') add(25, 'needed within a week');\n  else if (d.timing === 'within a month') add(15, 'needed within a month');\n  else if (d.timing === 'later') add(5, 'needed later');\n  if (d.budget) add(10, 'gave a budget');\n  const tier = score >= 70 ? 'hot' : score >= 40 ? 'warm' : 'cool';\n  const missing = ['product', 'quantity', 'city', 'timing'].filter((k) => !d[k]);\n  return { score, tier, reasons, missing };\n}\n\nfunction cleanName(name) {\n  const first = String(name || '').replace(/[^\\p{L}\\p{M}\\s'-]/gu, '').trim().split(/\\s+/)[0] || '';\n  return first.slice(0, 30);\n}\n\nconst ASK = {\n  en: { product: 'which products you need', quantity: 'how many you need', city: 'the delivery city', timing: 'when you need them' },\n  ar: { product: 'المنتجات المطلوبة', quantity: 'الكمية', city: 'مدينة التوصيل', timing: 'موعد التسليم المطلوب' },\n};\nconst TIMING_AR = { 'within a week': 'خلال أسبوع', 'within a month': 'خلال شهر', later: 'في وقت لاحق' };\n\n// The draft never states a price, a stock level or a delivery promise.\nfunction draftReply(d, missing, name, company) {\n  const who = cleanName(name);\n  const ask = missing.slice(0, 2).map((k) => ASK[d.language][k]);\n  if (d.language === 'ar') {\n    const product = PRODUCTS.find((p) => p.key === d.product);\n    const city = CITIES.find(([c]) => c === d.city);\n    const parts = [`مرحباً${who ? ` ${who}` : ''}، شكراً لتواصلك مع ${company}.`];\n    if (product) {\n      parts.push(`فهمنا أن طلبك هو: ${product.ar_name}${d.quantity ? `، العدد ${d.quantity}` : ''}${city ? `، التوصيل إلى ${city[2]}` : ''}${d.timing ? `، ${TIMING_AR[d.timing]}` : ''}.`);\n    }\n    parts.push(ask.length ? `لإعداد عرض السعر، نرجو تزويدنا بما يلي: ${ask.join('، و')}.` : 'سيقوم أحد زملائنا بإعداد عرض السعر وإرساله إليك هنا.');\n    return parts.join(' ');\n  }\n  const parts = [`Hello${who ? ` ${who}` : ''}, thank you for contacting ${company}.`];\n  if (d.product) {\n    const when = { 'within a week': ', needed within a week', 'within a month': ', needed within a month', later: ', needed later on' }[d.timing] || '';\n    parts.push(`We understand you are looking for ${d.quantity ? `${d.quantity} ` : ''}${d.quantity === 1 ? d.product.replace(/s$/, '') : d.product}${d.city ? `, delivered to ${d.city}` : ''}${when}.`);\n  }\n  parts.push(ask.length ? `To prepare a quote, could you tell us ${ask.join(' and ')}?` : 'A colleague will prepare your quote and send it to you here.');\n  return parts.join(' ');\n}\n\n// Decides what happens to one customer message. Needs score-lead.js above it.\n// Slack treats <, > and & as markup, so customer text is escaped before it is shown.\n\nconst HOUR = 3600 * 1000;\nconst slackSafe = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst quoted = (s) => slackSafe(s).slice(0, 1500).split('\\n').map((l) => `>${l}`).join('\\n');\n\nfunction routeLead(msg, lead, settings, now) {\n  const recent = lead && lead.lead_id && now - Date.parse(lead.last_inbound_at) < settings.merge_days * 24 * HOUR ? lead : null;\n  const open = recent && recent.status === 'waiting';\n  const said = readMessage(msg.text);\n  const details = mergeDetails(recent && recent.status !== 'opted_out' ? recent : null, said);\n  const { score, tier, reasons, missing } = scoreLead(details);\n  const inboundAt = Number(msg.timestamp) * 1000;\n  const reuse = recent && recent.status !== 'opted_out';\n  const row = {\n    lead_id: reuse ? recent.lead_id : `L-${Number(msg.timestamp).toString(36).toUpperCase()}-${String(msg.wa_id).slice(-4)}`,\n    wa_id: String(msg.wa_id), phone_number_id: String(msg.phone_number_id), name: String(msg.name || ''), language: said.language,\n    product: details.product || '', quantity: details.quantity || 0, city: details.city || '', timing: details.timing || '', budget: details.budget || 0,\n    score, tier, last_message: String(msg.text || '').slice(0, 1000), last_inbound_at: new Date(inboundAt).toISOString(),\n    slack_ts: reuse ? recent.slack_ts : '',\n    enquired_at: new Date(inboundAt).toISOString(),\n  };\n  const who = `*${slackSafe(msg.name || 'Unknown name')}* (+${row.wa_id})`;\n  const chat = `<https://wa.me/${row.wa_id}|Open the chat>`;\n  const base = { row, had_lead: Boolean(reuse), settings };\n\n  if (said.intent === 'stop') {\n    return { ...base, route: 'stop', slack_text: `:no_entry: ${who} asked us to stop. Nothing will be sent.` };\n  }\n  if (open) {\n    return { ...base, route: 'follow_up', slack_text: `:speech_balloon: ${who} added:\\n${quoted(msg.text || `[${msg.type}]`)}\\nThe draft above was written before this message.` };\n  }\n  const windowEnds = inboundAt + settings.reply_window_hours * HOUR;\n  const why = !msg.text ? `sent a ${slackSafe(msg.type)} message that this workflow cannot read`\n    : said.intent === 'job' ? 'seems to be asking about a job'\n    : said.intent === 'support' ? 'seems to need help with an existing order'\n    : said.intent === 'thanks' ? 'wrote back without a new request'\n    : windowEnds <= now ? 'wrote more than a day ago, so WhatsApp only allows an approved template'\n    : null;\n  if (why) {\n    return { ...base, route: 'by_hand', slack_text: `:raised_hand: ${who} ${why}. Please reply by hand. ${chat}${msg.text ? `\\n${quoted(msg.text)}` : ''}` };\n  }\n  const facts = [\n    ['Product', details.product], ['Quantity', details.quantity], ['City', details.city], ['Needed', details.timing],\n    ['Budget', details.budget && details.budget.toLocaleString('en-US')],\n  ].map(([k, v]) => `${k}: ${v ? `*${v}*` : '_not given_'}`).join('  |  ');\n  const icon = { hot: ':fire:', warm: ':large_yellow_circle:', cool: ':snowflake:' }[tier];\n  return {\n    ...base, route: 'approve',\n    draft: draftReply(details, missing, msg.name, settings.company),\n    window_ends: new Date(windowEnds).toISOString(),\n    slack_text: `${icon} *${tier.toUpperCase()} lead, ${score}/100* from ${who}\\n${quoted(msg.text)}\\n${facts}\\nWhy: ${reasons.join(', ') || 'no details given yet'}\\nOpen the thread to approve the reply. ${chat}`,\n  };\n}\n\n// Last check before anything is sent: things can change while the approval waits.\nfunction maySend(lead, now) {\n  if (!lead || !lead.lead_id) return { ok: false, reason: 'the lead could not be found' };\n  if (lead.status === 'opted_out') return { ok: false, reason: 'the customer asked us to stop' };\n  if (lead.status !== 'waiting') return { ok: false, reason: `the lead is already marked ${lead.status}` };\n  if (now - Date.parse(lead.last_inbound_at) >= 24 * HOUR) return { ok: false, reason: 'the 24-hour reply window has closed' };\n  return { ok: true, reason: '' };\n}\n\nconst msg = JSON.parse($('One WhatsApp message').first().json.message);\nreturn [{ json: routeLead(msg, $input.first().json, $('Settings').first().json, Date.now()) }];"
+      }
+    },
+    {
+      "id": "d37a975c-6fc1-96fc-5572-c4fb21352d14",
+      "name": "What next?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        800,
+        0
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "f6e27108-62d2-e434-1dcd-cb7dc882039a",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "approve",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "approve"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "30cd82d2-1f32-a18a-9c54-a864d805a2fd",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "follow_up",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "follow_up"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "2a2d20ea-b607-b273-ae2d-a879e8bed553",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "by_hand",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "by_hand"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "7ca25fdb-31d3-ab48-346c-ce8940eb575d",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "stop",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "stop"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b39abfe9-1f10-e875-c423-770cb916174b",
+      "name": "Save lead",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1060,
+        -240
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales_leads"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "lead_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.row.lead_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $json.row.lead_id }}",
+            "wa_id": "={{ $json.row.wa_id }}",
+            "phone_number_id": "={{ $json.row.phone_number_id }}",
+            "name": "={{ $json.row.name }}",
+            "language": "={{ $json.row.language }}",
+            "product": "={{ $json.row.product }}",
+            "quantity": "={{ $json.row.quantity }}",
+            "city": "={{ $json.row.city }}",
+            "timing": "={{ $json.row.timing }}",
+            "budget": "={{ $json.row.budget }}",
+            "score": "={{ $json.row.score }}",
+            "tier": "={{ $json.row.tier }}",
+            "last_message": "={{ $json.row.last_message }}",
+            "last_inbound_at": "={{ $json.row.last_inbound_at }}",
+            "enquired_at": "={{ $json.row.enquired_at }}",
+            "answered_at": "",
+            "decided_by": "",
+            "wa_reply_id": "",
+            "reminded": false,
+            "status": "waiting",
+            "draft": "={{ $json.draft }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "wa_id",
+              "displayName": "wa_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone_number_id",
+              "displayName": "phone_number_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "language",
+              "displayName": "language",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "product",
+              "displayName": "product",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "quantity",
+              "displayName": "quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "city",
+              "displayName": "city",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timing",
+              "displayName": "timing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "score",
+              "displayName": "score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tier",
+              "displayName": "tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_message",
+              "displayName": "last_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_inbound_at",
+              "displayName": "last_inbound_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "enquired_at",
+              "displayName": "enquired_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "answered_at",
+              "displayName": "answered_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decided_by",
+              "displayName": "decided_by",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "wa_reply_id",
+              "displayName": "wa_reply_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reminded",
+              "displayName": "reminded",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "draft",
+              "displayName": "draft",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "50030bf7-135d-3a5d-9ec1-e11b8ec95bb8",
+      "name": "Post lead to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        1260,
+        -240
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Settings').first().json.slack_channel }}"
+        },
+        "messageType": "text",
+        "text": "={{ $('Score and draft').first().json.slack_text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "unfurl_links": false
+        }
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "salesDeskSlack01",
+          "name": "Slack bot"
+        }
+      }
+    },
+    {
+      "id": "cebd3e55-b659-faa7-aab0-5604e4d2c628",
+      "name": "Keep Slack thread",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1460,
+        -240
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales_leads"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "lead_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Score and draft').first().json.row.lead_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "slack_ts": "={{ $json.message_timestamp }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "slack_ts",
+              "displayName": "slack_ts",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "980a6dbb-3306-4e2e-6b12-a9f3164b2761",
+      "name": "Ask for approval",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        1660,
+        -240
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendAndWait",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Settings').first().json.slack_channel }}"
+        },
+        "subject": "Approve WhatsApp reply",
+        "message": "=*Reply to send on WhatsApp:*\n{{ $('Score and draft').first().json.draft }}",
+        "responseType": "approval",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "Send on WhatsApp",
+            "disapproveLabel": "I will reply myself"
+          }
+        },
+        "captureResponder": true,
+        "approvers": "={{ $('Settings').first().json.approver_ids.split(',').map((s) => s.trim()).filter(Boolean) }}",
+        "unauthorizedReplyText": "Only the sales approvers can answer this one.",
+        "postDecisionBehavior": "showOutcome",
+        "options": {
+          "appendAttribution": false,
+          "limitWaitTime": {
+            "values": {
+              "limitType": "atSpecifiedTime",
+              "maxDateAndTime": "={{ $('Score and draft').first().json.window_ends }}"
+            }
+          },
+          "thread_ts": {
+            "replyValues": {
+              "thread_ts": "={{ $('Post lead to Slack').first().json.message_timestamp }}",
+              "reply_broadcast": false
+            }
+          }
+        }
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "salesDeskSlack01",
+          "name": "Slack bot"
+        }
+      },
+      "webhookId": "9deb65b8-788f-41ff-94a2-17842017db2f"
+    },
+    {
+      "id": "947fc1cc-d37e-23e5-5215-eec4acb5d3b7",
+      "name": "Decision",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1860,
+        -240
+      ],
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "a5171a86-17d7-df2b-1b43-cbfc7184a21c",
+                    "leftValue": "={{ $json.data?.approved === true ? 'send' : $json.data?.approved === false ? 'declined' : 'expired' }}",
+                    "rightValue": "send",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "send"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "970df76f-9ea4-0a0f-ad9c-4d56eec35f78",
+                    "leftValue": "={{ $json.data?.approved === true ? 'send' : $json.data?.approved === false ? 'declined' : 'expired' }}",
+                    "rightValue": "declined",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "declined"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "1ee8baed-15c1-09b9-82f4-f8d8c017850d",
+                    "leftValue": "={{ $json.data?.approved === true ? 'send' : $json.data?.approved === false ? 'declined' : 'expired' }}",
+                    "rightValue": "expired",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "expired"
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "d59f536c-555f-f992-9fb4-434b2b053557",
+      "name": "Read lead again",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2100,
+        -420
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales_leads"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "lead_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Score and draft').first().json.row.lead_id }}"
+            }
+          ]
+        },
+        "limit": 1,
+        "options": {}
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "3585fd4f-3f1a-433d-e372-9e9298f96343",
+      "name": "Still fine to send?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2300,
+        -420
+      ],
+      "parameters": {
+        "jsCode": "// Decides what happens to one customer message. Needs score-lead.js above it.\n// Slack treats <, > and & as markup, so customer text is escaped before it is shown.\n\nconst HOUR = 3600 * 1000;\nconst slackSafe = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst quoted = (s) => slackSafe(s).slice(0, 1500).split('\\n').map((l) => `>${l}`).join('\\n');\n\nfunction routeLead(msg, lead, settings, now) {\n  const recent = lead && lead.lead_id && now - Date.parse(lead.last_inbound_at) < settings.merge_days * 24 * HOUR ? lead : null;\n  const open = recent && recent.status === 'waiting';\n  const said = readMessage(msg.text);\n  const details = mergeDetails(recent && recent.status !== 'opted_out' ? recent : null, said);\n  const { score, tier, reasons, missing } = scoreLead(details);\n  const inboundAt = Number(msg.timestamp) * 1000;\n  const reuse = recent && recent.status !== 'opted_out';\n  const row = {\n    lead_id: reuse ? recent.lead_id : `L-${Number(msg.timestamp).toString(36).toUpperCase()}-${String(msg.wa_id).slice(-4)}`,\n    wa_id: String(msg.wa_id), phone_number_id: String(msg.phone_number_id), name: String(msg.name || ''), language: said.language,\n    product: details.product || '', quantity: details.quantity || 0, city: details.city || '', timing: details.timing || '', budget: details.budget || 0,\n    score, tier, last_message: String(msg.text || '').slice(0, 1000), last_inbound_at: new Date(inboundAt).toISOString(),\n    slack_ts: reuse ? recent.slack_ts : '',\n    enquired_at: new Date(inboundAt).toISOString(),\n  };\n  const who = `*${slackSafe(msg.name || 'Unknown name')}* (+${row.wa_id})`;\n  const chat = `<https://wa.me/${row.wa_id}|Open the chat>`;\n  const base = { row, had_lead: Boolean(reuse), settings };\n\n  if (said.intent === 'stop') {\n    return { ...base, route: 'stop', slack_text: `:no_entry: ${who} asked us to stop. Nothing will be sent.` };\n  }\n  if (open) {\n    return { ...base, route: 'follow_up', slack_text: `:speech_balloon: ${who} added:\\n${quoted(msg.text || `[${msg.type}]`)}\\nThe draft above was written before this message.` };\n  }\n  const windowEnds = inboundAt + settings.reply_window_hours * HOUR;\n  const why = !msg.text ? `sent a ${slackSafe(msg.type)} message that this workflow cannot read`\n    : said.intent === 'job' ? 'seems to be asking about a job'\n    : said.intent === 'support' ? 'seems to need help with an existing order'\n    : said.intent === 'thanks' ? 'wrote back without a new request'\n    : windowEnds <= now ? 'wrote more than a day ago, so WhatsApp only allows an approved template'\n    : null;\n  if (why) {\n    return { ...base, route: 'by_hand', slack_text: `:raised_hand: ${who} ${why}. Please reply by hand. ${chat}${msg.text ? `\\n${quoted(msg.text)}` : ''}` };\n  }\n  const facts = [\n    ['Product', details.product], ['Quantity', details.quantity], ['City', details.city], ['Needed', details.timing],\n    ['Budget', details.budget && details.budget.toLocaleString('en-US')],\n  ].map(([k, v]) => `${k}: ${v ? `*${v}*` : '_not given_'}`).join('  |  ');\n  const icon = { hot: ':fire:', warm: ':large_yellow_circle:', cool: ':snowflake:' }[tier];\n  return {\n    ...base, route: 'approve',\n    draft: draftReply(details, missing, msg.name, settings.company),\n    window_ends: new Date(windowEnds).toISOString(),\n    slack_text: `${icon} *${tier.toUpperCase()} lead, ${score}/100* from ${who}\\n${quoted(msg.text)}\\n${facts}\\nWhy: ${reasons.join(', ') || 'no details given yet'}\\nOpen the thread to approve the reply. ${chat}`,\n  };\n}\n\n// Last check before anything is sent: things can change while the approval waits.\nfunction maySend(lead, now) {\n  if (!lead || !lead.lead_id) return { ok: false, reason: 'the lead could not be found' };\n  if (lead.status === 'opted_out') return { ok: false, reason: 'the customer asked us to stop' };\n  if (lead.status !== 'waiting') return { ok: false, reason: `the lead is already marked ${lead.status}` };\n  if (now - Date.parse(lead.last_inbound_at) >= 24 * HOUR) return { ok: false, reason: 'the 24-hour reply window has closed' };\n  return { ok: true, reason: '' };\n}\n\nreturn [{ json: maySend($input.first().json, Date.now()) }];"
+      }
+    },
+    {
+      "id": "08233e7f-c773-60b6-e309-e3d8d623dbdb",
+      "name": "Send it?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2500,
+        -420
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "5f88f8bb-f341-0ae4-3408-58762361bbc3",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "fc6b55a6-1d2e-4eae-74ba-074e351a7ae1",
+      "name": "Send WhatsApp reply",
+      "type": "n8n-nodes-base.whatsApp",
+      "typeVersion": 1.1,
+      "position": [
+        2720,
+        -520
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "phoneNumberId": "={{ $('Score and draft').first().json.row.phone_number_id }}",
+        "recipientPhoneNumber": "={{ $('Score and draft').first().json.row.wa_id }}",
+        "messageType": "text",
+        "textBody": "={{ $('Score and draft').first().json.draft }}",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "whatsAppApi": {
+          "id": "salesDeskWaSend1",
+          "name": "WhatsApp send"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "be7a1194-6f71-16bf-4158-6b6c66f7197d",
+      "name": "WhatsApp accepted it?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2920,
+        -520
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "63cfcb0c-e7f0-9e1b-2462-7fa5f65d833e",
+              "leftValue": "={{ Boolean($json.messages?.[0]?.id) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "87719d1f-99a4-6cf4-7b22-b3d13ff078d2",
+      "name": "Mark sent",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3140,
+        -620
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales_leads"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "lead_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Score and draft').first().json.row.lead_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "sent",
+            "answered_at": "={{ $now.toUTC().toISO() }}",
+            "decided_by": "={{ $('Decision').first().json.data.responder.name || $('Decision').first().json.data.responder.id }}",
+            "wa_reply_id": "={{ $json.messages[0].id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "answered_at",
+              "displayName": "answered_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decided_by",
+              "displayName": "decided_by",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "wa_reply_id",
+              "displayName": "wa_reply_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7195b82a-f813-7735-62ed-09d822fb5353",
+      "name": "Confirm in thread",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        3340,
+        -620
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Settings').first().json.slack_channel }}"
+        },
+        "messageType": "text",
+        "text": "=:white_check_mark: Sent on WhatsApp.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "unfurl_links": false,
+          "thread_ts": {
+            "replyValues": {
+              "thread_ts": "={{ $('Post lead to Slack').first().json.message_timestamp }}",
+              "reply_broadcast": false
+            }
+          }
+        }
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "salesDeskSlack01",
+          "name": "Slack bot"
+        }
+      }
+    },
+    {
+      "id": "d7cade64-3cec-628e-41ca-a44878898fd0",
+      "name": "Mark not sent",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        3140,
+        -420
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales_leads"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "lead_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Score and draft').first().json.row.lead_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "send_failed"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "01f800b3-a18c-4c1f-f225-f406025c9166",
+      "name": "Warn: not sent",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        3340,
+        -420
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Settings').first().json.slack_channel }}"
+        },
+        "messageType": "text",
+        "text": "=:warning: The reply was *not sent*. WhatsApp said: {{ String($('Send WhatsApp reply').first().json.error?.message ?? $('Send WhatsApp reply').first().json.error ?? 'no reason given').slice(0, 300) }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "unfurl_links": false,
+          "thread_ts": {
+            "replyValues": {
+              "thread_ts": "={{ $('Post lead to Slack').first().json.message_timestamp }}",
+              "reply_broadcast": true
+            }
+          }
+        }
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "salesDeskSlack01",
+          "name": "Slack bot"
+        }
+      }
+    },
+    {
+      "id": "9de09ddf-b351-b541-c4c0-b5c2a86b46e7",
+      "name": "Explain why not",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2720,
+        -320
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Settings').first().json.slack_channel }}"
+        },
+        "messageType": "text",
+        "text": "=:no_entry: Approved, but *not sent*: {{ $json.reason }}.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "unfurl_links": false,
+          "thread_ts": {
+            "replyValues": {
+              "thread_ts": "={{ $('Post lead to Slack').first().json.message_timestamp }}",
+              "reply_broadcast": false
+            }
+          }
+        }
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "salesDeskSlack01",
+          "name": "Slack bot"
+        }
+      }
+    },
+    {
+      "id": "59280563-a696-c973-b517-30992ecb0938",
+      "name": "Mark declined",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2100,
+        -200
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales_leads"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "lead_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Score and draft').first().json.row.lead_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "declined",
+            "decided_by": "={{ $json.data.responder.name || $json.data.responder.id }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decided_by",
+              "displayName": "decided_by",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "08c8ef41-7d11-d218-a620-eee339454deb",
+      "name": "Hand to a person",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2300,
+        -200
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Settings').first().json.slack_channel }}"
+        },
+        "messageType": "text",
+        "text": "=:pencil2: No automatic reply. <https://wa.me/{{ $('Score and draft').first().json.row.wa_id }}|Open the chat> to answer.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "unfurl_links": false,
+          "thread_ts": {
+            "replyValues": {
+              "thread_ts": "={{ $('Post lead to Slack').first().json.message_timestamp }}",
+              "reply_broadcast": false
+            }
+          }
+        }
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "salesDeskSlack01",
+          "name": "Slack bot"
+        }
+      }
+    },
+    {
+      "id": "28402547-761c-6119-89a2-8c6f97e66ee1",
+      "name": "Is it still waiting?",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2100,
+        -40
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales_leads"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "lead_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Score and draft').first().json.row.lead_id }}"
+            },
+            {
+              "keyName": "status",
+              "condition": "eq",
+              "keyValue": "waiting"
+            }
+          ]
+        },
+        "limit": 1,
+        "options": {}
+      }
+    },
+    {
+      "id": "eaf60602-11c0-51d5-e9ff-f008fa3edba2",
+      "name": "Mark expired",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        2300,
+        -40
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales_leads"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "lead_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Score and draft').first().json.row.lead_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "status": "expired"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "17c50412-1a7b-142b-0b63-3174bdd9b9e1",
+      "name": "Warn: window closing",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        2500,
+        -40
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Settings').first().json.slack_channel }}"
+        },
+        "messageType": "text",
+        "text": "=:hourglass: Nobody approved this in time, so nothing was sent. After 24 hours WhatsApp only allows an approved template.",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "unfurl_links": false,
+          "thread_ts": {
+            "replyValues": {
+              "thread_ts": "={{ $('Post lead to Slack').first().json.message_timestamp }}",
+              "reply_broadcast": true
+            }
+          }
+        }
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "salesDeskSlack01",
+          "name": "Slack bot"
+        }
+      }
+    },
+    {
+      "id": "c8a64ae2-03c3-9b2b-e2b9-338a88462b27",
+      "name": "Note new message",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1060,
+        60
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales_leads"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "lead_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Score and draft').first().json.row.lead_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "last_inbound_at": "={{ $('Score and draft').first().json.row.last_inbound_at }}",
+            "last_message": "={{ $('Score and draft').first().json.row.last_message }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "last_inbound_at",
+              "displayName": "last_inbound_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_message",
+              "displayName": "last_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "39378281-823f-0d45-be55-1602b8522443",
+      "name": "Add to thread",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        1260,
+        60
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Settings').first().json.slack_channel }}"
+        },
+        "messageType": "text",
+        "text": "={{ $('Score and draft').first().json.slack_text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "unfurl_links": false,
+          "thread_ts": {
+            "replyValues": {
+              "thread_ts": "={{ $json.slack_ts }}",
+              "reply_broadcast": false
+            }
+          }
+        }
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "salesDeskSlack01",
+          "name": "Slack bot"
+        }
+      }
+    },
+    {
+      "id": "8a8b9e9a-9a66-c751-3cf8-c54d00c1e747",
+      "name": "Save for a person",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1060,
+        240
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales_leads"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "lead_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.row.lead_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $json.row.lead_id }}",
+            "wa_id": "={{ $json.row.wa_id }}",
+            "phone_number_id": "={{ $json.row.phone_number_id }}",
+            "name": "={{ $json.row.name }}",
+            "language": "={{ $json.row.language }}",
+            "product": "={{ $json.row.product }}",
+            "quantity": "={{ $json.row.quantity }}",
+            "city": "={{ $json.row.city }}",
+            "timing": "={{ $json.row.timing }}",
+            "budget": "={{ $json.row.budget }}",
+            "score": "={{ $json.row.score }}",
+            "tier": "={{ $json.row.tier }}",
+            "last_message": "={{ $json.row.last_message }}",
+            "last_inbound_at": "={{ $json.row.last_inbound_at }}",
+            "enquired_at": "={{ $json.row.enquired_at }}",
+            "answered_at": "",
+            "decided_by": "",
+            "wa_reply_id": "",
+            "reminded": false,
+            "status": "by_hand",
+            "draft": ""
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "wa_id",
+              "displayName": "wa_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone_number_id",
+              "displayName": "phone_number_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "language",
+              "displayName": "language",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "product",
+              "displayName": "product",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "quantity",
+              "displayName": "quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "city",
+              "displayName": "city",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timing",
+              "displayName": "timing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "score",
+              "displayName": "score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tier",
+              "displayName": "tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_message",
+              "displayName": "last_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_inbound_at",
+              "displayName": "last_inbound_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "enquired_at",
+              "displayName": "enquired_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "answered_at",
+              "displayName": "answered_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decided_by",
+              "displayName": "decided_by",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "wa_reply_id",
+              "displayName": "wa_reply_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reminded",
+              "displayName": "reminded",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "draft",
+              "displayName": "draft",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "dc8b195c-99ba-5b8d-4831-fc353970857c",
+      "name": "Ask a person to reply",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        1260,
+        240
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Settings').first().json.slack_channel }}"
+        },
+        "messageType": "text",
+        "text": "={{ $('Score and draft').first().json.slack_text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "unfurl_links": false
+        }
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "salesDeskSlack01",
+          "name": "Slack bot"
+        }
+      }
+    },
+    {
+      "id": "bfe8d645-ba31-4d42-947d-bc0160306b39",
+      "name": "Mark opted out",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1060,
+        420
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "sales_leads"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "lead_id",
+              "condition": "eq",
+              "keyValue": "={{ $json.row.lead_id }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "lead_id": "={{ $json.row.lead_id }}",
+            "wa_id": "={{ $json.row.wa_id }}",
+            "phone_number_id": "={{ $json.row.phone_number_id }}",
+            "name": "={{ $json.row.name }}",
+            "language": "={{ $json.row.language }}",
+            "product": "={{ $json.row.product }}",
+            "quantity": "={{ $json.row.quantity }}",
+            "city": "={{ $json.row.city }}",
+            "timing": "={{ $json.row.timing }}",
+            "budget": "={{ $json.row.budget }}",
+            "score": "={{ $json.row.score }}",
+            "tier": "={{ $json.row.tier }}",
+            "last_message": "={{ $json.row.last_message }}",
+            "last_inbound_at": "={{ $json.row.last_inbound_at }}",
+            "enquired_at": "={{ $json.row.enquired_at }}",
+            "answered_at": "",
+            "decided_by": "",
+            "wa_reply_id": "",
+            "reminded": false,
+            "status": "opted_out",
+            "draft": ""
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "lead_id",
+              "displayName": "lead_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "wa_id",
+              "displayName": "wa_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "phone_number_id",
+              "displayName": "phone_number_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "language",
+              "displayName": "language",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "product",
+              "displayName": "product",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "quantity",
+              "displayName": "quantity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "city",
+              "displayName": "city",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "timing",
+              "displayName": "timing",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "budget",
+              "displayName": "budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "score",
+              "displayName": "score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "tier",
+              "displayName": "tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_message",
+              "displayName": "last_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "last_inbound_at",
+              "displayName": "last_inbound_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "enquired_at",
+              "displayName": "enquired_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "answered_at",
+              "displayName": "answered_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decided_by",
+              "displayName": "decided_by",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "wa_reply_id",
+              "displayName": "wa_reply_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "reminded",
+              "displayName": "reminded",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "draft",
+              "displayName": "draft",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "00a43173-c230-75b9-91e6-823e125958d6",
+      "name": "Tell the team",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        1260,
+        420
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "post",
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Settings').first().json.slack_channel }}"
+        },
+        "messageType": "text",
+        "text": "={{ $('Score and draft').first().json.slack_text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false,
+          "unfurl_links": false
+        }
+      },
+      "credentials": {
+        "slackApi": {
+          "id": "salesDeskSlack01",
+          "name": "Slack bot"
+        }
+      }
+    },
+    {
+      "id": "909d3031-e7d9-835d-2ef5-6a1d37ac6b75",
+      "name": "Note 31",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        130,
+        -260
+      ],
+      "parameters": {
+        "content": "## Change these\n**Settings** holds the company name, the Slack channel and who may approve (Slack member IDs, separated by commas; empty means anyone in the channel).",
+        "width": 300,
+        "height": 200,
+        "color": 4
+      }
+    },
+    {
+      "id": "63624730-34b7-5a94-e127-7fe48e0d0375",
+      "name": "Note 32",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1580,
+        -500
+      ],
+      "parameters": {
+        "content": "## A person decides\nThe run pauses here until someone presses a button in Slack. Without an answer it stops an hour before WhatsApp's 24-hour window closes.",
+        "width": 320,
+        "height": 180,
+        "color": 7
+      }
+    },
+    {
+      "id": "0f11f219-0b60-03b3-4cac-b02029b57674",
+      "name": "Note 33",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2860,
+        -820
+      ],
+      "parameters": {
+        "content": "## Check, then trust\nA reply counts as sent only when WhatsApp returns a message ID. Anything else is reported in Slack.",
+        "width": 320,
+        "height": 170,
+        "color": 7
+      }
+    }
+  ],
+  "connections": {
+    "One WhatsApp message": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Find latest lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find latest lead": {
+      "main": [
+        [
+          {
+            "node": "Score and draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Score and draft": {
+      "main": [
+        [
+          {
+            "node": "What next?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "What next?": {
+      "main": [
+        [
+          {
+            "node": "Save lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Note new message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Save for a person",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark opted out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save lead": {
+      "main": [
+        [
+          {
+            "node": "Post lead to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post lead to Slack": {
+      "main": [
+        [
+          {
+            "node": "Keep Slack thread",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Keep Slack thread": {
+      "main": [
+        [
+          {
+            "node": "Ask for approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask for approval": {
+      "main": [
+        [
+          {
+            "node": "Decision",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Decision": {
+      "main": [
+        [
+          {
+            "node": "Read lead again",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark declined",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Is it still waiting?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read lead again": {
+      "main": [
+        [
+          {
+            "node": "Still fine to send?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Still fine to send?": {
+      "main": [
+        [
+          {
+            "node": "Send it?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send it?": {
+      "main": [
+        [
+          {
+            "node": "Send WhatsApp reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Explain why not",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send WhatsApp reply": {
+      "main": [
+        [
+          {
+            "node": "WhatsApp accepted it?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "WhatsApp accepted it?": {
+      "main": [
+        [
+          {
+            "node": "Mark sent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark not sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark sent": {
+      "main": [
+        [
+          {
+            "node": "Confirm in thread",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Note new message": {
+      "main": [
+        [
+          {
+            "node": "Add to thread",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save for a person": {
+      "main": [
+        [
+          {
+            "node": "Ask a person to reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark opted out": {
+      "main": [
+        [
+          {
+            "node": "Tell the team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark declined": {
+      "main": [
+        [
+          {
+            "node": "Hand to a person",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is it still waiting?": {
+      "main": [
+        [
+          {
+            "node": "Mark expired",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark expired": {
+      "main": [
+        [
+          {
+            "node": "Warn: window closing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark not sent": {
+      "main": [
+        [
+          {
+            "node": "Warn: not sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Dubai",
+    "errorWorkflow": "salesDesk05Error",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "pinData": {}
+}
